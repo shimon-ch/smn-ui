@@ -27,8 +27,8 @@
 | [Tabs](./spec/tabs.md) | 草案 | WC | `focusgroup` は Chromium だけ(2026-12-31) |
 | [Toolbar](./spec/toolbar.md) | 検討中 | WC | 同上 |
 | [Menu](./spec/menu.md) | 検討中 | WC | |
-| Submenu、MenuBar | 検討中(Menu Elements) | WC | Menu の中に開くものと、横に並べるもの |
-| Combobox、FilterableSelect | 検討中 | WC | 日本語入力の変換中の操作に注意する |
+| [Submenu、MenuBar](./spec/menu.md) | 検討中(Menu Elements) | WC | Menu の中に開くものと、横に並べるもの |
+| [Combobox、FilterableSelect](./spec/combobox.md) | 検討中 | WC | 日本語入力の変換中の操作に注意する |
 | NavigationBar | 検討中 | 標準 | |
 | Breadcrumb | 休止 | 標準 | |
 | Carousel | 調査 | WC | |

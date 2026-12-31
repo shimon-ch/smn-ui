@@ -1,14 +1,29 @@
-import { isPlainKey, nextIndex } from "../aria/roving-focus.ts";
+import { isPlainKey, isRtl, nextIndex } from "../aria/roving-focus.ts";
 import { findByPrefix } from "../aria/typeahead.ts";
 
 export const MENU_TAG = "smn-menu";
 
-const ITEM = "[role=menuitem], [role=menuitemcheckbox], [role=menuitemradio]";
+export const MENU_ITEM = "[role=menuitem], [role=menuitemcheckbox], [role=menuitemradio]";
 const TYPEAHEAD_LIFETIME = 700;
+/** 通りすぎただけでは開かず、斜めに動いて中へ入る間は閉じない長さ */
+const HOVER_DELAY = 250;
+
+/** 項目が開くメニュー。なければ `null` */
+export function submenuOf(item: HTMLElement): HTMLElement | null {
+  const id = item.getAttribute("popovertarget");
+  const menu = id === null ? null : item.ownerDocument.getElementById(id);
+  return menu?.localName === MENU_TAG ? menu : null;
+}
+
+/** フォーカスを動かさずに開く。`click()` は `detail` が 0 になり、キーボードで押したものと区別できない */
+export function openByPointer(item: HTMLElement): void {
+  item.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 }));
+}
 
 /**
  * 自分が popover になる。`popovertarget` で指したボタンが開く。
  * 中に置くもの: `<button role="menuitem" tabindex="-1">`。
+ * さらに開くものは、その項目の `popovertarget` で指し、同じ親の中に置く。
  */
 function define(): void {
   if (typeof customElements === "undefined" || customElements.get(MENU_TAG)) return;
@@ -21,6 +36,8 @@ function define(): void {
       #enter: "first" | "last" | null = null;
       #typed = "";
       #typedTimer = 0;
+      #hovered: HTMLElement | null = null;
+      #hoverTimer = 0;
 
       connectedCallback(): void {
         if (!this.hasAttribute("popover")) this.setAttribute("popover", "auto");
@@ -44,16 +61,22 @@ function define(): void {
         this.#stop?.abort();
         this.#stop = null;
         clearTimeout(this.#typedTimer);
+        clearTimeout(this.#hoverTimer);
+      }
+
+      /** 入っている Menu か MenuBar */
+      get #parent(): HTMLElement | null {
+        return this.parentElement?.closest<HTMLElement>(`${MENU_TAG}, [role=menubar]`) ?? null;
       }
 
       #items(): HTMLElement[] {
-        return [...this.querySelectorAll<HTMLElement>(ITEM)].filter((item) =>
-          item.checkVisibility(),
+        return [...this.querySelectorAll<HTMLElement>(MENU_ITEM)].filter(
+          (item) => item.closest(MENU_TAG) === this && item.checkVisibility(),
         );
       }
 
       #itemAt(target: EventTarget | null): HTMLElement | null {
-        return target instanceof Element ? target.closest<HTMLElement>(ITEM) : null;
+        return target instanceof Element ? target.closest<HTMLElement>(MENU_ITEM) : null;
       }
 
       #triggerAt(target: EventTarget | null): HTMLElement | null {
@@ -68,11 +91,16 @@ function define(): void {
         // キーボードと支援技術で押すと detail は 0。読み進める場所が要るので、項目まで入る
         if (event.detail === 0) this.#enter ??= "first";
         else this.#enter = null;
+        // 乗せて開いたものを続けて押したとき、閉じない
+        const again = this.matches(":popover-open") && this.#parent?.localName === MENU_TAG;
+        if (!again || (event instanceof PointerEvent && event.pointerType === "touch")) return;
+        event.preventDefault();
+        if (this.#enter) this.#focusEntry();
       };
 
       #onTriggerKeyDown = (event: KeyboardEvent): void => {
         const trigger = this.#triggerAt(event.target);
-        if (!trigger || !isPlainKey(event)) return;
+        if (!trigger || !isPlainKey(event) || this.#parent?.localName === MENU_TAG) return;
         if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
         event.preventDefault();
         this.#enter = event.key === "ArrowDown" ? "first" : "last";
@@ -85,7 +113,8 @@ function define(): void {
         const items = this.#items();
         const item = this.#enter === "last" ? items.at(-1) : items[0];
         if (this.#enter && item) item.focus();
-        else this.focus({ preventScroll: true });
+        // 親がある間は、開いた項目に残る。隣の項目へそのまま移れる
+        else (this.#parent ? this.#trigger : this)?.focus({ preventScroll: true });
         this.#enter = null;
       }
 
@@ -97,6 +126,7 @@ function define(): void {
       #onBeforeToggle = (event: ToggleEvent): void => {
         if (event.target !== this || event.newState === "open") return;
         this.#typed = "";
+        this.#hover(null);
         if (this.contains(this.ownerDocument.activeElement)) this.#trigger?.focus();
       };
 
@@ -107,9 +137,24 @@ function define(): void {
           this.hidePopover();
           return;
         }
-        if (!isPlainKey(event)) return;
+        const { target } = event;
+        if (!isPlainKey(event) || !(target instanceof HTMLElement)) return;
+        if (target.closest(MENU_TAG) !== this) return;
+        const [back, forward] = isRtl(this)
+          ? ["ArrowRight", "ArrowLeft"]
+          : ["ArrowLeft", "ArrowRight"];
+        if (event.key === forward && submenuOf(target)) {
+          event.preventDefault();
+          target.click();
+          return;
+        }
+        if (event.key === back && this.#parent?.localName === MENU_TAG) {
+          event.preventDefault();
+          this.hidePopover();
+          return;
+        }
         const items = this.#items();
-        const index = items.findIndex((item) => item === event.target);
+        const index = items.findIndex((item) => item === target);
         // 打っている途中の空白は、名前の一部
         const typing = event.key.length === 1 && (event.key !== " " || this.#typed !== "");
         const to = typing
@@ -139,16 +184,35 @@ function define(): void {
       #onClick = (event: Event): void => {
         const item = this.#itemAt(event.target);
         // いくつも選べる項目は、続けて選べるように閉じない
-        if (item && item.role !== "menuitemcheckbox") this.hidePopover();
+        if (item && item.role !== "menuitemcheckbox" && !submenuOf(item)) this.hidePopover();
       };
 
       #onPointerMove = (event: PointerEvent): void => {
         if (event.pointerType === "touch") return;
         const item = this.#itemAt(event.target);
-        if (item && item !== this.ownerDocument.activeElement) item.focus({ preventScroll: true });
+        if (item?.closest(MENU_TAG) !== this) {
+          // 中のメニューに入った。閉じるのをやめる
+          this.#hover(null);
+          return;
+        }
+        if (item !== this.ownerDocument.activeElement) item.focus({ preventScroll: true });
+        if (item !== this.#hovered) this.#hover(item);
       };
 
+      #hover(item: HTMLElement | null): void {
+        clearTimeout(this.#hoverTimer);
+        this.#hovered = item;
+        if (!item) return;
+        this.#hoverTimer = window.setTimeout(() => {
+          const menu = submenuOf(item);
+          if (menu?.matches(":popover-open")) return;
+          for (const other of this.#items()) submenuOf(other)?.hidePopover();
+          if (menu && item.ariaDisabled !== "true") openByPointer(item);
+        }, HOVER_DELAY);
+      }
+
       #onPointerLeave = (event: PointerEvent): void => {
+        this.#hover(null);
         if (event.pointerType !== "touch" && this.matches(":popover-open")) {
           this.focus({ preventScroll: true });
         }

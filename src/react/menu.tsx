@@ -10,8 +10,10 @@ import {
   useState,
 } from "react";
 import { MENU_TAG } from "../elements/menu.ts";
-import { classNames } from "./names.ts";
+import { MENUBAR_TAG, type MenubarElement } from "../elements/menubar.ts";
+import { classNames, type Named } from "./names.ts";
 import { TriggerContext } from "./trigger-context.ts";
+import { useStart } from "./use-start.ts";
 
 declare module "react" {
   namespace JSX {
@@ -20,6 +22,10 @@ declare module "react" {
         import("react").HTMLAttributes<HTMLElement>,
         HTMLElement
       >;
+      "smn-menubar": import("react").DetailedHTMLProps<
+        import("react").HTMLAttributes<MenubarElement>,
+        MenubarElement
+      > & { defer?: boolean };
     }
   }
 }
@@ -44,7 +50,7 @@ export interface MenuProps extends Omit<
   HTMLAttributes<HTMLElement>,
   "id" | "popover" | "role" | "tabIndex" | "aria-label" | "aria-labelledby"
 > {
-  /** `MenuItem`、`MenuCheckboxItem`、`MenuRadioGroup`、`MenuGroup`、`MenuSeparator` */
+  /** `MenuItem`、`MenuCheckboxItem`、`MenuRadioGroup`、`MenuGroup`、`Submenu`、`MenuSeparator` */
   children: ReactNode;
 }
 
@@ -67,6 +73,9 @@ export function Menu({ className, children, ...props }: MenuProps) {
   );
 }
 
+/** MenuBar の直下にいるか。JS が動くまで、Tab で1つずつ止まれるようにする */
+const BarContext = createContext(false);
+
 type ItemProps = Omit<ComponentPropsWithRef<"button">, "role" | "type" | "tabIndex">;
 
 /** 使えない項目にも移れるようにする。あることに気づけるように、`disabled` は使わない */
@@ -76,13 +85,14 @@ function Item({
   className,
   ...props
 }: ItemProps & { role: "menuitem" | "menuitemcheckbox" | "menuitemradio" }) {
+  const inBar = useContext(BarContext);
   return (
     <button
       {...props}
       aria-disabled={disabled || undefined}
       className={classNames("smn-menu-item", className)}
       role={role}
-      tabIndex={-1}
+      tabIndex={inBar ? 0 : -1}
       type="button"
     />
   );
@@ -200,4 +210,59 @@ export function MenuRadioItem({ value, onClick, ...props }: MenuRadioItemProps) 
 
 export function MenuSeparator() {
   return <div className="smn-menu-separator" role="separator" />;
+}
+
+export interface SubmenuProps {
+  /** 開く項目の文字 */
+  label: ReactNode;
+  disabled?: boolean;
+  /** `Menu` と同じもの */
+  children: ReactNode;
+}
+
+/** `Menu` か `MenuBar` の中に置く。項目と、それが開くメニューの組 */
+export function Submenu({ label, disabled, children }: SubmenuProps) {
+  const id = useId();
+  const itemId = `${id}-item`;
+  return (
+    <>
+      <Item aria-haspopup="menu" disabled={disabled} id={itemId} popoverTarget={id} role="menuitem">
+        {label}
+      </Item>
+      <MENU_TAG
+        aria-labelledby={itemId}
+        className="smn-popover smn-menu"
+        id={id}
+        popover="auto"
+        role="menu"
+        tabIndex={-1}
+      >
+        <BarContext value={false}>{children}</BarContext>
+      </MENU_TAG>
+    </>
+  );
+}
+
+export type MenuBarProps = Omit<
+  HTMLAttributes<HTMLElement>,
+  "role" | "aria-label" | "aria-labelledby"
+> &
+  Named & {
+    /** `Submenu` と `MenuItem` */
+    children: ReactNode;
+  };
+
+export function MenuBar({ className, children, ...props }: MenuBarProps) {
+  const ref = useStart<MenubarElement>();
+  return (
+    <MENUBAR_TAG
+      {...props}
+      className={classNames("smn-menubar", className)}
+      defer
+      ref={ref}
+      role="menubar"
+    >
+      <BarContext value={true}>{children}</BarContext>
+    </MENUBAR_TAG>
+  );
 }

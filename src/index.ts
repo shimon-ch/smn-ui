@@ -19,6 +19,14 @@ export {
   type TooltipTriggerProps,
 } from "./react/tooltip.tsx";
 export {
+  Combobox,
+  FilterableSelect,
+  type ComboboxOption,
+  type ComboboxProps,
+  type FilterableSelectOption,
+  type FilterableSelectProps,
+} from "./react/combobox.tsx";
+export {
   Checkbox,
   Radio,
   RadioGroup,
@@ -46,6 +54,7 @@ export { ToggleButton, type ToggleButtonProps } from "./react/toggle-button.tsx"
 export { FileField, type FileFieldProps } from "./react/file-field.tsx";
 export {
   Menu,
+  MenuBar,
   MenuCheckboxItem,
   MenuGroup,
   MenuItem,
@@ -53,6 +62,8 @@ export {
   MenuRadioItem,
   MenuSeparator,
   MenuTrigger,
+  Submenu,
+  type MenuBarProps,
   type MenuCheckboxItemProps,
   type MenuGroupProps,
   type MenuItemProps,
@@ -60,6 +71,7 @@ export {
   type MenuRadioGroupProps,
   type MenuRadioItemProps,
   type MenuTriggerProps,
+  type SubmenuProps,
 } from "./react/menu.tsx";
 export { Slider, type SliderProps } from "./react/slider.tsx";
 export {

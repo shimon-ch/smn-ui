@@ -4,13 +4,16 @@ import {
   Accordion,
   Button,
   Checkbox,
+  Combobox,
   Dialog,
   DialogClose,
   DialogTrigger,
   Disclosure,
   FileField,
+  FilterableSelect,
   IconButton,
   Menu,
+  MenuBar,
   MenuCheckboxItem,
   MenuItem,
   MenuRadioGroup,
@@ -24,6 +27,7 @@ import {
   RadioGroup,
   Select,
   Slider,
+  Submenu,
   Switch,
   Tab,
   TabList,
@@ -61,6 +65,18 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
 );
 
 const LONG = "長い名前でも崩れないことを確かめるための、とても長い文です。".repeat(3);
+const STAFF = [
+  ["takahashi", "高橋 結衣", "たかはし ゆい"],
+  ["tanaka", "田中 健", "たなか けん"],
+  ["sato", "佐藤 葵", "さとう あおい"],
+  ["suzuki", "鈴木 蓮", "すずき れん"],
+  ["ito", "伊藤 陽菜", "いとう ひな"],
+  ["watanabe", "渡辺 大翔", "わたなべ ひろと"],
+  ["yamamoto", "山本 さくら", "やまもと さくら"],
+  ["nakamura", "中村 ジェシカ", "なかむら じぇしか"],
+  ["kobayashi", "小林 悠真", "こばやし ゆうま"],
+  ["kato", "加藤 凛", "かとう りん"],
+].map(([value = "", label = "", reading = ""]) => ({ value, label, reading }));
 const GUESTS = ["父", "母", "子ども"];
 const WORST =
   "https://example.com/reservations/2027/01/very-long-unbreakable-path-segment-0123456789";
@@ -314,28 +330,84 @@ function Page() {
         </Section>
 
         <Section title="Toolbar、Menu">
-          <Toolbar aria-label="予約の操作">
-            <IconButton label="予約を足す">
-              <Icon d="M12 5v14M5 12h14" />
-            </IconButton>
-            <ToggleButton>確認待ちだけ</ToggleButton>
-            <Button>印刷する</Button>
-            <MenuTrigger>
-              <Button>{worst ? LONG : "ほかの操作"}</Button>
-              <Menu>
-                <MenuItem>{worst ? WORST : "内容を変更する"}</MenuItem>
-                <MenuItem disabled>控えを送る</MenuItem>
+          <div className="stack">
+            <Toolbar aria-label="予約の操作">
+              <IconButton label="予約を足す">
+                <Icon d="M12 5v14M5 12h14" />
+              </IconButton>
+              <ToggleButton>確認待ちだけ</ToggleButton>
+              <Button>印刷する</Button>
+              <MenuTrigger>
+                <Button>{worst ? LONG : "ほかの操作"}</Button>
+                <Menu>
+                  <MenuItem>{worst ? WORST : "内容を変更する"}</MenuItem>
+                  <MenuItem disabled>控えを送る</MenuItem>
+                  <Submenu label={worst ? LONG : "書き出す"}>
+                    <MenuItem>{worst ? WORST : "PDF"}</MenuItem>
+                    <MenuItem>CSV</MenuItem>
+                    <Submenu label="画像">
+                      <MenuItem>JPEG</MenuItem>
+                      <MenuItem>PNG</MenuItem>
+                    </Submenu>
+                  </Submenu>
+                  <MenuSeparator />
+                  <MenuCheckboxItem defaultChecked>済んだ予約も出す</MenuCheckboxItem>
+                  <MenuRadioGroup defaultValue="time" label="並び順">
+                    <MenuRadioItem value="time">時刻</MenuRadioItem>
+                    <MenuRadioItem value="name">名前</MenuRadioItem>
+                  </MenuRadioGroup>
+                  <MenuSeparator />
+                  <MenuItem variant="danger">予約を取り消す</MenuItem>
+                </Menu>
+              </MenuTrigger>
+            </Toolbar>
+            <MenuBar aria-label="写真の編集">
+              <Submenu label="ファイル">
+                <MenuItem>開く</MenuItem>
+                <Submenu label="書き出す">
+                  <MenuItem>JPEG</MenuItem>
+                  <MenuItem>PNG</MenuItem>
+                </Submenu>
                 <MenuSeparator />
-                <MenuCheckboxItem defaultChecked>済んだ予約も出す</MenuCheckboxItem>
-                <MenuRadioGroup defaultValue="time" label="並び順">
-                  <MenuRadioItem value="time">時刻</MenuRadioItem>
-                  <MenuRadioItem value="name">名前</MenuRadioItem>
-                </MenuRadioGroup>
-                <MenuSeparator />
-                <MenuItem variant="danger">予約を取り消す</MenuItem>
-              </Menu>
-            </MenuTrigger>
-          </Toolbar>
+                <MenuItem disabled>保存する</MenuItem>
+              </Submenu>
+              <Submenu label={worst ? LONG : "編集"}>
+                <MenuItem>元に戻す</MenuItem>
+                <MenuItem>やり直す</MenuItem>
+              </Submenu>
+              <Submenu label="表示">
+                <MenuCheckboxItem defaultChecked>目盛り</MenuCheckboxItem>
+                <MenuCheckboxItem>余白</MenuCheckboxItem>
+              </Submenu>
+            </MenuBar>
+          </div>
+        </Section>
+
+        <Section title="Combobox、FilterableSelect">
+          <div className="stack narrow">
+            <FilterableSelect
+              description="漢字でも、ふりがなでも探せます"
+              label={worst ? LONG : "担当"}
+              options={[
+                ...STAFF,
+                ...(worst
+                  ? [
+                      { value: "long", label: WORST },
+                      { value: "l2", label: LONG },
+                    ]
+                  : []),
+              ]}
+              required
+            />
+            <Combobox
+              label="撮影の場所"
+              options={[
+                { label: "店内", reading: "てんない" },
+                { label: "神社", reading: "じんじゃ" },
+                { label: "公園", reading: "こうえん" },
+              ]}
+            />
+          </div>
         </Section>
 
         <Section title="Slider、FileField">

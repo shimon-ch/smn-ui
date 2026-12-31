@@ -1,6 +1,8 @@
 import { afterEach, expect, test, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
+import "./combobox.ts";
 import "./menu.ts";
+import "./menubar.ts";
 import "./tabs.ts";
 import "./toolbar.ts";
 
@@ -35,4 +37,27 @@ test("smn-menu: React なしで使える", async () => {
   document.querySelector("button")?.focus();
   await userEvent.keyboard("{ArrowDown}");
   await vi.waitFor(() => expect(document.activeElement?.textContent).toBe("変更"));
+});
+
+test("smn-menubar: React なしで使える", async () => {
+  document.body.innerHTML = `<smn-menubar aria-label="編集">
+    <button role="menuitem" popovertarget="m1">ファイル</button><smn-menu id="m1" aria-label="ファイル"><button role="menuitem" tabindex="-1">開く</button></smn-menu>
+    <button role="menuitem">ヘルプ</button>
+  </smn-menubar>`;
+  document.querySelector("button")?.focus();
+  await userEvent.keyboard("{ArrowDown}");
+  await vi.waitFor(() => expect(document.activeElement?.textContent).toBe("開く"));
+  await userEvent.keyboard("{ArrowRight}");
+  expect(document.activeElement?.textContent).toBe("ヘルプ");
+});
+
+test("smn-combobox: React なしで使える", async () => {
+  document.body.innerHTML = `<smn-combobox><input role="combobox" aria-label="場所" aria-controls="l">
+    <div popover="manual"><div role="listbox" id="l" aria-label="場所"><div role="option">店内</div><div role="option">神社</div></div></div>
+  </smn-combobox>`;
+  const input = document.querySelector("input");
+  input?.focus();
+  await userEvent.keyboard("{ArrowUp}{Enter}");
+  expect(input?.value).toBe("神社");
+  expect(input?.ariaExpanded).toBe("false");
 });

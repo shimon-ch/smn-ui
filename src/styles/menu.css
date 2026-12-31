@@ -68,6 +68,50 @@
     visibility: visible;
   }
 
+  .smn-menu-item[aria-haspopup]::after {
+    content: "";
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin-inline-start: auto;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .smn-menu-item[aria-haspopup]:dir(rtl)::after {
+    scale: -1 1;
+  }
+
+  /* フォーカスが中へ移っても、どこから開いたかを残す */
+  .smn-menu-item[aria-haspopup]:has(+ :popover-open) {
+    background: var(--_hover);
+  }
+
+  .smn-menubar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--_u);
+  }
+
+  .smn-menubar > .smn-menu-item {
+    width: auto;
+  }
+
+  .smn-menubar > .smn-menu-item::after {
+    display: none;
+  }
+
+  @supports (position-area: block-end) {
+    /* 横に開く。どちらの横にも入らない狭い画面では、下か上に重ねる */
+    .smn-menu .smn-menu {
+      margin: calc(-1 * var(--_u) - 1px) 0;
+      position-area: inline-end span-block-end;
+      position-try-fallbacks:
+        flip-inline, flip-block, flip-inline flip-block, block-end span-all, block-start span-all,
+        --smn-below, --smn-above;
+    }
+  }
+
   .smn-menu-label {
     padding: calc(var(--_u) * 2) calc(var(--_u) * 3) var(--_u);
     font-size: var(--_small);
@@ -91,7 +135,8 @@
       opacity: 1;
     }
 
-    .smn-menu-item::before {
+    .smn-menu-item::before,
+    .smn-menu-item::after {
       forced-color-adjust: none;
       background: CanvasText;
     }

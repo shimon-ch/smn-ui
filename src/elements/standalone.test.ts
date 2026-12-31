@@ -1,9 +1,11 @@
 import { afterEach, expect, test, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
+import "./carousel.ts";
 import "./combobox.ts";
 import "./menu.ts";
 import "./menubar.ts";
 import "./tabs.ts";
+import "./toast-region.ts";
 import "./toolbar.ts";
 
 afterEach(() => document.body.replaceChildren());
@@ -60,4 +62,26 @@ test("smn-combobox: React なしで使える", async () => {
   await userEvent.keyboard("{ArrowUp}{Enter}");
   expect(input?.value).toBe("神社");
   expect(input?.ariaExpanded).toBe("false");
+});
+
+test("smn-toast-region: 時間で閉じるように頼み、中にいる間は待つ", async () => {
+  document.body.innerHTML = `<smn-toast-region><span role="status"></span><div popover="manual" role="region" aria-label="お知らせ">
+    <div data-toast="1" data-duration="600"><span data-message>送りました</span><button data-close>閉じる</button></div>
+  </div></smn-toast-region>`;
+  const seen = vi.fn<() => void>();
+  document.querySelector("smn-toast-region")?.addEventListener("toastclose", seen);
+  document.querySelector("button")?.focus();
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+  expect(seen).not.toHaveBeenCalled();
+  document.querySelector("button")?.blur();
+  await vi.waitFor(() => expect(seen).toHaveBeenCalledOnce(), { timeout: 2000 });
+});
+
+test("smn-carousel: 右から左に書く向きでも進む", async () => {
+  document.body.innerHTML = `<smn-carousel dir="rtl" position-text="{index}/{count}"><button data-go="1">次</button><span data-position></span>
+    <div data-track style="display:flex;overflow-x:auto;width:200px"><div style="flex:0 0 100%">1</div><div style="flex:0 0 100%">2</div></div></smn-carousel>`;
+  document.querySelector("button")?.focus();
+  await userEvent.keyboard("{Enter}");
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  expect(document.querySelector("[data-position]")?.textContent).toBe("2/2");
 });

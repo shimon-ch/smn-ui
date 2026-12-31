@@ -20,12 +20,14 @@
   "exports": {
     ".": "./src/index.ts",
     "./aria": "./src/aria/index.ts",
+    "./elements/carousel": "./src/elements/carousel.ts",
     "./elements/combobox": "./src/elements/combobox.ts",
     "./elements/menu": "./src/elements/menu.ts",
     "./elements/menubar": "./src/elements/menubar.ts",
     "./elements/number-field": "./src/elements/number-field.ts",
     "./elements/tabs": "./src/elements/tabs.ts",
     "./elements/toolbar": "./src/elements/toolbar.ts",
+    "./elements/toast-region": "./src/elements/toast-region.ts",
     "./elements/tooltip": "./src/elements/tooltip.ts",
     "./styles.css": "./src/styles/index.css",
     "./package.json": "./package.json"
@@ -34,12 +36,14 @@
     "exports": {
       ".": "./dist/index.js",
       "./aria": "./dist/aria/index.js",
+      "./elements/carousel": "./dist/elements/carousel.js",
       "./elements/combobox": "./dist/elements/combobox.js",
       "./elements/menu": "./dist/elements/menu.js",
       "./elements/menubar": "./dist/elements/menubar.js",
       "./elements/number-field": "./dist/elements/number-field.js",
       "./elements/tabs": "./dist/elements/tabs.js",
       "./elements/toolbar": "./dist/elements/toolbar.js",
+      "./elements/toast-region": "./dist/elements/toast-region.js",
       "./elements/tooltip": "./dist/elements/tooltip.js",
       "./styles.css": "./src/styles/index.css",
       "./package.json": "./package.json"

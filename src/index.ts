@@ -73,6 +73,31 @@ export {
   type MenuTriggerProps,
   type SubmenuProps,
 } from "./react/menu.tsx";
+export {
+  Breadcrumb,
+  BreadcrumbItem,
+  NavigationBar,
+  NavigationGroup,
+  NavigationItem,
+  type BreadcrumbItemProps,
+  type BreadcrumbProps,
+  type NavigationBarProps,
+  type NavigationGroupProps,
+  type NavigationItemProps,
+} from "./react/navigation.tsx";
+export {
+  Carousel,
+  CarouselSlide,
+  type CarouselProps,
+  type CarouselSlideProps,
+} from "./react/carousel.tsx";
+export {
+  createToastQueue,
+  ToastRegion,
+  type ToastOptions,
+  type ToastQueue,
+  type ToastRegionProps,
+} from "./react/toast.tsx";
 export { Slider, type SliderProps } from "./react/slider.tsx";
 export {
   Tab,

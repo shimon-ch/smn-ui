@@ -119,7 +119,9 @@ function define(): void {
       }
 
       #onToggle = (event: ToggleEvent): void => {
-        if (event.target === this && event.newState === "open") this.#focusEntry();
+        // toggle は遅れて届く。続けて押したキーで、もう中に入っていることがある
+        const inside = this.contains(this.ownerDocument.activeElement);
+        if (event.target === this && event.newState === "open" && !inside) this.#focusEntry();
       };
 
       /** ボタンを押してもフォーカスしない Safari では、戻る先をブラウザが覚えていない */

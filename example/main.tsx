@@ -2,6 +2,15 @@ import { type ReactNode, StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Accordion,
+  Breadcrumb,
+  BreadcrumbItem,
+  Carousel,
+  CarouselSlide,
+  createToastQueue,
+  NavigationBar,
+  NavigationGroup,
+  NavigationItem,
+  ToastRegion,
   Button,
   Checkbox,
   Combobox,
@@ -77,6 +86,8 @@ const STAFF = [
   ["kobayashi", "小林 悠真", "こばやし ゆうま"],
   ["kato", "加藤 凛", "かとう りん"],
 ].map(([value = "", label = "", reading = ""]) => ({ value, label, reading }));
+const toasts = createToastQueue();
+const WORKS = ["七五三", "成人式", "家族写真", "証明写真"];
 const GUESTS = ["父", "母", "子ども"];
 const WORST =
   "https://example.com/reservations/2027/01/very-long-unbreakable-path-segment-0123456789";
@@ -383,6 +394,73 @@ function Page() {
           </div>
         </Section>
 
+        <Section title="NavigationBar、Breadcrumb">
+          <div className="stack">
+            <NavigationBar aria-label="メイン">
+              <NavigationItem>
+                <a aria-current="page" href="#today">
+                  予約
+                </a>
+              </NavigationItem>
+              <NavigationItem>
+                <a href="#guests">{worst ? LONG : "お客様"}</a>
+              </NavigationItem>
+              <NavigationGroup label="設定">
+                <NavigationItem>
+                  <a href="#staff">{worst ? WORST : "担当"}</a>
+                </NavigationItem>
+                <NavigationItem>
+                  <a href="#hours">営業時間</a>
+                </NavigationItem>
+              </NavigationGroup>
+            </NavigationBar>
+            <Breadcrumb>
+              <BreadcrumbItem>
+                <a href="#top">ホーム</a>
+              </BreadcrumbItem>
+              <BreadcrumbItem>
+                <a href="#list">{worst ? WORST : "予約の一覧"}</a>
+              </BreadcrumbItem>
+              <BreadcrumbItem current>{worst ? LONG : "高橋 結衣さんの予約"}</BreadcrumbItem>
+            </Breadcrumb>
+          </div>
+        </Section>
+
+        <Section title="Carousel">
+          <Carousel aria-label="作例">
+            {WORKS.map((work) => (
+              <CarouselSlide className="work" key={work} label={work}>
+                {worst ? LONG : work}
+              </CarouselSlide>
+            ))}
+          </Carousel>
+        </Section>
+
+        <Section title="Toast">
+          <div className="line">
+            <Button
+              onClick={() =>
+                toasts.add({
+                  message: worst ? LONG : "予約を取り消しました",
+                  action: {
+                    label: "元に戻す",
+                    onClick: () => toasts.add({ message: "元に戻しました" }),
+                  },
+                })
+              }
+            >
+              知らせを出す
+            </Button>
+            <Button
+              onClick={() =>
+                toasts.add({ message: worst ? WORST : "控えを送りました", duration: 6000 })
+              }
+            >
+              6秒で閉じる知らせを出す
+            </Button>
+          </div>
+        </Section>
+
         <Section title="Combobox、FilterableSelect">
           <div className="stack narrow">
             <FilterableSelect
@@ -445,6 +523,7 @@ function Page() {
           </Accordion>
         </Section>
       </main>
+      <ToastRegion queue={toasts} />
     </div>
   );
 }

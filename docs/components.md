@@ -29,11 +29,11 @@
 | [Menu](./spec/menu.md) | 検討中 | WC | |
 | [Submenu、MenuBar](./spec/menu.md) | 検討中(Menu Elements) | WC | Menu の中に開くものと、横に並べるもの |
 | [Combobox、FilterableSelect](./spec/combobox.md) | 検討中 | WC | 日本語入力の変換中の操作に注意する |
-| NavigationBar | 検討中 | 標準 | |
-| Breadcrumb | 休止 | 標準 | |
-| Carousel | 調査 | WC | |
+| [NavigationBar](./spec/navigation-bar.md) | 検討中 | 標準 | |
+| [Breadcrumb](./spec/breadcrumb.md) | 休止 | 標準 | |
+| [Carousel](./spec/carousel.md) | 調査 | WC | |
 | DatePicker | 調査 | WC | |
-| Toast | 調査 | WC | 出す、消すの管理は React |
+| [Toast](./spec/toast.md) | 調査 | WC | 出す、消すの管理は React |
 | Alert、Avatar、Badge、Card、Icon、Image、List、Skeleton、Table、Tag、Text | 調査 | 標準 | 見た目が中心 |
 
 Flex は作らない。CSS の `display: flex` そのもので、部品にして足せるものがないため。

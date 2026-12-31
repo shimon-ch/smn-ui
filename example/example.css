@@ -63,3 +63,12 @@ body {
   --smn-color-accent: light-dark(#1c1d1f, #f0f0f0);
   --smn-radius: 0;
 }
+
+.work {
+  display: grid;
+  place-content: center;
+  min-height: 12rem;
+  padding: 1rem;
+  background: color-mix(in oklab, var(--smn-color-text) 7%, transparent);
+  border-radius: var(--smn-radius);
+}

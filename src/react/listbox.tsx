@@ -52,7 +52,7 @@ export function ListBox(props: ListBoxProps) {
     ...rest
   } = props;
   const ref = useStart<ListBoxElement>();
-  const values = useSelection(ref, props);
+  const values = useSelection(ref, props, form);
   const multiple = selection === "multiple";
   return (
     <>

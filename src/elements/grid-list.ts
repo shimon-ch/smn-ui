@@ -1,5 +1,7 @@
+import { observe } from "../aria/observe.ts";
 import { FOCUSABLE, isAvailable, isPlainKey, isRtl, nextIndex } from "../aria/roving-focus.ts";
 import { itemList } from "./item-list.ts";
+import { startable, type Startable } from "./startable.ts";
 
 export const GRID_LIST_TAG = "smn-grid-list";
 
@@ -7,6 +9,9 @@ export const GRID_LIST_TAG = "smn-grid-list";
 export type ItemActionEvent = CustomEvent<{ readonly value: string }>;
 
 declare global {
+  interface HTMLElementTagNameMap {
+    "smn-grid-list": GridListElement;
+  }
   interface HTMLElementEventMap {
     itemaction: ItemActionEvent;
   }
@@ -19,34 +24,15 @@ declare global {
  * - `actionable`: Enter で `itemaction` を出す
  * - `defer`: `start()` を呼ぶまで属性を書き換えない
  */
-export interface GridListElement extends HTMLElement {
-  start(): void;
-  stop(): void;
-}
+export type GridListElement = Startable;
 
 function define(): void {
   if (typeof customElements === "undefined" || customElements.get(GRID_LIST_TAG)) return;
 
   customElements.define(
     GRID_LIST_TAG,
-    class extends HTMLElement implements GridListElement {
-      #stop: AbortController | null = null;
-      #started = false;
-
-      connectedCallback(): void {
-        if (this.#started || !this.hasAttribute("defer")) this.start();
-      }
-
-      disconnectedCallback(): void {
-        this.#stop?.abort();
-        this.#stop = null;
-      }
-
-      start(): void {
-        this.#started = true;
-        if (this.#stop || !this.isConnected) return;
-        this.#stop = new AbortController();
-        const { signal } = this.#stop;
+    class extends startable() implements GridListElement {
+      setup(signal: AbortSignal): void {
         if (!this.hasAttribute("role")) this.setAttribute("role", "grid");
         if (this.hasAttribute("multiple")) this.ariaMultiSelectable = "true";
 
@@ -55,7 +41,7 @@ function define(): void {
         itemList(
           this,
           {
-            items: this.#rows,
+            all: this.#all,
             isInner: (target, row) => {
               const control = target.closest(`${FOCUSABLE}, label`);
               return control !== null && control !== row && row.contains(control);
@@ -65,21 +51,15 @@ function define(): void {
           signal,
         );
 
-        const observer = new MutationObserver(this.#skipInner);
-        observer.observe(this, { childList: true, subtree: true });
-        signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+        observe(this, { childList: true, subtree: true }, this.#skipInner, signal);
         this.#skipInner();
       }
 
-      stop(): void {
-        this.#started = false;
-        this.disconnectedCallback();
-      }
+      #all = (): HTMLElement[] => [...this.querySelectorAll<HTMLElement>("[role=row]")];
 
-      #rows = (): HTMLElement[] =>
-        [...this.querySelectorAll<HTMLElement>("[role=row]")].filter((row) =>
-          row.checkVisibility(),
-        );
+      #rows(): HTMLElement[] {
+        return this.#all().filter((row) => row.checkVisibility());
+      }
 
       #inner(row: HTMLElement): HTMLElement[] {
         return [...row.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(isAvailable);
@@ -87,7 +67,7 @@ function define(): void {
 
       /** Tab で止まる場所を1つにする。行の中へは、横の矢印で入る */
       #skipInner = (): void => {
-        for (const row of this.#rows()) {
+        for (const row of this.#all()) {
           for (const item of row.querySelectorAll<HTMLElement>(FOCUSABLE)) {
             if (item.tabIndex !== -1) item.tabIndex = -1;
           }

@@ -1,8 +1,9 @@
 "use client";
-import { type HTMLAttributes, useEffect } from "react";
-import { TAG_GROUP_TAG, type TagGroupElement, type TagRemoveEvent } from "../elements/tag-group.ts";
+import type { HTMLAttributes } from "react";
+import { TAG_GROUP_TAG, type TagGroupElement } from "../elements/tag-group.ts";
 import { classNames, type Named } from "./names.ts";
 import { useStart } from "./use-start.ts";
+import { useElementEvent } from "./use-element-event.ts";
 
 declare module "react" {
   namespace JSX {
@@ -46,12 +47,7 @@ export function TagGroup({
 }: TagGroupProps) {
   const ref = useStart<TagGroupElement>();
 
-  useEffect(() => {
-    const element = ref.current;
-    const listener = (event: TagRemoveEvent) => onRemove(event.detail.value);
-    element?.addEventListener("tagremove", listener);
-    return () => element?.removeEventListener("tagremove", listener);
-  }, [ref, onRemove]);
+  useElementEvent(ref, "tagremove", (event) => onRemove(event.detail.value));
 
   return (
     <TAG_GROUP_TAG
@@ -66,7 +62,7 @@ export function TagGroup({
       {/* oxlint-disable-next-line jsx-a11y/no-redundant-roles */}
       <ul role="list">
         {items.map(({ value, label }) => (
-          <li className="smn-tag" key={value}>
+          <li className="smn-tag-item" key={value}>
             <span>{label}</span>
             <button
               aria-label={removeText.replace("{label}", label)}

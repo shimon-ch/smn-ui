@@ -42,17 +42,16 @@ export {
 export {
   Heading,
   Keyboard,
-  Link,
   List,
   Separator,
   Text,
   type HeadingProps,
   type KeyboardProps,
-  type LinkProps,
   type ListProps,
   type SeparatorProps,
   type TextProps,
 } from "./react/text.tsx";
+export { Link, type LinkProps } from "./react/link.tsx";
 export {
   Accordion,
   Disclosure,
@@ -61,9 +60,12 @@ export {
 } from "./react/disclosure.tsx";
 export {
   Popover,
+  PopoverClose,
+  PreviewTrigger,
   PopoverTrigger,
   type PopoverProps,
   type PopoverTriggerProps,
+  type PreviewTriggerProps,
 } from "./react/popover.tsx";
 export { Select, type SelectProps } from "./react/select.tsx";
 export {
@@ -90,6 +92,7 @@ export {
   type RadioProps,
   type SwitchProps,
 } from "./react/choice.tsx";
+export { CheckboxGroup, type CheckboxGroupProps } from "./react/checkbox-group.tsx";
 export {
   Calendar,
   RangeCalendar,

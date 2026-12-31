@@ -1,5 +1,7 @@
 import { describeDate, makeDate, parseYear, splitDate } from "../aria/date.ts";
 import { formatNumber, parseNumber } from "../aria/number.ts";
+import { observe } from "../aria/observe.ts";
+import { startable, type Startable } from "./startable.ts";
 
 export const DATE_FIELD_TAG = "smn-date-field";
 
@@ -7,6 +9,9 @@ export const DATE_FIELD_TAG = "smn-date-field";
 export type DateChangeEvent = CustomEvent<{ readonly value: string }>;
 
 declare global {
+  interface HTMLElementTagNameMap {
+    "smn-date-field": DateFieldElement;
+  }
   interface HTMLElementEventMap {
     datechange: DateChangeEvent;
   }
@@ -18,15 +23,14 @@ declare global {
  *
  * - `min`、`max`: 「2027-01-05」の形
  * - `incomplete-text`、`invalid-text`、`range-text`: 直し方の文
+ * - `locale`: 読めた日付を書く言葉。書かなければ `ja-JP`
  * - `defer`: `start()` を呼ぶまで、読めた日付を書かない
  */
-export interface DateFieldElement extends HTMLElement {
+export interface DateFieldElement extends Startable {
   /** 「2027-01-05」の形。空か、日付と読めないときは `""` */
   readonly value: string;
   /** 外から値を変える。イベントは出さない */
   setValue(value: string): void;
-  start(): void;
-  stop(): void;
 }
 
 type Part = "year" | "month" | "day";
@@ -36,47 +40,19 @@ function define(): void {
 
   customElements.define(
     DATE_FIELD_TAG,
-    class extends HTMLElement implements DateFieldElement {
-      #stop: AbortController | null = null;
-      #started = false;
+    class extends startable() implements DateFieldElement {
       #value = "";
 
-      connectedCallback(): void {
-        if (this.#started || !this.hasAttribute("defer")) this.start();
-      }
-
-      disconnectedCallback(): void {
-        this.#stop?.abort();
-        this.#stop = null;
-      }
-
-      start(): void {
-        this.#started = true;
-        if (this.#stop || !this.isConnected) return;
-        this.#stop = new AbortController();
-        const { signal } = this.#stop;
+      setup(signal: AbortSignal): void {
         this.addEventListener("input", this.#onInput, { signal });
         this.addEventListener("change", this.#onChange, { signal });
         this.addEventListener("focusout", this.#onFocusOut, { signal });
         this.ownerDocument.addEventListener("reset", this.#onReset, { signal });
         this.#value = this.querySelector<HTMLInputElement>("input[type=hidden]")?.value ?? "";
+        const recheck = () => this.#update(!this.contains(this.ownerDocument.activeElement));
+        observe(this, { attributeFilter: ["min", "max"] }, recheck, signal);
         // 動き始める前に打たれた日付を受け取る
         this.#update(false);
-      }
-
-      stop(): void {
-        this.#started = false;
-        this.disconnectedCallback();
-      }
-
-      static observedAttributes = ["min", "max"];
-
-      attributeChangedCallback(_name: string, before: string | null, after: string | null): void {
-        if (!this.#stop || before === after) return;
-        // 同じ更新の中で値も変わることがある。変わり終わってから確かめる
-        queueMicrotask(() => {
-          if (this.#stop) this.#update(!this.contains(this.ownerDocument.activeElement));
-        });
       }
 
       get value(): string {
@@ -123,6 +99,10 @@ function define(): void {
         return outside ? { value: "", problem: this.#text("range-text") } : { value, problem: "" };
       }
 
+      get #locale(): string {
+        return this.getAttribute("locale") || "ja-JP";
+      }
+
       #text(name: string): string {
         return this.getAttribute(name) || "日付を確かめてください";
       }
@@ -133,7 +113,7 @@ function define(): void {
         this.#part("year")?.setCustomValidity(problem);
         const reading = this.querySelector<HTMLElement>("[data-reading]");
         if (!reading) return;
-        const text = value === "" ? (done ? problem : "") : describeDate(value);
+        const text = value === "" ? (done ? problem : "") : describeDate(value, this.#locale);
         if (reading.textContent !== text) reading.textContent = text;
         reading.toggleAttribute("data-problem", value === "" && text !== "");
       }

@@ -204,3 +204,88 @@ test("候補が多くて一覧がはみ出しても、Tab は次の欄へ移る"
   await userEvent.keyboard("{ArrowLeft}{Tab}");
   expect(document.activeElement?.textContent).toBe("次");
 });
+
+test("親が断った選択は、欄に残らない", async () => {
+  await mount(
+    <>
+      <FilterableSelect label="担当" onValueChange={changed} options={STAFF} value="1" />
+      <Combobox label="場所" onChange={() => {}} options={[{ label: "店内" }]} value="神社" />
+    </>,
+  );
+  input().focus();
+  await userEvent.keyboard("{ArrowDown}{ArrowDown}{Enter}");
+  expect(changed.mock.calls).toEqual([["2"]]);
+  await expect.poll(() => input().value).toBe("高橋 結衣");
+  await userEvent.keyboard("{Tab}{ArrowDown}{Enter}");
+  const place = page.getByRole("combobox", { name: "場所" });
+  await expect.element(place).toHaveValue("神社");
+  await userEvent.keyboard("{Alt>}{ArrowDown}{/Alt}");
+  await expect.element(page.getByRole("option", { name: "店内" })).not.toBeChecked();
+});
+
+function Search({ held = false }: { held?: boolean }) {
+  const [query, setQuery] = useState("");
+  const [value, setValue] = useState("2");
+  return (
+    <form>
+      <FilterableSelect
+        filter={false}
+        label="担当"
+        name="staff"
+        onInput={(event) => setQuery(event.currentTarget.value)}
+        options={STAFF.filter(({ label }) => query === "" || label.startsWith(query))}
+        {...(held ? { value, onValueChange: setValue } : { defaultValue: "2" })}
+      />
+    </form>
+  );
+}
+
+test("候補を入れ替えて、選んでいるものがなくなっても、打った文字と値を失わない", async () => {
+  for (const held of [false, true]) {
+    await mount(<Search held={held} />);
+    await userEvent.fill(input(), "高");
+    expect([input().value, shown(), sent()]).toEqual(["高", ["高橋 結衣"], "2"]);
+    await userEvent.fill(input(), "高い");
+    await userEvent.keyboard("{Tab}");
+    await expect.poll(() => [input().value, sent()]).toEqual(["田中 健", "2"]);
+  }
+});
+
+test("親が描き直しても、選んだ値を失わない", async () => {
+  function Parent() {
+    const [count, setCount] = useState(0);
+    return (
+      <form>
+        <button onClick={() => setCount(1)} type="button">
+          描き直す
+        </button>
+        <FilterableSelect defaultValue="2" label={`担当${count}`} name="staff" options={STAFF} />
+      </form>
+    );
+  }
+  await mount(<Parent />);
+  await userEvent.fill(input(), "Tom");
+  await userEvent.click(page.getByRole("button", { name: "描き直す" }));
+  expect([input().value, sent()]).toEqual(["Tom", "3"]);
+});
+
+test.each([
+  ["親が持つ", { value: "3" }],
+  ["部品が持つ", { defaultValue: "3" }],
+])("候補が後から届く間は、文字を空にして、値だけを送る(値は%s)", async (_, held) => {
+  function Late() {
+    const [ready, setReady] = useState(false);
+    return (
+      <form>
+        <button onClick={() => setReady(true)} type="button">
+          届く
+        </button>
+        <FilterableSelect label="担当" name="staff" options={ready ? STAFF : []} {...held} />
+      </form>
+    );
+  }
+  await mount(<Late />);
+  expect([input().value, sent()]).toEqual(["", "3"]);
+  await userEvent.click(page.getByRole("button", { name: "届く" }));
+  expect([input().value, sent()]).toEqual(["Tom", "3"]);
+});

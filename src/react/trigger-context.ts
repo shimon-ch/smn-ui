@@ -8,6 +8,10 @@ export interface TriggerContextValue {
   readonly menuButtonId?: string;
   readonly tooltipId?: string;
   readonly dialogId?: string;
+  /** 乗ったとき、フォーカスしたときに開く Popover */
+  readonly previewId?: string;
+  /** 入っている Popover。`PopoverClose` が閉じる相手 */
+  readonly closesPopover?: string;
   /** 入っている Dialog。`DialogClose` が閉じる相手 */
   readonly closes?: string;
 }

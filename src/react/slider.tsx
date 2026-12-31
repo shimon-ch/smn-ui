@@ -44,7 +44,7 @@ export function Slider({
   const [own, setOwn] = useState(defaultValue);
   const current = value ?? own;
   const box = useRef<HTMLDivElement>(null);
-  useFormReset(box, (input) => setOwn(input.valueAsNumber));
+  useFormReset(box, () => setOwn(defaultValue));
   return (
     <Field
       className={className}

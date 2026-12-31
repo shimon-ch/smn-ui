@@ -10,7 +10,7 @@ export default defineConfig({
       "src/index.ts",
       "src/aria/index.ts",
       "src/elements/*.ts",
-      "!src/elements/item-list.ts",
+      "!src/elements/{item-list,startable}.ts",
       "!src/**/*.test.ts",
     ],
     platform: "neutral",

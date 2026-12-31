@@ -55,6 +55,8 @@ Flex は作らない。CSS の `display: flex` そのもので、部品にして
 | [Meter、ProgressBar、ProgressList](./spec/progress.md) | 標準 | `<meter>`、`<progress>` |
 | [ListBox](./spec/listbox.md)、[GridList](./spec/grid-list.md) | WC | |
 | [TagGroup、TokenField](./spec/tag-group.md) | WC | |
+| [CheckboxGroup](./spec/checkbox.md) | 標準 | `<fieldset>` と `<legend>` |
+| [PreviewTrigger、PopoverClose](./spec/popover.md) | 標準 | リンクの先を少し見せる。`interestfor` |
 | [ToggleButtonGroup](./spec/toggle-button-group.md) | 標準 | `<input type="radio">` と `<input type="checkbox">` |
 | [Calendar、RangeCalendar](./spec/date-picker.md) | React | どの日を並べ、選べるかが、アプリの状態で決まる |
 | [DateField、DateRangePicker](./spec/date-picker.md) | WC | |
@@ -67,3 +69,14 @@ Flex は作らない。CSS の `display: flex` そのもので、部品にして
 | [Autocomplete](./spec/autocomplete.md) | WC | Combobox の一覧を、開いたままにする |
 | [Wizard](./spec/wizard.md) | React | |
 | [Virtualizer](./spec/virtualizer.md) | 標準 | `content-visibility` |
+
+## 作っていないもの
+
+React Aria Components にはあるが、ここにはない。要る場面が出てから考える。
+
+| もの | 今の代わり |
+|---|---|
+| 一覧の項目を引きずって並べ替える(`useDragAndDrop`) | 「上へ」「下へ」のボタンを行に置く |
+| Table の列の幅を変える、行を選ぶ、セルを矢印キーで移る | 行を選ぶなら `GridList`。並べ替えは、見出しに `Button` を置く |
+| 吹き出しの先の三角(`OverlayArrow`) | なし |
+| 選んだ印が隣へ滑る動き(`SelectionIndicator`、`SharedElementTransition`) | なし。動きは、目的を言えるときだけ付ける |

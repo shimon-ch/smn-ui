@@ -115,9 +115,28 @@ test("押し続けると繰り返し、離すと止まる", async () => {
   await vi.waitFor(() => expect(Number(input().value)).toBeGreaterThan(4));
   button.dispatchEvent(new PointerEvent("pointerup", { bubbles: true }));
   const { value } = input();
-  button.click();
+  // 離したときに届く click。マウスと指では detail が 1 になる
+  button.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1 }));
   await new Promise((resolve) => setTimeout(resolve, 200));
   expect(input().value).toBe(value);
+});
+
+test("押し続けたまま外で離しても、次のキーボードの操作を受け取る", async () => {
+  await mount(<People />);
+  const button = get(HTMLButtonElement, "[data-step='1']");
+  button.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0 }));
+  await vi.waitFor(() => expect(Number(input().value)).toBeGreaterThan(4));
+  button.dispatchEvent(new PointerEvent("pointerleave"));
+  const before = Number(input().value);
+  button.focus();
+  await userEvent.keyboard("{Enter}");
+  expect(Number(input().value)).toBe(before + 1);
+});
+
+test("親が断った数は、欄に残らない", async () => {
+  await mount(<NumberField label="人数" value={2} />);
+  await userEvent.click(page.getByRole("button", { name: "人数 増やす" }));
+  expect(input().value).toBe("2");
 });
 
 test("親が値を変えると、欄も変わる", async () => {

@@ -3,6 +3,7 @@ import { type ComponentPropsWithRef, useEffect, useId, useRef } from "react";
 import { formatNumber, parseNumber } from "../aria/number.ts";
 import { NUMBER_FIELD_TAG } from "../elements/number-field.ts";
 import { Field, type FieldProps, useField } from "./field.tsx";
+import { useRedraw } from "./use-redraw.ts";
 
 declare module "react" {
   namespace JSX {
@@ -75,6 +76,7 @@ export function NumberField({
   const { control, ...field } = useField(props, texts);
   const buttonId = useId();
   const box = useRef<HTMLElement>(null);
+  const redraw = useRedraw();
   const inactive = props.disabled || props.readOnly;
 
   // 「1.」や全角の途中を書き換えないように、数として違うときだけ文字を直す
@@ -120,6 +122,7 @@ export function NumberField({
           onChange={(event) => {
             onChange?.(event);
             onValueChange?.(parseNumber(event.target.value));
+            redraw();
           }}
           type="text"
         />

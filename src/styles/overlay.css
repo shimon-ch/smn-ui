@@ -119,7 +119,7 @@
   }
 
   /* キーボードで始めた操作は動かさない */
-  :root:has([popovertarget]:focus-visible) .smn-popover,
+  :root:has(:is([popovertarget], [interestfor]):focus-visible) .smn-popover,
   :root:has([interestfor]:focus-visible) .smn-tooltip {
     transition: none;
   }
@@ -148,11 +148,14 @@
 /* どちらにも入りきらないときは、空いている高さに縮め、中を送れるようにする */
 @position-try --smn-below {
   position-area: block-end span-all;
+  /* 狭い画面で、端に貼り付かないようにする */
+  margin-inline: 0.5rem;
   min-height: 10rem;
   max-height: calc(100% - 1rem);
 }
 
 @position-try --smn-above {
   position-area: block-start span-all;
+  margin-inline: 0.5rem;
   max-height: calc(100% - 1rem);
 }

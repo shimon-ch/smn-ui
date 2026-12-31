@@ -128,6 +128,7 @@ export function MenuCheckboxItem({
       aria-checked={current}
       onClick={(event) => {
         onClick?.(event);
+        if (event.defaultPrevented) return;
         setOwn(!current);
         onCheckedChange?.(!current);
       }}
@@ -201,7 +202,7 @@ export function MenuRadioItem({ value, onClick, ...props }: MenuRadioItemProps) 
       aria-checked={group.value === value}
       onClick={(event) => {
         onClick?.(event);
-        group.select(value);
+        if (!event.defaultPrevented) group.select(value);
       }}
       role="menuitemradio"
     />

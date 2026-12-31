@@ -3,6 +3,7 @@ import { type ComponentPropsWithRef, useEffect, useRef, useState } from "react";
 import { tokenInput } from "../aria/token-input.ts";
 import { Field, type FieldProps, useField } from "./field.tsx";
 import { TagGroup } from "./tag-group.tsx";
+import { useFormReset } from "./use-form-reset.ts";
 
 export interface TokenFieldProps
   extends
@@ -38,6 +39,7 @@ export function TokenField({
   const tags = useRef<HTMLDivElement>(null);
   const [own, setOwn] = useState(defaultValue);
   const tokens = value ?? own;
+  useFormReset(tags, () => setOwn(defaultValue));
 
   const change = (next: readonly string[]) => {
     setOwn(next);

@@ -8,6 +8,8 @@ export function pressRepeat(button: HTMLElement, action: () => void, signal: Abo
 
   const stop = () => clearTimeout(timer);
   const repeat = () => {
+    // 押している間に使えなくなると、離したことが届かない
+    if (button.matches(":disabled")) return;
     repeated = true;
     action();
     timer = window.setTimeout(repeat, INTERVAL);
@@ -28,9 +30,10 @@ export function pressRepeat(button: HTMLElement, action: () => void, signal: Abo
   button.addEventListener("contextmenu", (event) => event.preventDefault(), { signal });
   button.addEventListener(
     "click",
-    () => {
+    (event) => {
       stop();
-      if (!repeated) action();
+      // 押し続けた後に外で離すと、click が届かないまま残る。キーボードの click は detail が 0
+      if (!repeated || event.detail === 0) action();
       repeated = false;
     },
     { signal },

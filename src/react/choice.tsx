@@ -1,5 +1,6 @@
 "use client";
 import {
+  type ChangeEvent,
   type ComponentPropsWithRef,
   createContext,
   type ReactNode,
@@ -8,6 +9,7 @@ import {
   useId,
   useMemo,
 } from "react";
+import { CheckboxGroupContext } from "./checkbox-group-context.ts";
 import { Description, FieldError, type FieldProps, RequiredMark, useField } from "./field.tsx";
 import { classNames, ids } from "./names.ts";
 
@@ -26,11 +28,13 @@ function Choice({
   error,
   className,
   after,
+  invalid = false,
   ...props
 }: ChoiceProps & {
   kind: "checkbox" | "radio" | "switch";
   error?: ReactNode;
   after?: ReactNode;
+  invalid?: boolean;
 }) {
   const id = useId();
   const descriptionId = description == null ? undefined : `${id}-description`;
@@ -42,7 +46,7 @@ function Choice({
           {...props}
           aria-describedby={ids(props["aria-describedby"], errorId, descriptionId)}
           // 組の誤りは RadioGroup が伝える。radio の役割は aria-invalid を持てない
-          aria-invalid={kind === "radio" ? undefined : errorId !== undefined}
+          aria-invalid={kind === "radio" ? undefined : invalid || errorId !== undefined}
           role={kind === "switch" ? "switch" : undefined}
           type={kind === "radio" ? "radio" : "checkbox"}
         />
@@ -71,9 +75,11 @@ export interface CheckboxProps extends ChoiceProps {
 }
 
 export function Checkbox({ indeterminate = false, requiredText, ref, ...props }: CheckboxProps) {
+  const inGroup = useGroup(props);
   return (
     <Choice
       {...props}
+      {...inGroup}
       after={props.required && <RequiredMark text={requiredText} />}
       kind="checkbox"
       // 属性がなく、プロパティでしか渡せない。押すと外れるので、描画のたびに当て直す
@@ -83,6 +89,25 @@ export function Checkbox({ indeterminate = false, requiredText, ref, ...props }:
       }}
     />
   );
+}
+
+/** `CheckboxGroup` の中では、選んでいるかと送る名前を、組が決める。まとめて選ぶ欄は `value` を書かない */
+function useGroup({ value, disabled, onChange }: Omit<CheckboxProps, "children">) {
+  const group = useContext(CheckboxGroupContext);
+  if (!group || typeof value !== "string") return {};
+  return {
+    ...(group.values === undefined
+      ? { defaultChecked: group.defaultValues.includes(value) }
+      : { checked: group.values.includes(value) }),
+    "data-group-value": true,
+    disabled: disabled ?? group.disabled,
+    invalid: group.invalid,
+    name: group.name,
+    onChange: (event: ChangeEvent<HTMLInputElement>) => {
+      onChange?.(event);
+      group.onToggle(value, event.target.checked);
+    },
+  };
 }
 
 export type SwitchProps = Omit<ChoiceProps, "required">;

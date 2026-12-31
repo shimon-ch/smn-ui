@@ -1,4 +1,13 @@
+import { observe } from "../aria/observe.ts";
+import { startable, type Startable } from "./startable.ts";
+
 export const CAROUSEL_TAG = "smn-carousel";
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "smn-carousel": CarouselElement;
+  }
+}
 
 /** 送り終わったとみなすまでの、動きのない時間 */
 const SETTLE = 120;
@@ -8,52 +17,28 @@ const SETTLE = 120;
  * あれば使うもの: `[data-go="-1"]` と `[data-go="1"]` のボタン、今の位置を書く `[data-position]`。
  * `position-text` の `{index}` と `{count}` を、番号と数に置き換える。
  */
-export interface CarouselElement extends HTMLElement {
-  start(): void;
-  stop(): void;
-}
+export type CarouselElement = Startable;
 
 function define(): void {
   if (typeof customElements === "undefined" || customElements.get(CAROUSEL_TAG)) return;
 
   customElements.define(
     CAROUSEL_TAG,
-    class extends HTMLElement implements CarouselElement {
-      #stop: AbortController | null = null;
-      #started = false;
+    class extends startable() implements CarouselElement {
       #settleTimer = 0;
       /** 送っている先。続けて押したとき、途中の位置でなく、ここから数える */
       #target: number | null = null;
 
-      connectedCallback(): void {
-        if (this.#started || !this.hasAttribute("defer")) this.start();
-      }
-
-      disconnectedCallback(): void {
-        this.#stop?.abort();
-        this.#stop = null;
-        clearTimeout(this.#settleTimer);
-      }
-
-      start(): void {
-        this.#started = true;
+      setup(signal: AbortSignal): void {
         const track = this.#track;
-        if (this.#stop || !this.isConnected || !track) return;
-        this.#stop = new AbortController();
-        const { signal } = this.#stop;
+        if (!track) return;
         this.addEventListener("click", this.#onClick, { signal });
         track.addEventListener("scroll", this.#onScroll, { signal, passive: true });
-        const observer = new MutationObserver(this.#settle);
-        observer.observe(track, { childList: true });
-        signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+        observe(track, { childList: true }, this.#settle, signal);
+        signal.addEventListener("abort", () => clearTimeout(this.#settleTimer), { once: true });
         this.#settle();
         // 最初の位置は読み上げない。書いた後で、変化を伝える場所にする
         requestAnimationFrame(() => this.#position?.setAttribute("role", "status"));
-      }
-
-      stop(): void {
-        this.#started = false;
-        this.disconnectedCallback();
       }
 
       get #track(): HTMLElement | null {

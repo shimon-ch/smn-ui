@@ -3,6 +3,12 @@ import { typeahead } from "../aria/typeahead.ts";
 
 export const MENU_TAG = "smn-menu";
 
+declare global {
+  interface HTMLElementTagNameMap {
+    "smn-menu": HTMLElement;
+  }
+}
+
 export const MENU_ITEM = "[role=menuitem], [role=menuitemcheckbox], [role=menuitemradio]";
 /** 通りすぎただけでは開かず、斜めに動いて中へ入る間は閉じない長さ */
 const HOVER_DELAY = 250;

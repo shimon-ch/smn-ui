@@ -1,6 +1,6 @@
 "use client";
 import {
-  type ComponentPropsWithRef,
+  type HTMLAttributes,
   createContext,
   type ReactNode,
   useContext,
@@ -33,7 +33,7 @@ function useWizard(name: string): WizardState {
 }
 
 export type WizardProps = Omit<
-  ComponentPropsWithRef<"div">,
+  HTMLAttributes<HTMLDivElement>,
   "defaultValue" | "onChange" | "aria-label" | "aria-labelledby" | "role"
 > &
   Named & {

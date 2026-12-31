@@ -1,12 +1,10 @@
 "use client";
-import { type ComponentPropsWithRef, type RefObject, useEffect, useState } from "react";
-import {
-  COMBOBOX_TAG,
-  type ComboboxChangeEvent,
-  type ComboboxElement,
-} from "../elements/combobox.ts";
+import { type ComponentPropsWithRef, type RefObject, useEffect, useRef, useState } from "react";
+import { COMBOBOX_TAG, type ComboboxElement } from "../elements/combobox.ts";
 import { Field, type FieldProps, useField } from "./field.tsx";
+import { useRedraw } from "./use-redraw.ts";
 import { useStart } from "./use-start.ts";
+import { useElementEvent } from "./use-element-event.ts";
 
 declare module "react" {
   namespace JSX {
@@ -103,11 +101,11 @@ function Parts({
         />
         {restrict && (
           <input
-            defaultValue={restrict.value}
             disabled={input.disabled}
             form={input.form}
             name={restrict.name}
             type="hidden"
+            value={restrict.value}
           />
         )}
         {/* キーボードでは矢印で開ける。Tab で止まる場所を増やさない */}
@@ -211,25 +209,29 @@ export function FilterableSelect({
   ...input
 }: FilterableSelectProps) {
   const ref = useStart<ComboboxElement>();
-  const labelOf = (wanted: string) => options.find((o) => o.value === wanted)?.label ?? "";
+  const labelOf = (wanted: string) => options.find((o) => o.value === wanted)?.label;
   // 初めの値は変えない。変えると、フォームを戻したときの値も変わる
   const [initial] = useState(() => {
     const first = value ?? defaultValue;
-    return { value: first, label: labelOf(first) };
+    return { value: first, label: labelOf(first) ?? "" };
   });
-  const current = value === undefined ? undefined : labelOf(value);
+  const [own, setOwn] = useState(initial.value);
+  const current = value ?? own;
+  const text = labelOf(current);
+  const redraw = useRedraw();
+  const shown = useRef(current);
 
   useEffect(() => {
-    if (current !== undefined) ref.current?.setText(current);
-  }, [ref, current]);
+    // 選んだ後で候補が入れ替わり、選んだものがなくなることがある。文字は消さずに残す
+    if (text !== undefined || shown.current !== current) ref.current?.setText(text ?? "", current);
+    shown.current = current;
+  });
 
-  useEffect(() => {
-    const element = ref.current;
-    if (!element || !onValueChange) return;
-    const listener = (event: ComboboxChangeEvent) => onValueChange(event.detail.value);
-    element.addEventListener("comboboxchange", listener);
-    return () => element.removeEventListener("comboboxchange", listener);
-  }, [ref, onValueChange]);
+  useElementEvent(ref, "comboboxchange", (event) => {
+    setOwn(event.detail.value);
+    onValueChange?.(event.detail.value);
+    redraw();
+  });
 
   return (
     <Parts
@@ -237,7 +239,7 @@ export function FilterableSelect({
       className={className}
       elementRef={ref}
       input={{ ...input, defaultValue: initial.label }}
-      restrict={{ name, value: initial.value, emptyText }}
+      restrict={{ name, value: current, emptyText }}
     />
   );
 }

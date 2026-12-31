@@ -2,9 +2,11 @@ import { hasOpened, interest } from "../aria/interest.ts";
 
 export const TOOLTIP_TAG = "smn-tooltip";
 
-/** 監視は文書に1つでよい。最初の要素がつながったら始め、最後の要素が外れたら止める */
-const connected = new Set<object>();
-let stop: AbortController | null = null;
+declare global {
+  interface HTMLElementTagNameMap {
+    "smn-tooltip": HTMLElement;
+  }
+}
 
 function define(): void {
   // サーバーには customElements がない
@@ -13,6 +15,8 @@ function define(): void {
   customElements.define(
     TOOLTIP_TAG,
     class extends HTMLElement {
+      #stop: AbortController | null = null;
+
       constructor() {
         super();
         // ブラウザが自分で開くときの合図。Chromium だけが出す
@@ -24,17 +28,12 @@ function define(): void {
       connectedCallback(): void {
         if (!this.hasAttribute("popover")) this.setAttribute("popover", "hint");
         if (!this.hasAttribute("role")) this.setAttribute("role", "tooltip");
-        connected.add(this);
-        if (stop) return;
-        stop = new AbortController();
-        interest(this.ownerDocument, stop.signal);
+        this.#stop = new AbortController();
+        interest(this.ownerDocument, this.#stop.signal);
       }
 
       disconnectedCallback(): void {
-        connected.delete(this);
-        if (connected.size > 0) return;
-        stop?.abort();
-        stop = null;
+        this.#stop?.abort();
       }
     },
   );

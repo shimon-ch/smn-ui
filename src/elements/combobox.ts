@@ -1,6 +1,8 @@
+import { observe } from "../aria/observe.ts";
 import { nextIndex } from "../aria/roving-focus.ts";
 import { matchesSearch, searchKey, withoutPendingRomaji } from "../aria/search.ts";
 import { setInputValue } from "../aria/set-value.ts";
+import { startable, type Startable } from "./startable.ts";
 
 export const COMBOBOX_TAG = "smn-combobox";
 
@@ -13,6 +15,9 @@ export type ComboboxChangeEvent = CustomEvent<{ readonly value: string }>;
 export type OptionSelectEvent = CustomEvent<{ readonly value: string }>;
 
 declare global {
+  interface HTMLElementTagNameMap {
+    "smn-combobox": ComboboxElement;
+  }
   interface HTMLElementEventMap {
     comboboxchange: ComboboxChangeEvent;
     optionselect: OptionSelectEvent;
@@ -28,11 +33,14 @@ declare global {
  * - `nofilter`: 絞り込みを利用者に任せる
  * - `count-text`: 候補の数を読み上げる文。`{count}` を数に置き換える
  */
-export interface ComboboxElement extends HTMLElement {
-  start(): void;
-  stop(): void;
-  /** 外から値を変える。イベントは出さない */
-  setText(text: string): void;
+export interface ComboboxElement extends Startable {
+  /** 選んでいる値。`restrict` で使う */
+  readonly value: string;
+  /**
+   * 決まった文字を外から変える。変わらなければ、打っている途中の文字を残す。イベントは出さない。
+   * 候補にない文字のときは、`value` に送る値を書く。
+   */
+  setText(text: string, value?: string): void;
 }
 
 function define(): void {
@@ -40,39 +48,30 @@ function define(): void {
 
   customElements.define(
     COMBOBOX_TAG,
-    class extends HTMLElement implements ComboboxElement {
-      #stop: AbortController | null = null;
-      #started = false;
+    class extends startable() implements ComboboxElement {
       #active: HTMLElement | null = null;
       /** 最後に決まった文字。`restrict` で、候補にない文字を戻す先 */
       #settled = "";
+      /** 文字ごとの値。選んだ後で候補が入れ替わっても、値を失わない */
+      readonly #values = new Map<string, string>();
       #writing = false;
       #pressed = false;
       /** 絞り込みに使っている文字。打つまでは空で、すべてを出す */
       #query = "";
       #announceTimer = 0;
 
-      connectedCallback(): void {
-        if (this.#started || !this.hasAttribute("defer")) this.start();
-      }
-
-      disconnectedCallback(): void {
-        this.#stop?.abort();
-        this.#stop = null;
-        clearTimeout(this.#announceTimer);
-      }
-
-      start(): void {
-        this.#started = true;
+      setup(signal: AbortSignal): void {
         const input = this.#input;
         const popup = this.#popup;
-        if (this.#stop || !this.isConnected || !input || !popup) return;
-        this.#stop = new AbortController();
-        const { signal } = this.#stop;
+        if (!input || !popup) return;
 
         for (const option of this.#options()) option.id ||= crypto.randomUUID();
         this.#settled = input.value;
+        const sent = this.value;
+        if (input.value !== "") this.#values.set(input.value, sent);
         this.#reflect();
+        // 候補が後から届き、文字をまだ出せないことがある。送る値は消さない
+        if (input.value === "" && this.#hidden) this.#hidden.value = sent;
         this.#setExpanded(this.#isOpen);
         if (this.#inline) this.#filter();
 
@@ -91,27 +90,28 @@ function define(): void {
         popup.addEventListener("pointermove", this.#onPointerMove, { signal });
         this.ownerDocument.addEventListener("reset", this.#onReset, { signal });
 
-        const observer = new MutationObserver(() => {
-          for (const option of this.#options()) option.id ||= crypto.randomUUID();
-          if (this.#isOpen) this.#filter();
-        });
-        observer.observe(popup, { childList: true, subtree: true });
-        signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+        observe(popup, { childList: true, subtree: true }, this.#onOptionsChange, signal);
+        signal.addEventListener("abort", () => clearTimeout(this.#announceTimer), { once: true });
       }
 
-      stop(): void {
-        this.#started = false;
-        this.disconnectedCallback();
+      get value(): string {
+        return this.#hidden?.value ?? "";
       }
 
-      setText(text: string): void {
-        if (this.#input) this.#input.value = text;
+      setText(text: string, value?: string): void {
+        if (value !== undefined && text !== "") this.#values.set(text, value);
+        if (text !== this.#settled && this.#input) this.#input.value = text;
         this.#settled = text;
         this.#reflect();
+        if (value !== undefined && this.#hidden) this.#hidden.value = value;
       }
 
       get #input(): HTMLInputElement | null {
         return this.querySelector<HTMLInputElement>("input[role=combobox]");
+      }
+
+      get #hidden(): HTMLInputElement | null {
+        return this.querySelector<HTMLInputElement>("input[type=hidden]");
       }
 
       get #popup(): HTMLElement | null {
@@ -152,9 +152,10 @@ function define(): void {
       #reflect(): boolean {
         const chosen = this.#options().find((option) => this.#label(option) === this.#settled);
         for (const option of this.#options()) option.ariaSelected = String(option === chosen);
-        const hidden = this.querySelector<HTMLInputElement>("input[type=hidden]");
-        const value = chosen?.dataset["value"] ?? "";
+        const hidden = this.#hidden;
+        const value = chosen?.dataset["value"] ?? this.#values.get(this.#settled) ?? "";
         if (!hidden || hidden.value === value) return false;
+        this.#values.set(this.#settled, value);
         hidden.value = value;
         return true;
       }
@@ -165,12 +166,13 @@ function define(): void {
         this.#writing = true;
         setInputValue(input, text);
         this.#writing = false;
-        this.#settled = text;
+        // 使う側が値を持ち、変えることを断ると、書いた文字がその場で戻る
+        this.#settled = input.value;
         if (this.#reflect() && this.#restrict) this.#notify();
       }
 
       #notify(): void {
-        const value = this.querySelector<HTMLInputElement>("input[type=hidden]")?.value ?? "";
+        const { value } = this;
         this.dispatchEvent(new CustomEvent("comboboxchange", { bubbles: true, detail: { value } }));
       }
 
@@ -288,14 +290,26 @@ function define(): void {
         this.#setActive(null);
         const count = this.#filter();
         if (this.#inline) {
-          // 打ってすぐ Enter で選べるように、最初の候補を選んでおく
-          const first = this.#shown().find((option) => option.ariaDisabled !== "true");
-          this.#setActive(input.value === "" ? null : (first ?? null));
+          this.#markFirst();
           return;
         }
         // 自由に書ける欄では、候補がないことは誤りでない
         if (count === 0 && !(this.#restrict && this.querySelector("[data-empty]"))) this.#close();
         else this.#show();
+      };
+
+      /** 開いたままの一覧では、打ってすぐ Enter で選べるように、最初の候補に印を付けておく */
+      #markFirst(): void {
+        if (this.#active || this.#input?.value === "") return;
+        this.#setActive(this.#shown().find((option) => option.ariaDisabled !== "true") ?? null);
+      }
+
+      /** 打った文字に合わせて、候補が後から入れ替わることがある */
+      #onOptionsChange = (): void => {
+        for (const option of this.#options()) option.id ||= crypto.randomUUID();
+        if (!this.#isOpen) return;
+        this.#filter();
+        if (this.#inline) this.#markFirst();
       };
 
       #onInputClick = (): void => {

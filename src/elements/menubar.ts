@@ -1,53 +1,40 @@
+import { observe } from "../aria/observe.ts";
 import { isAvailable, isPlainKey, isRtl, nextIndex, rovingFocus } from "../aria/roving-focus.ts";
 import { MENU_ITEM, MENU_TAG, openByPointer, submenuOf } from "./menu.ts";
+import { startable, type Startable } from "./startable.ts";
 
 export const MENUBAR_TAG = "smn-menubar";
 
-/** `defer` を付けると、`start()` を呼ぶまで属性を書き換えない */
-export interface MenubarElement extends HTMLElement {
-  start(): void;
-  stop(): void;
+declare global {
+  interface HTMLElementTagNameMap {
+    "smn-menubar": MenubarElement;
+  }
 }
+
+/** `defer` を付けると、`start()` を呼ぶまで属性を書き換えない */
+export type MenubarElement = Startable;
 
 function define(): void {
   if (typeof customElements === "undefined" || customElements.get(MENUBAR_TAG)) return;
 
   customElements.define(
     MENUBAR_TAG,
-    class extends HTMLElement implements MenubarElement {
-      #stop: AbortController | null = null;
-      #started = false;
-
-      connectedCallback(): void {
-        if (this.#started || !this.hasAttribute("defer")) this.start();
-      }
-
-      disconnectedCallback(): void {
-        this.#stop?.abort();
-        this.#stop = null;
-      }
-
-      start(): void {
-        this.#started = true;
-        if (this.#stop || !this.isConnected) return;
-        this.#stop = new AbortController();
-        const { signal } = this.#stop;
+    class extends startable() implements MenubarElement {
+      setup(signal: AbortSignal): void {
         if (!this.hasAttribute("role")) this.setAttribute("role", "menubar");
         const sync = rovingFocus(
           this,
           { items: this.#items, axis: "inline", wrap: true, onMove: this.#follow },
           signal,
         );
-        const observer = new MutationObserver(sync);
-        observer.observe(this, { childList: true, subtree: true, attributeFilter: ["hidden"] });
-        signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+        observe(
+          this,
+          { childList: true, subtree: true, attributeFilter: ["hidden"] },
+          sync,
+          signal,
+        );
         this.addEventListener("keydown", this.#onMenuKeyDown, { signal });
         this.addEventListener("pointermove", this.#onPointerMove, { signal });
-      }
-
-      stop(): void {
-        this.#started = false;
-        this.disconnectedCallback();
       }
 
       #items = (): HTMLElement[] =>

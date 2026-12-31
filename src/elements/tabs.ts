@@ -1,4 +1,6 @@
+import { observe } from "../aria/observe.ts";
 import { FOCUSABLE, isAvailable, rovingFocus } from "../aria/roving-focus.ts";
+import { startable, type Startable } from "./startable.ts";
 
 export const TABS_TAG = "smn-tabs";
 
@@ -6,15 +8,16 @@ export const TABS_TAG = "smn-tabs";
 export type TabSelectEvent = CustomEvent<{ readonly value: string }>;
 
 declare global {
+  interface HTMLElementTagNameMap {
+    "smn-tabs": TabsElement;
+  }
   interface HTMLElementEventMap {
     tabselect: TabSelectEvent;
   }
 }
 
 /** `defer` を付けると、`start()` を呼ぶまで属性を書き換えない */
-export interface TabsElement extends HTMLElement {
-  start(): void;
-  stop(): void;
+export interface TabsElement extends Startable {
   /** 知らせずに切り替える */
   select(value: string): void;
 }
@@ -28,26 +31,10 @@ function define(): void {
 
   customElements.define(
     TABS_TAG,
-    class extends HTMLElement implements TabsElement {
-      #stop: AbortController | null = null;
-      #started = false;
+    class extends startable() implements TabsElement {
       #value: string | null = null;
 
-      connectedCallback(): void {
-        if (this.#started || !this.hasAttribute("defer")) this.start();
-      }
-
-      disconnectedCallback(): void {
-        this.#stop?.abort();
-        this.#stop = null;
-      }
-
-      start(): void {
-        this.#started = true;
-        if (this.#stop || !this.isConnected) return;
-        this.#stop = new AbortController();
-        const { signal } = this.#stop;
-
+      setup(signal: AbortSignal): void {
         const sync = rovingFocus(
           this,
           {
@@ -69,19 +56,9 @@ function define(): void {
         };
         this.addEventListener("click", this.#onClick, { signal });
         this.addEventListener("beforematch", this.#onFound, { signal });
-        const observer = new MutationObserver(update);
-        observer.observe(this, {
-          childList: true,
-          subtree: true,
-          attributeFilter: ["disabled"],
-        });
-        signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+        const changes = { childList: true, subtree: true, attributeFilter: ["disabled"] };
+        observe(this, changes, update, signal);
         update();
-      }
-
-      stop(): void {
-        this.#started = false;
-        this.disconnectedCallback();
       }
 
       select(value: string): void {
@@ -157,7 +134,9 @@ function define(): void {
             panel.ariaHidden = "true";
           }
           // 中に移れるものがあれば、面そのものには止まらない
-          if (isSelected && !panel.querySelector(FOCUSABLE)) panel.tabIndex = 0;
+          const stops = [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)];
+          const reachable = stops.some((item) => item.tabIndex >= 0 && isAvailable(item));
+          if (isSelected && !reachable) panel.tabIndex = 0;
           else panel.removeAttribute("tabindex");
         }
       }

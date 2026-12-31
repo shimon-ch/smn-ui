@@ -98,3 +98,18 @@ test("Carousel: ほかの方法で送っても、今の位置がそろう", asyn
   get(HTMLElement, ".smn-carousel-slide:last-child a").focus();
   await vi.waitFor(() => expect(position()).toBe("3件中3件目"));
 });
+
+test("Carousel: 部品の種類として読む名前も替えられる", async () => {
+  await mount(
+    <Carousel aria-label="Works" aria-roledescription="carousel">
+      <CarouselSlide aria-roledescription="slide" label="One">
+        1
+      </CarouselSlide>
+    </Carousel>,
+  );
+  const names = [...document.querySelectorAll("[aria-roledescription]")];
+  expect(names.map((part) => part.getAttribute("aria-roledescription"))).toEqual([
+    "carousel",
+    "slide",
+  ]);
+});

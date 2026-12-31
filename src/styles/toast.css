@@ -1,6 +1,8 @@
 @layer smn.components {
   .smn-toasts {
-    inset: auto 0 0 auto;
+    inset: auto;
+    inset-block-end: 0;
+    inset-inline-end: 0;
     width: min(26rem, 100vw);
     max-height: 100dvh;
     margin: 0;

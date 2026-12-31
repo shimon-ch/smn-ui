@@ -107,3 +107,26 @@ test("チェックの項目は開いたまま切り替わり、1つだけ選ぶ�
   expect(act.mock.calls.flat()).toEqual(["終日true", "name"]);
   expect(get(HTMLElement, "[role=menuitemradio][aria-checked=true]").textContent).toBe("名前");
 });
+
+test("onClick で止めると、選んだことにならない", async () => {
+  const changed = vi.fn<(value: unknown) => void>();
+  await mount(
+    <MenuTrigger>
+      <Button>表示</Button>
+      <Menu>
+        <MenuCheckboxItem onCheckedChange={changed} onClick={(event) => event.preventDefault()}>
+          人数
+        </MenuCheckboxItem>
+        <MenuRadioGroup label="並べ方" onValueChange={changed}>
+          <MenuRadioItem onClick={(event) => event.preventDefault()} value="time">
+            時刻順
+          </MenuRadioItem>
+        </MenuRadioGroup>
+      </Menu>
+    </MenuTrigger>,
+  );
+  await userEvent.click(page.getByRole("button", { name: "表示" }));
+  await userEvent.click(page.getByRole("menuitemcheckbox", { name: "人数" }));
+  await userEvent.click(page.getByRole("menuitemradio", { name: "時刻順" }));
+  expect(changed).not.toHaveBeenCalled();
+});

@@ -5,13 +5,13 @@ import {
   type HTMLAttributes,
   type ReactNode,
   useContext,
-  useEffect,
   useState,
 } from "react";
-import { TREE_TAG, type TreeElement, type TreeToggleEvent } from "../elements/tree.ts";
+import { TREE_TAG, type TreeElement } from "../elements/tree.ts";
 import { classNames, type Named } from "./names.ts";
 import { type Selection, useSelection } from "./use-selection.ts";
 import { useStart } from "./use-start.ts";
+import { useElementEvent } from "./use-element-event.ts";
 
 declare module "react" {
   namespace JSX {
@@ -63,18 +63,13 @@ export function Tree(props: TreeProps) {
   const [own, setOwn] = useState(defaultExpanded);
   const open = expanded ?? own;
 
-  useEffect(() => {
-    const element = ref.current;
-    const listener = (event: TreeToggleEvent) => {
-      event.preventDefault();
-      const { value: target, expanded: opens } = event.detail;
-      const next = opens ? [...open, target] : open.filter((other) => other !== target);
-      setOwn(next);
-      onExpandedChange?.(next);
-    };
-    element?.addEventListener("treetoggle", listener);
-    return () => element?.removeEventListener("treetoggle", listener);
-  }, [ref, open, onExpandedChange]);
+  useElementEvent(ref, "treetoggle", (event) => {
+    event.preventDefault();
+    const { value: target, expanded: opens } = event.detail;
+    const next = opens ? [...open, target] : open.filter((other) => other !== target);
+    setOwn(next);
+    onExpandedChange?.(next);
+  });
 
   return (
     <TREE_TAG

@@ -1,8 +1,9 @@
 "use client";
-import { type ComponentPropsWithRef, type ReactNode, useEffect } from "react";
-import type { ComboboxElement, OptionSelectEvent } from "../elements/combobox.ts";
+import type { ComponentPropsWithRef, ReactNode } from "react";
+import type { ComboboxElement } from "../elements/combobox.ts";
 import { Field, type FieldProps, useField } from "./field.tsx";
 import { useStart } from "./use-start.ts";
+import { useElementEvent } from "./use-element-event.ts";
 
 export interface AutocompleteOption {
   readonly value: string;
@@ -49,12 +50,7 @@ export function Autocomplete({
   const { control, ...field } = useField(input, texts);
   const listId = `${control.id}-list`;
 
-  useEffect(() => {
-    const element = ref.current;
-    const listener = (event: OptionSelectEvent) => onSelect(event.detail.value);
-    element?.addEventListener("optionselect", listener);
-    return () => element?.removeEventListener("optionselect", listener);
-  }, [ref, onSelect]);
+  useElementEvent(ref, "optionselect", (event) => onSelect(event.detail.value));
 
   return (
     <Field

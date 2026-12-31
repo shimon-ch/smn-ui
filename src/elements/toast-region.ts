@@ -1,3 +1,6 @@
+import { observe } from "../aria/observe.ts";
+import { startable, type Startable } from "./startable.ts";
+
 export const TOAST_REGION_TAG = "smn-toast-region";
 
 const TICK = 200;
@@ -5,6 +8,9 @@ const TICK = 200;
 const ANNOUNCE_DELAY = 150;
 
 declare global {
+  interface HTMLElementTagNameMap {
+    "smn-toast-region": ToastRegionElement;
+  }
   interface HTMLElementEventMap {
     /** 閉じるように頼まれた。`target` がその知らせ。消すのは、置いた側の仕事 */
     toastclose: Event;
@@ -16,19 +22,14 @@ declare global {
  * 知らせの中: 読み上げる文 `[data-message]`、閉じるボタン `[data-close]`、操作のボタン。
  * `[data-toast]` の `data-duration` に、閉じるまでのミリ秒を書ける。
  */
-export interface ToastRegionElement extends HTMLElement {
-  start(): void;
-  stop(): void;
-}
+export type ToastRegionElement = Startable;
 
 function define(): void {
   if (typeof customElements === "undefined" || customElements.get(TOAST_REGION_TAG)) return;
 
   customElements.define(
     TOAST_REGION_TAG,
-    class extends HTMLElement implements ToastRegionElement {
-      #stop: AbortController | null = null;
-      #started = false;
+    class extends startable() implements ToastRegionElement {
       #seen = new WeakSet<Element>();
       #left = new WeakMap<Element, number>();
       #timer = 0;
@@ -39,36 +40,19 @@ function define(): void {
       /** フォーカスごと消えた知らせの、並びの中の位置 */
       #lost: number | null = null;
 
-      connectedCallback(): void {
-        if (this.#started || !this.hasAttribute("defer")) this.start();
-      }
-
-      disconnectedCallback(): void {
-        this.#stop?.abort();
-        this.#stop = null;
-        clearInterval(this.#timer);
-        clearTimeout(this.#announceTimer);
-        this.#timer = 0;
-      }
-
-      start(): void {
-        this.#started = true;
+      setup(signal: AbortSignal): void {
         const popup = this.#popup;
-        if (this.#stop || !this.isConnected || !popup) return;
-        this.#stop = new AbortController();
-        const { signal } = this.#stop;
+        if (!popup) return;
         this.addEventListener("click", this.#onClick, { signal });
         this.addEventListener("keydown", this.#onKeyDown, { signal });
         this.addEventListener("focusin", this.#onFocusIn, { signal });
-        const observer = new MutationObserver(this.#sync);
-        observer.observe(popup, { childList: true, subtree: true });
-        signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+        observe(popup, { childList: true, subtree: true }, this.#sync, signal);
+        const stopTimers = () => {
+          this.#watchTime(false);
+          clearTimeout(this.#announceTimer);
+        };
+        signal.addEventListener("abort", stopTimers, { once: true });
         this.#sync();
-      }
-
-      stop(): void {
-        this.#started = false;
-        this.disconnectedCallback();
       }
 
       get #popup(): HTMLElement | null {

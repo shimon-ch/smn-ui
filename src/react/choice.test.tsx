@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { afterEach, expect, test, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
-import { Checkbox, Radio, RadioGroup, Switch } from "../index.ts";
+import { Checkbox, CheckboxGroup, Radio, RadioGroup, Switch } from "../index.ts";
 import { get, mount, unmount, violations } from "./testing.tsx";
 
 afterEach(unmount);
@@ -96,4 +96,83 @@ test("Switch: 文を押すと切り替わり、Space でも切り替わる", asy
   await userEvent.keyboard(" ");
   await expect.element(box).not.toBeChecked();
   expect(await violations(host)).toEqual([]);
+});
+
+const ways = (
+  <>
+    <Checkbox description="平日の10時から" value="tel">
+      電話
+    </Checkbox>
+    <Checkbox value="mail">メール</Checkbox>
+    <Checkbox disabled value="fax">
+      FAX
+    </Checkbox>
+  </>
+);
+const sentWays = () => new FormData(get(HTMLFormElement, "form")).getAll("by");
+
+test("CheckboxGroup: 名前と必須と誤りが伝わり、1つも選ばないと送れない", async () => {
+  const host = await mount(
+    <form>
+      <CheckboxGroup
+        description="いくつでも"
+        error="連絡の方法を選んでください"
+        label="連絡の方法"
+        name="by"
+        required
+      >
+        {ways}
+      </CheckboxGroup>
+    </form>,
+  );
+  const group = page.getByRole("group");
+  await expect.element(group).toHaveAccessibleName("連絡の方法 必須");
+  await expect.element(group).toHaveAccessibleDescription("連絡の方法を選んでください いくつでも");
+  await expect.element(page.getByRole("checkbox", { name: "メール" })).toBeInvalid();
+  const form = get(HTMLFormElement, "form");
+  const first = get(HTMLInputElement, "input");
+  expect([form.checkValidity(), first.validationMessage]).toEqual([false, "1つ以上選んでください"]);
+  await userEvent.click(page.getByText("メール"));
+  expect([form.checkValidity(), sentWays()]).toEqual([true, ["mail"]]);
+  await userEvent.click(page.getByText("メール"));
+  expect(form.checkValidity()).toBe(false);
+  expect(await violations(host)).toEqual([]);
+});
+
+test("CheckboxGroup: React が動く前に選んだものも残り、選び直すたびに全体を渡す", async () => {
+  const changed = vi.fn<(value: readonly string[]) => void>();
+  await mount(
+    <form>
+      <CheckboxGroup defaultValue={["mail"]} label="連絡" name="by" onValueChange={changed}>
+        {ways}
+      </CheckboxGroup>
+    </form>,
+    (host) => host.querySelector("input")?.click(),
+  );
+  expect(sentWays()).toEqual(["tel", "mail"]);
+  await userEvent.click(page.getByText("メール"));
+  expect(changed).toHaveBeenLastCalledWith(["tel"]);
+  await userEvent.click(page.getByText("メール"));
+  expect(changed).toHaveBeenLastCalledWith(["tel", "mail"]);
+});
+
+test("CheckboxGroup: 親が値を持て、断った選択は出ない。まとめて選ぶ欄も置ける", async () => {
+  const changed = vi.fn<(value: readonly string[]) => void>();
+  await mount(
+    <form>
+      <CheckboxGroup label="連絡" name="by" onValueChange={changed} value={["mail"]}>
+        <Checkbox checked={false} indeterminate onChange={() => changed(["tel", "mail"])}>
+          すべて
+        </Checkbox>
+        {ways}
+      </CheckboxGroup>
+    </form>,
+  );
+  await userEvent.click(page.getByText("電話"));
+  expect(changed).toHaveBeenLastCalledWith(["mail", "tel"]);
+  await userEvent.click(page.getByText("メール"));
+  expect(changed).toHaveBeenLastCalledWith([]);
+  expect(sentWays()).toEqual(["mail"]);
+  await userEvent.click(page.getByText("すべて"));
+  expect(changed).toHaveBeenLastCalledWith(["tel", "mail"]);
 });

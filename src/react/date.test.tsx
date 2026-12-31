@@ -324,3 +324,13 @@ test("axe で違反がない", async () => {
   await userEvent.click(page.getByRole("button", { name: "カレンダーから選ぶ" }).first());
   expect(await violations(main)).toEqual([]);
 });
+
+test("日付と月の表は、ほかの言葉でも書ける", async () => {
+  await mount(<DatePicker defaultValue="2027-01-05" label="Date" locale="en-US" />);
+  expect(reading()).toBe("Tuesday, January 5, 2027");
+  await userEvent.click(page.getByRole("button", { name: "カレンダーから選ぶ" }));
+  await expect.element(page.getByRole("grid", { name: "January 2027" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Wednesday, January 6" })).toBeVisible();
+  await userEvent.click(page.getByRole("button", { name: "Wednesday, January 6" }));
+  await expect.poll(() => reading()).toBe("Wednesday, January 6, 2027");
+});

@@ -384,3 +384,12 @@ test("axe で違反がない", async () => {
   );
   expect(await violations(main)).toEqual([]);
 });
+
+test("Tag は文の中に置ける。一覧の札の形が混ざらない", async () => {
+  await mount(
+    <Text>
+      種類は<Tag>七五三</Tag>です
+    </Text>,
+  );
+  expect(getComputedStyle(get(HTMLElement, ".smn-tag")).display).toBe("inline-block");
+});

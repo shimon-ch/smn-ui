@@ -4,6 +4,12 @@ import { setInputValue } from "../aria/set-value.ts";
 
 export const NUMBER_FIELD_TAG = "smn-number-field";
 
+declare global {
+  interface HTMLElementTagNameMap {
+    "smn-number-field": HTMLElement;
+  }
+}
+
 /** 読み上げた後に残すと、画面を順に読む人が、余分な数字に出会う */
 const STATUS_LIFETIME = 2000;
 

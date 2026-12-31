@@ -1,6 +1,7 @@
 "use client";
-import { type RefObject, useEffect, useState } from "react";
-import type { ItemSelectEvent } from "../elements/item-list.ts";
+import { type RefObject, useState } from "react";
+import { useFormReset } from "./use-form-reset.ts";
+import { useElementEvent } from "./use-element-event.ts";
 
 export interface NoSelection {
   selection?: "none";
@@ -33,23 +34,25 @@ const toValues = (value: string | readonly string[] | null | undefined): readonl
 export function useSelection(
   ref: RefObject<HTMLElement | null>,
   props: Selection,
+  formId?: string,
 ): readonly string[] {
   const [own, setOwn] = useState(toValues(props.defaultValue));
+  const current = props.value === undefined ? own : toValues(props.value);
+  useFormReset(ref, () => setOwn(toValues(props.defaultValue)), formId);
 
-  useEffect(() => {
-    const element = ref.current;
-    const listener = (event: ItemSelectEvent) => {
-      event.preventDefault();
-      const { values } = event.detail;
+  useElementEvent(ref, "itemselect", (event) => {
+    event.preventDefault();
+    const { values, added, removed } = event.detail;
+    if (props.selection === "multiple") {
+      // 絞り込みなどで一覧から外した項目も、選んだままにする
+      const next = [...current.filter((value) => !removed.includes(value)), ...added];
+      setOwn(next);
+      props.onValueChange?.(next);
+    } else if (props.selection === "single" && values[0] !== undefined) {
       setOwn(values);
-      if (props.selection === "multiple") props.onValueChange?.(values);
-      else if (props.selection === "single" && values[0] !== undefined) {
-        props.onValueChange?.(values[0]);
-      }
-    };
-    element?.addEventListener("itemselect", listener);
-    return () => element?.removeEventListener("itemselect", listener);
+      props.onValueChange?.(values[0]);
+    }
   });
 
-  return props.value === undefined ? own : toValues(props.value);
+  return current;
 }

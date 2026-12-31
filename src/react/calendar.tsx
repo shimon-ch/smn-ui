@@ -12,9 +12,9 @@ import {
   addDays,
   addMonths,
   clampDate,
+  describeYear,
   type FirstDay,
   formatDate,
-  japaneseYear,
   monthWeeks,
   nextDate,
   splitDate,
@@ -30,6 +30,8 @@ export interface CalendarOptions {
   isDateUnavailable?: ((date: string) => boolean) | undefined;
   /** 週の始まり。0 は日曜日、1 は月曜日 */
   firstDay?: FirstDay | undefined;
+  /** 日付と曜日を書く言葉。`ja` で始まるときは、年に和暦を添える */
+  locale?: string | undefined;
 }
 
 interface CalendarTexts {
@@ -88,6 +90,7 @@ function CalendarBase({
   max,
   isDateUnavailable,
   firstDay = 0,
+  locale = "ja-JP",
   previousText = "前の月",
   nextText = "次の月",
   yearText = "年",
@@ -168,6 +171,8 @@ function CalendarBase({
   const first = Math.max(Number(min?.slice(0, 4) ?? 0), year - YEARS_AROUND);
   const last = Math.min(Number(max?.slice(0, 4) ?? 9999), year + YEARS_AROUND);
   const sunday = "2023-01-01";
+  const title = formatDate(cursor, locale, { year: "numeric", month: "long" });
+  const separator = locale.startsWith("ja") ? "、" : ", ";
 
   return (
     <div
@@ -186,7 +191,7 @@ function CalendarBase({
           >
             {Array.from({ length: Math.max(last - first + 1, 1) }, (_, i) => first + i).map((y) => (
               <option key={y} value={y}>
-                {`${y}年(${japaneseYear(`${y}${cursor.slice(4, 8)}01`)})`}
+                {describeYear(`${y}${cursor.slice(4, 8)}01`, locale)}
               </option>
             ))}
           </select>
@@ -200,7 +205,7 @@ function CalendarBase({
           >
             {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
               <option disabled={m !== month && blocked(m - month)} key={m} value={m}>
-                {`${m}月`}
+                {formatDate(`2000-${String(m).padStart(2, "0")}-01`, locale, { month: "long" })}
               </option>
             ))}
           </select>
@@ -209,10 +214,10 @@ function CalendarBase({
       </div>
       <span className="smn-visually-hidden" role="status">
         {/* 開いただけでは読まない。月を移したときだけ伝える */}
-        {turned && formatDate(cursor, "ja-JP", { year: "numeric", month: "long" })}
+        {turned && title}
       </span>
       <table
-        aria-label={formatDate(cursor, "ja-JP", { year: "numeric", month: "long" })}
+        aria-label={title}
         aria-multiselectable={multiple}
         onKeyDown={onKeyDown}
         // 表の形のまま、矢印キーで移れることを伝える。APG の日付の例と同じ
@@ -222,8 +227,8 @@ function CalendarBase({
         <thead>
           <tr>
             {Array.from({ length: 7 }, (_, i) => addDays(sunday, i + firstDay)).map((day) => (
-              <th abbr={formatDate(day, "ja-JP", { weekday: "long" })} key={day} scope="col">
-                {formatDate(day, "ja-JP", { weekday: "short" })}
+              <th abbr={formatDate(day, locale, { weekday: "long" })} key={day} scope="col">
+                {formatDate(day, locale, { weekday: "short" })}
               </th>
             ))}
           </tr>
@@ -240,7 +245,7 @@ function CalendarBase({
                 const isToday = date === now;
                 const name = [
                   isToday && todayText,
-                  formatDate(date, "ja-JP", { month: "long", day: "numeric", weekday: "long" }),
+                  formatDate(date, locale, { month: "long", day: "numeric", weekday: "long" }),
                   selected && (note ?? selectedText),
                 ];
                 return (
@@ -251,7 +256,7 @@ function CalendarBase({
                   >
                     <button
                       aria-disabled={disabled || undefined}
-                      aria-label={name.filter(Boolean).join("、")}
+                      aria-label={name.filter(Boolean).join(separator)}
                       className="smn-calendar-day"
                       data-date={date}
                       data-selected={selected || undefined}

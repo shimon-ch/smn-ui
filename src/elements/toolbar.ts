@@ -1,36 +1,25 @@
+import { observe } from "../aria/observe.ts";
 import { FOCUSABLE, isAvailable, rovingFocus } from "../aria/roving-focus.ts";
+import { startable, type Startable } from "./startable.ts";
 
 export const TOOLBAR_TAG = "smn-toolbar";
 
-/** `defer` を付けると、`start()` を呼ぶまで属性を書き換えない */
-export interface ToolbarElement extends HTMLElement {
-  start(): void;
-  stop(): void;
+declare global {
+  interface HTMLElementTagNameMap {
+    "smn-toolbar": ToolbarElement;
+  }
 }
+
+/** `defer` を付けると、`start()` を呼ぶまで属性を書き換えない */
+export type ToolbarElement = Startable;
 
 function define(): void {
   if (typeof customElements === "undefined" || customElements.get(TOOLBAR_TAG)) return;
 
   customElements.define(
     TOOLBAR_TAG,
-    class extends HTMLElement implements ToolbarElement {
-      #stop: AbortController | null = null;
-      #started = false;
-
-      connectedCallback(): void {
-        if (this.#started || !this.hasAttribute("defer")) this.start();
-      }
-
-      disconnectedCallback(): void {
-        this.#stop?.abort();
-        this.#stop = null;
-      }
-
-      start(): void {
-        this.#started = true;
-        if (this.#stop || !this.isConnected) return;
-        this.#stop = new AbortController();
-        const { signal } = this.#stop;
+    class extends startable() implements ToolbarElement {
+      setup(signal: AbortSignal): void {
         if (!this.hasAttribute("role")) this.setAttribute("role", "toolbar");
         const items = () =>
           [...this.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
@@ -38,18 +27,12 @@ function define(): void {
             (item) => isAvailable(item) && !this.#isInOverlay(item),
           );
         const sync = rovingFocus(this, { items, axis: "inline", wrap: false }, signal);
-        const observer = new MutationObserver(sync);
-        observer.observe(this, {
+        const changes = {
           childList: true,
           subtree: true,
           attributeFilter: ["disabled", "hidden"],
-        });
-        signal.addEventListener("abort", () => observer.disconnect(), { once: true });
-      }
-
-      stop(): void {
-        this.#started = false;
-        this.disconnectedCallback();
+        };
+        observe(this, changes, sync, signal);
       }
 
       #isInOverlay(item: Element): boolean {

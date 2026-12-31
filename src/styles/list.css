@@ -265,14 +265,16 @@
     list-style: none;
   }
 
-  .smn-tag {
+  /* display.css の .smn-tag と違い、外すボタンを持つ */
+  .smn-tag-item {
     display: flex;
     align-items: center;
     min-width: 0;
-    padding-inline-start: calc(var(--_u) * 2.5);
+    max-width: 100%;
+    padding-inline-start: calc(var(--_u) * 2);
+    font-size: var(--_small);
     overflow-wrap: anywhere;
-    background: var(--smn-color-surface);
-    border: 1px solid var(--smn-color-border);
+    border: 1px solid var(--smn-color-border-control);
     border-radius: var(--smn-radius);
   }
 
@@ -306,8 +308,8 @@
     display: none;
   }
 
-  .smn-tag:has(> :disabled) {
-    padding-inline-end: calc(var(--_u) * 2.5);
+  .smn-tag-item:has(> :disabled) {
+    padding-inline-end: calc(var(--_u) * 2);
   }
 
   .smn-tag-remove:focus-visible {

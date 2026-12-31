@@ -130,9 +130,17 @@ export function formatDate(
 export const japaneseYear = (iso: string): string =>
   formatDate(iso, "ja-JP-u-ca-japanese", { era: "long", year: "numeric" });
 
+/** 日本語では和暦を添える */
+const withEra = (text: string, iso: string, locale: string): string =>
+  locale.startsWith("ja") ? `${text}(${japaneseYear(iso)})` : text;
+
+/** 「2027年(令和9年)」 */
+export const describeYear = (iso: string, locale = "ja-JP"): string =>
+  withEra(formatDate(iso, locale, { year: "numeric" }), iso, locale);
+
 /** 「2027年1月5日火曜日(令和9年)」。打った日付を、曜日と和暦で確かめられるようにする */
-export const describeDate = (iso: string): string =>
-  `${formatDate(iso, "ja-JP", { dateStyle: "full" })}(${japaneseYear(iso)})`;
+export const describeDate = (iso: string, locale = "ja-JP"): string =>
+  withEra(formatDate(iso, locale, { dateStyle: "full" }), iso, locale);
 
 /** 使う人のいる場所での今日 */
 export function today(): string {

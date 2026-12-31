@@ -5,17 +5,13 @@ import {
   type HTMLAttributes,
   type ReactNode,
   useContext,
-  useEffect,
   useId,
 } from "react";
-import {
-  GRID_LIST_TAG,
-  type GridListElement,
-  type ItemActionEvent,
-} from "../elements/grid-list.ts";
+import { GRID_LIST_TAG, type GridListElement } from "../elements/grid-list.ts";
 import { classNames, type Named } from "./names.ts";
 import { type Selection, useSelection } from "./use-selection.ts";
 import { useStart } from "./use-start.ts";
+import { useElementEvent } from "./use-element-event.ts";
 
 declare module "react" {
   namespace JSX {
@@ -58,13 +54,7 @@ export function GridList(props: GridListProps) {
   const ref = useStart<GridListElement>();
   const values = useSelection(ref, props);
 
-  useEffect(() => {
-    const element = ref.current;
-    if (!element || !onAction) return;
-    const listener = (event: ItemActionEvent) => onAction(event.detail.value);
-    element.addEventListener("itemaction", listener);
-    return () => element.removeEventListener("itemaction", listener);
-  }, [ref, onAction]);
+  useElementEvent(ref, "itemaction", (event) => onAction?.(event.detail.value));
 
   return (
     <GRID_LIST_TAG

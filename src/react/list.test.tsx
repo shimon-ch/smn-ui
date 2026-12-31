@@ -424,3 +424,110 @@ test("NavigationTree: リンクと開け閉めが、標準のまま働く", asyn
   await expect.element(page.getByRole("link", { name: "色" })).toBeVisible();
   expect(await violations(host)).toEqual([]);
 });
+
+test("Tree: 閉じた枝の中や、一覧から外した項目を選んだまま、ほかを選べる", async () => {
+  const changed = vi.fn<(value: readonly string[]) => void>();
+  const tree = (all: boolean) => (
+    <Tree
+      aria-label="店の場所"
+      defaultExpanded={["kanto"]}
+      defaultValue={["tokyo", "osaka"]}
+      onValueChange={changed}
+      selection="multiple"
+    >
+      <TreeItem label="関東" value="kanto">
+        <TreeItem label="東京" value="tokyo" />
+      </TreeItem>
+      {all && <TreeItem label="大阪" value="osaka" />}
+      <TreeItem label="京都" value="kyoto" />
+    </Tree>
+  );
+  function Shops() {
+    const [all, setAll] = useState(true);
+    return (
+      <>
+        {tree(all)}
+        <Button onClick={() => setAll(false)}>絞り込む</Button>
+      </>
+    );
+  }
+  await mount(<Shops />);
+  await press("{Tab}{Home}{ArrowLeft}");
+  await userEvent.click(page.getByRole("button", { name: "絞り込む" }));
+  await userEvent.click(page.getByRole("treeitem", { name: "京都" }));
+  expect(changed).toHaveBeenLastCalledWith(["tokyo", "osaka", "kyoto"]);
+  await press("{Control>}a{/Control}");
+  expect(changed).toHaveBeenLastCalledWith(["tokyo", "osaka", "kyoto", "kanto"]);
+  await press("{Control>}a{/Control}");
+  expect(changed).toHaveBeenLastCalledWith(["tokyo", "osaka"]);
+});
+
+test("GridList: 行の中の操作にいる間も、Tab で一覧の外へ出る", async () => {
+  await mount(
+    <>
+      <GridList aria-label="ファイル" defaultValue="b" selection="single">
+        <GridListItem actions={<Button>消す</Button>} value="a">
+          見積書
+        </GridListItem>
+        <GridListItem value="b">請求書</GridListItem>
+      </GridList>
+      <Button>次</Button>
+    </>,
+  );
+  await press("{Tab}{ArrowUp}{ArrowRight}");
+  expect(document.activeElement?.textContent).toBe("消す");
+  await press("{Tab}");
+  expect(document.activeElement?.textContent).toBe("次");
+});
+
+/** 描き直しを挟まずに、続けて操作する。画面の更新が遅れる機械で起きる */
+const atOnce = (...keys: string[]) => {
+  for (const key of keys) {
+    document.activeElement?.dispatchEvent(
+      new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+    );
+  }
+};
+
+test("描き直しを待たずに続けて選んでも、前の選択を失わない", async () => {
+  await mount(
+    <ListBox aria-label="色" selection="multiple">
+      {colors}
+    </ListBox>,
+  );
+  await press("{Tab}");
+  atOnce(" ", "ArrowDown", " ", "End", " ", " ");
+  await expect.poll(selected).toEqual(["red", "blue"]);
+});
+
+test("描き直しを待たずに続けて札を外しても、外したものは戻らない", async () => {
+  await mount(
+    <form>
+      <TokenField defaultValue={["経理", "人事", "広報"]} label="宛先" name="to" />
+    </form>,
+  );
+  const [first, second] = document.querySelectorAll<HTMLElement>("button[data-remove]");
+  first?.click();
+  second?.click();
+  await expect
+    .poll(() => new FormData(get(HTMLFormElement, "form")).getAll("to"))
+    .toEqual(["広報"]);
+});
+
+test("描き直しを待たずに続けて枝を開いても、どちらも開く", async () => {
+  await mount(
+    <Tree aria-label="場所">
+      <TreeItem label="関東" value="kanto">
+        <TreeItem label="渋谷" value="shibuya" />
+      </TreeItem>
+      <TreeItem label="関西" value="kansai">
+        <TreeItem label="梅田" value="umeda" />
+      </TreeItem>
+    </Tree>,
+  );
+  await press("{Tab}");
+  atOnce("ArrowRight", "End", "ArrowRight");
+  await expect
+    .poll(() => document.querySelectorAll("[role=treeitem][aria-expanded=true]").length)
+    .toBe(2);
+});

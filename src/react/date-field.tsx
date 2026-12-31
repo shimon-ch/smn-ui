@@ -5,7 +5,6 @@ import {
   type RefObject,
   useId,
   useLayoutEffect,
-  useReducer,
   useRef,
   useState,
 } from "react";
@@ -20,6 +19,7 @@ import { Calendar, type CalendarOptions, type DateRange, RangeCalendar } from ".
 import { Description, FieldError, type FieldProps, RequiredMark, useField } from "./field.tsx";
 import { classNames } from "./names.ts";
 import { Popover, PopoverTrigger } from "./popover.tsx";
+import { useRedraw } from "./use-redraw.ts";
 
 declare module "react" {
   namespace JSX {
@@ -34,6 +34,7 @@ declare module "react" {
         "incomplete-text"?: string;
         "invalid-text"?: string;
         "range-text"?: string;
+        locale?: string | undefined;
       };
     }
   }
@@ -59,6 +60,8 @@ interface DateInputOptions extends DateTexts {
   disabled?: boolean | undefined;
   readOnly?: boolean | undefined;
   form?: string | undefined;
+  /** 読めた日付と、カレンダーを書く言葉。`ja` で始まるときは和暦を添える */
+  locale?: string | undefined;
 }
 
 type GroupProps = Omit<
@@ -73,14 +76,13 @@ function useDateElement(
   onChange: (value: string) => void,
 ) {
   const started = useRef(false);
-  const [, redraw] = useReducer((count: number) => count + 1, 0);
+  const redraw = useRedraw();
 
   useLayoutEffect(() => {
     const element = ref.current;
     if (!element) return;
     const listener = (event: DateChangeEvent) => {
       onChange(event.detail.value);
-      // 使う側が値を変えなくても、打たれた文字を元に戻すために描き直す
       redraw();
     };
     element.addEventListener("datechange", listener);
@@ -104,6 +106,7 @@ function DateInputs({
   disabled,
   readOnly,
   form,
+  locale,
   invalid,
   yearText = "年",
   monthText = "月",
@@ -148,6 +151,7 @@ function DateInputs({
       defer
       incomplete-text={incompleteText}
       invalid-text={invalidText}
+      locale={locale}
       max={max}
       min={min}
       range-text={rangeText}
@@ -161,7 +165,7 @@ function DateInputs({
       </div>
       <input disabled={disabled} form={form} name={name} type="hidden" value={current} />
       <div className="smn-date-reading" data-reading="" id={readingId} role="status">
-        {date && describeDate(initial)}
+        {date && describeDate(initial, locale)}
       </div>
     </DATE_FIELD_TAG>
   );
@@ -225,6 +229,7 @@ function DateGroup({
   disabled,
   readOnly,
   form,
+  locale,
   yearText,
   monthText,
   dayText,
@@ -258,6 +263,7 @@ function DateGroup({
             form,
             initial,
             invalid,
+            locale,
             max,
             min,
             name,
@@ -277,6 +283,7 @@ function DateGroup({
                 aria-label={calendar.text}
                 firstDay={calendar.firstDay}
                 isDateUnavailable={calendar.isDateUnavailable}
+                locale={locale}
                 max={max}
                 min={min}
                 onValueChange={(date) => {
@@ -399,6 +406,7 @@ export function DateRangePicker({
   disabled,
   readOnly,
   form,
+  locale,
   yearText,
   monthText,
   dayText,
@@ -419,7 +427,7 @@ export function DateRangePicker({
   };
   useDateElement(startRef, current.start, (start) => change({ ...current, start }));
   useDateElement(endRef, current.end, (end) => change({ ...current, end }));
-  const shared = { disabled, form, max, readOnly, required, yearText, monthText, dayText };
+  const shared = { disabled, form, locale, max, readOnly, required, yearText, monthText, dayText };
   const texts = { incompleteText, invalidText };
   return (
     <Group {...props} required={required} texts={{ label, description, error, requiredText }}>
@@ -466,6 +474,7 @@ export function DateRangePicker({
                   endText={endText}
                   firstDay={firstDay}
                   isDateUnavailable={isDateUnavailable}
+                  locale={locale}
                   max={max}
                   min={min}
                   onValueChange={(range) => {

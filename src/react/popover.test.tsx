@@ -1,6 +1,6 @@
-import { afterEach, beforeEach, expect, test, vi } from "vite-plus/test";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
-import { Button, Popover, PopoverTrigger } from "../index.ts";
+import { Button, Link, Popover, PopoverClose, PopoverTrigger, PreviewTrigger } from "../index.ts";
 import { get, isOpen, mount, unmount, violations } from "./testing.tsx";
 
 const pressed = vi.fn<() => void>();
@@ -71,4 +71,61 @@ test("axe の違反がない", async () => {
   await userEvent.click(trigger());
   await vi.waitFor(() => expect(getComputedStyle(popover()).opacity).toBe("1"));
   expect(await violations(document.body)).toEqual([]);
+});
+
+test("PopoverClose を押すと閉じ、開いたボタンへ戻る", async () => {
+  await mount(
+    <PopoverTrigger>
+      <Button>絞り込む</Button>
+      <Popover aria-label="絞り込み">
+        <PopoverClose>閉じる</PopoverClose>
+      </Popover>
+    </PopoverTrigger>,
+  );
+  await userEvent.keyboard("{Tab}{Enter}{Tab}{Enter}");
+  expect(isOpen(popover())).toBe(false);
+  await expect.element(trigger()).toHaveFocus();
+});
+
+describe("PreviewTrigger", () => {
+  const link = () => page.getByRole("link", { name: "渋谷店" });
+  beforeEach(async () => {
+    await mount(
+      <>
+        <p>遠く</p>
+        <PreviewTrigger>
+          <Link href="#shibuya">渋谷店</Link>
+          <Popover aria-label="渋谷店の紹介">
+            <Button onClick={pressed}>予約する</Button>
+          </Popover>
+        </PreviewTrigger>
+        <Button>次</Button>
+      </>,
+    );
+    await userEvent.hover(page.getByText("遠く"));
+  });
+
+  test("乗ると開き、中の操作も押せる。離れると閉じる", async () => {
+    await userEvent.hover(link());
+    await vi.waitFor(() => expect(isOpen(popover())).toBe(true));
+    await userEvent.click(page.getByRole("button", { name: "予約する" }));
+    expect(pressed).toHaveBeenCalledOnce();
+    expect(isOpen(popover())).toBe(true);
+    get(HTMLElement, ":focus").blur();
+    await userEvent.hover(page.getByText("遠く"));
+    await vi.waitFor(() => expect(isOpen(popover())).toBe(false));
+  });
+
+  test("Tab で移ると開き、続けて中へ入れる。Esc でリンクへ戻る", async () => {
+    const host = get(HTMLElement, "main");
+    await userEvent.keyboard("{Tab}");
+    await vi.waitFor(() => expect(isOpen(popover())).toBe(true));
+    await expect.element(link()).toHaveAttribute("aria-details", popover().id);
+    expect(await violations(host)).toEqual([]);
+    await userEvent.keyboard("{Tab}");
+    await expect.element(page.getByRole("button", { name: "予約する" })).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+    await vi.waitFor(() => expect(isOpen(popover())).toBe(false));
+    await expect.element(link()).toHaveFocus();
+  });
 });

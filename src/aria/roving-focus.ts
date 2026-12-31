@@ -72,7 +72,9 @@ export function rovingFocus(
 
   const sync = (inside: Element | null = document.activeElement) => {
     const all = items();
-    const find = (item: Element | null | undefined) => all.find((other) => other === item);
+    // 項目の中の操作にいる間も、その項目にいるとみなす
+    const find = (at: Element | null | undefined) =>
+      all.findLast((item) => at && item.contains(at));
     const stop = find(inside) ?? find(entry?.()) ?? find(last) ?? all[0];
     for (const item of all) {
       const tabIndex = item === stop ? 0 : -1;
@@ -84,7 +86,7 @@ export function rovingFocus(
   container.addEventListener(
     "focusin",
     ({ target }) => {
-      last = items().find((item) => item === target) ?? last;
+      last = items().findLast((item) => target instanceof Node && item.contains(target)) ?? last;
       sync();
     },
     { signal },

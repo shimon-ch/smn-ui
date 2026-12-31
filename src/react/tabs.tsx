@@ -13,6 +13,7 @@ import {
 import { TABS_TAG, type TabsElement } from "../elements/tabs.ts";
 import { classNames, type Named } from "./names.ts";
 import { useStart } from "./use-start.ts";
+import { useElementEvent } from "./use-element-event.ts";
 
 declare module "react" {
   namespace JSX {
@@ -74,22 +75,11 @@ export function Tabs({
     if (value !== undefined) ref.current?.select(value);
   }, [ref, value]);
 
-  // JSX に on… で渡すと、サーバーで描いた要素に付かない(React 19.3 で確認)
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const stop = new AbortController();
-    element.addEventListener(
-      "tabselect",
-      (event) => {
-        // 値を React が持つときは、React が決めるまで切り替えない
-        if (value !== undefined) event.preventDefault();
-        onValueChange?.(event.detail.value);
-      },
-      { signal: stop.signal },
-    );
-    return () => stop.abort();
-  }, [ref, value, onValueChange]);
+  useElementEvent(ref, "tabselect", (event) => {
+    // 値を React が持つときは、React が決めるまで切り替えない
+    if (value !== undefined) event.preventDefault();
+    onValueChange?.(event.detail.value);
+  });
 
   return (
     <TABS_TAG

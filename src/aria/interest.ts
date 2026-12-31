@@ -26,9 +26,37 @@ export const hasOpened = (trigger: unknown): boolean =>
   trigger instanceof HTMLButtonElement &&
   trigger.popoverTargetElement?.matches(":popover-open") === true;
 
+interface Watch {
+  readonly users: Set<AbortSignal>;
+  readonly stop: AbortController;
+}
+
+const watches = new WeakMap<Document, Watch>();
+
+/** 何度呼んでも、見張りは文書に1つだけ置く。すべての `signal` が中断されたら外す */
 export function interest(root: Document, signal: AbortSignal): void {
   if (supportsInterest() || signal.aborted) return;
+  const watch = watches.get(root) ?? { users: new Set(), stop: new AbortController() };
+  if (watch.users.size === 0) {
+    watches.set(root, watch);
+    watchInterest(root, watch.stop.signal);
+  }
+  watch.users.add(signal);
+  const leave = () => {
+    watch.users.delete(signal);
+    if (watch.users.size > 0) return;
+    watch.stop.abort();
+    watches.delete(root);
+  };
+  signal.addEventListener("abort", leave, { once: true });
+}
 
+/** 中に操作できるものを置けるほう。補足だけの Tooltip は、説明として読まれるので、開いたことは伝えない */
+const setExpanded = ({ trigger, target }: Shown, expanded: boolean) => {
+  if (target.role !== "tooltip") trigger.ariaExpanded = String(expanded);
+};
+
+function watchInterest(root: Document, signal: AbortSignal): void {
   let shown: Shown | null = null;
   let over: Element | null = null;
   let focused: Element | null = null;
@@ -63,8 +91,14 @@ export function interest(root: Document, signal: AbortSignal): void {
   const hide = () => {
     cancelPending();
     const closing = shown;
+    if (!closing) return;
     shown = null;
-    if (closing?.target.matches(":popover-open")) closing.target.hidePopover();
+    setExpanded(closing, false);
+    if (!closing.target.matches(":popover-open")) return;
+    // 中にいるまま閉じると、フォーカスがページの先頭へ戻る
+    const inside = closing.target.contains(root.activeElement);
+    if (inside && closing.trigger instanceof HTMLElement) closing.trigger.focus();
+    closing.target.hidePopover();
   };
 
   const show = (trigger: Element, explicit: boolean) => {
@@ -78,6 +112,7 @@ export function interest(root: Document, signal: AbortSignal): void {
     target.showPopover(trigger instanceof HTMLElement ? { source: trigger } : {});
     if (!target.matches(":popover-open")) return;
     shown = { trigger, target, explicit };
+    setExpanded(shown, true);
   };
 
   const update = () => {
@@ -151,6 +186,7 @@ export function interest(root: Document, signal: AbortSignal): void {
     (event) => {
       if (!shown || event.target !== shown.target || shown.target.matches(":popover-open")) return;
       dismissed = shown.trigger;
+      setExpanded(shown, false);
       shown = null;
       cancelPending();
     },

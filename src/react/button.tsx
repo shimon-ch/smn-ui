@@ -5,8 +5,11 @@ import { TOOLTIP_TAG } from "../elements/tooltip.ts";
 import { TriggerContext } from "./trigger-context.ts";
 
 declare module "react" {
-  interface ButtonHTMLAttributes<T> {
+  interface AnchorHTMLAttributes<T> {
     /** 乗ったとき、フォーカスしたときに開くポップオーバーの `id`。React の型にまだない */
+    interestfor?: string | undefined;
+  }
+  interface ButtonHTMLAttributes<T> {
     interestfor?: string | undefined;
     /** 押したときに操作する要素の `id`。React の型にまだない */
     commandfor?: string | undefined;
@@ -31,13 +34,14 @@ export interface ButtonProps extends NativeButtonProps {
 }
 
 function useTrigger(props: NativeButtonProps): NativeButtonProps {
-  const { popoverId, menuButtonId, tooltipId, dialogId } = useContext(TriggerContext);
+  const { popoverId, menuButtonId, tooltipId, dialogId, previewId } = useContext(TriggerContext);
   return {
     // フォームの中でも、頼まれるまで送信しない
     type: "button",
     ...(popoverId && { popoverTarget: popoverId }),
     ...(dialogId && { commandfor: dialogId, command: "show-modal" }),
     ...(tooltipId && { interestfor: tooltipId }),
+    ...(previewId && { interestfor: previewId, "aria-details": previewId }),
     ...props,
     // 名前の参照が切れないように、渡された id より優先する
     ...(menuButtonId && { id: menuButtonId, "aria-haspopup": "menu" }),

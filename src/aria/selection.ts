@@ -18,6 +18,8 @@ const isSelected = (item: HTMLElement): boolean => item.ariaSelected === "true";
 export interface SelectableOptions {
   /** 今見えている項目。値は `data-value`、選んでいるかは `aria-selected` から読む */
   readonly items: () => readonly HTMLElement[];
+  /** 閉じた枝の中など、見えていないものも含めた項目。選んでいる値は、ここから読む */
+  readonly all: () => readonly HTMLElement[];
   readonly axis: Axis;
   readonly mode: () => "single" | "multiple" | "none";
   /** 選び直した後の値 */
@@ -40,6 +42,7 @@ export function selectable(
   container: HTMLElement,
   {
     items,
+    all: every,
     axis,
     mode,
     onSelect,
@@ -52,7 +55,7 @@ export function selectable(
   /** 続けて選ぶときの始まりと、それより前に選んでいた値 */
   let anchor: { value: string; base: readonly string[] } | null = null;
 
-  const selected = () => items().filter(isSelected).map(valueOf);
+  const selected = () => every().filter(isSelected).map(valueOf);
   const itemAt = (target: EventTarget | null): HTMLElement | undefined =>
     items().findLast((item) => target instanceof Node && item.contains(target));
 
@@ -98,8 +101,11 @@ export function selectable(
       if (event.ctrlKey || event.metaKey) {
         if (event.key.toLowerCase() !== "a" || event.shiftKey || mode() !== "multiple") return;
         event.preventDefault();
-        const every = all.filter(isEnabled);
-        onSelect(every.every(isSelected) ? [] : every.map(valueOf));
+        const enabled = all.filter(isEnabled);
+        const values = enabled.map(valueOf);
+        // 見えていないものと、選べないものは、選んだままにする
+        const others = selected().filter((value) => !values.includes(value));
+        onSelect(enabled.every(isSelected) ? others : [...others, ...values]);
         return;
       }
 

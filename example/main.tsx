@@ -41,6 +41,7 @@ import {
   Carousel,
   CarouselSlide,
   Checkbox,
+  CheckboxGroup,
   Combobox,
   createToastQueue,
   DateField,
@@ -73,7 +74,9 @@ import {
   NavigationItem,
   NumberField,
   Popover,
+  PopoverClose,
   PopoverTrigger,
+  PreviewTrigger,
   ProgressBar,
   ProgressList,
   Radio,
@@ -402,7 +405,7 @@ function Page() {
           </div>
         </Section>
 
-        <Section title="Popover">
+        <Section title="Popover、PreviewTrigger">
           <PopoverTrigger>
             <Button>予約を絞り込む</Button>
             <Popover aria-label="予約の絞り込み">
@@ -417,9 +420,21 @@ function Page() {
                   <option>今日</option>
                   <option>明日</option>
                 </Select>
+                <PopoverClose>閉じる</PopoverClose>
               </div>
             </Popover>
           </PopoverTrigger>
+          <PreviewTrigger>
+            <p>
+              担当は
+              <Link href="#top">佐藤 美咲</Link>
+              です。
+            </p>
+            <Popover aria-label="佐藤 美咲さんのこと">
+              <Text>{worst ? LONG : "撮影8年。七五三と成人式を多く撮っています。"}</Text>
+              <Link href="#top">撮った写真</Link>
+            </Popover>
+          </PreviewTrigger>
         </Section>
 
         <Section title="Select">
@@ -508,6 +523,17 @@ function Page() {
 
         <Section title="Checkbox、Switch、ToggleButton">
           <div className="narrow">
+            <CheckboxGroup
+              description="いくつでも選べます"
+              error={worst ? WORST : undefined}
+              label={worst ? LONG : "連絡の方法"}
+              required
+            >
+              <Checkbox value="mail">{worst ? WORST : "メール"}</Checkbox>
+              <Checkbox description="平日の10時から18時" value="tel">
+                電話
+              </Checkbox>
+            </CheckboxGroup>
             <Checkbox
               checked={guests.length === GUESTS.length}
               indeterminate={guests.length > 0 && guests.length < GUESTS.length}

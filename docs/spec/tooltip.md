@@ -16,8 +16,8 @@
 | 層 | 受け持つこと |
 |---|---|
 | 標準 | `popover="hint"`、`interestfor`、CSS の位置合わせ |
-| `aria/interest` | `interestfor` を持たないブラウザで、開け閉めを補う。持つブラウザでは何もしない |
-| `elements/tooltip` | `<smn-tooltip>`。文書に1つだけ監視を置き、最後の要素が外れたら止める |
+| `aria/interest` | `interestfor` を持たないブラウザで、開け閉めを補う。持つブラウザでは何もしない。監視は文書に1つだけ置き、使う部品がなくなったら止める |
+| `elements/tooltip` | `<smn-tooltip>`。つながっている間、`aria/interest` を動かす |
 | React | `id` の対応付けと、最初の属性 |
 
 属性を書き換えないので、hydration を待たずに始めてよい。

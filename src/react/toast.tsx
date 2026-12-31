@@ -1,8 +1,9 @@
 "use client";
-import { type ReactNode, useEffect, useSyncExternalStore } from "react";
+import { type ReactNode, useSyncExternalStore } from "react";
 import { TOAST_REGION_TAG, type ToastRegionElement } from "../elements/toast-region.ts";
 import { Button, IconButton } from "./button.tsx";
 import { useStart } from "./use-start.ts";
+import { useElementEvent } from "./use-element-event.ts";
 
 declare module "react" {
   namespace JSX {
@@ -87,15 +88,10 @@ export function ToastRegion({
   const ref = useStart<ToastRegionElement>();
   const toasts = useSyncExternalStore(queue.subscribe, queue.get, () => NONE);
 
-  useEffect(() => {
-    const element = ref.current;
-    const listener = (event: Event) => {
-      const key = event.target instanceof HTMLElement ? event.target.dataset["toast"] : undefined;
-      queue.remove(Number(key));
-    };
-    element?.addEventListener("toastclose", listener);
-    return () => element?.removeEventListener("toastclose", listener);
-  }, [ref, queue]);
+  useElementEvent(ref, "toastclose", (event) => {
+    const key = event.target instanceof HTMLElement ? event.target.dataset["toast"] : undefined;
+    queue.remove(Number(key));
+  });
 
   return (
     <TOAST_REGION_TAG action-text={actionText} defer ref={ref}>

@@ -29,6 +29,8 @@ export type CarouselProps = Omit<
     positionText?: string;
     /** 送れる枠の名前 */
     trackText?: string;
+    /** 部品の種類として読む名前。変えるときは、`CarouselSlide` の `aria-roledescription` も揃える */
+    "aria-roledescription"?: string;
   };
 
 const Arrow = ({ d }: { d: string }) => (
@@ -58,8 +60,8 @@ export function Carousel({
   const ref = useStart<CarouselElement>();
   return (
     <CAROUSEL_TAG
-      {...props}
       aria-roledescription="カルーセル"
+      {...props}
       className={classNames("smn-carousel", className)}
       defer
       position-text={positionText}
@@ -101,9 +103,9 @@ export interface CarouselSlideProps extends Omit<
 export function CarouselSlide({ label, className, ...props }: CarouselSlideProps) {
   return (
     <div
+      aria-roledescription="スライド"
       {...props}
       aria-label={label}
-      aria-roledescription="スライド"
       className={classNames("smn-carousel-slide", className)}
       role="group"
     />

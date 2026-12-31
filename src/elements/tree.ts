@@ -1,5 +1,6 @@
 import { isPlainKey, isRtl } from "../aria/roving-focus.ts";
 import { itemList } from "./item-list.ts";
+import { startable, type Startable } from "./startable.ts";
 
 export const TREE_TAG = "smn-tree";
 
@@ -7,6 +8,9 @@ export const TREE_TAG = "smn-tree";
 export type TreeToggleEvent = CustomEvent<{ readonly value: string; readonly expanded: boolean }>;
 
 declare global {
+  interface HTMLElementTagNameMap {
+    "smn-tree": TreeElement;
+  }
   interface HTMLElementEventMap {
     treetoggle: TreeToggleEvent;
   }
@@ -22,10 +26,7 @@ declare global {
  * - `selectable`、`multiple`: 1つか、いくつも選べる
  * - `defer`: `start()` を呼ぶまで属性を書き換えない
  */
-export interface TreeElement extends HTMLElement {
-  start(): void;
-  stop(): void;
-}
+export type TreeElement = Startable;
 
 const ITEM = "[role=treeitem]";
 const GROUP = "[data-tree-group]";
@@ -45,24 +46,8 @@ function define(): void {
 
   customElements.define(
     TREE_TAG,
-    class extends HTMLElement implements TreeElement {
-      #stop: AbortController | null = null;
-      #started = false;
-
-      connectedCallback(): void {
-        if (this.#started || !this.hasAttribute("defer")) this.start();
-      }
-
-      disconnectedCallback(): void {
-        this.#stop?.abort();
-        this.#stop = null;
-      }
-
-      start(): void {
-        this.#started = true;
-        if (this.#stop || !this.isConnected) return;
-        this.#stop = new AbortController();
-        const { signal } = this.#stop;
+    class extends startable() implements TreeElement {
+      setup(signal: AbortSignal): void {
         if (!this.hasAttribute("role")) this.setAttribute("role", "tree");
         if (this.hasAttribute("multiple")) this.ariaMultiSelectable = "true";
 
@@ -71,7 +56,7 @@ function define(): void {
         itemList(
           this,
           {
-            items: this.#items,
+            all: () => [...this.querySelectorAll<HTMLElement>(ITEM)],
             isInner: (target) => target.closest("[data-toggle]") !== null,
             ownsEnter: () => !this.#selects,
           },
@@ -79,17 +64,9 @@ function define(): void {
         );
       }
 
-      stop(): void {
-        this.#started = false;
-        this.disconnectedCallback();
-      }
-
       get #selects(): boolean {
         return this.hasAttribute("selectable") || this.hasAttribute("multiple");
       }
-
-      #items = (): HTMLElement[] =>
-        [...this.querySelectorAll<HTMLElement>(ITEM)].filter((item) => item.checkVisibility());
 
       #toggle(item: HTMLElement, expanded: boolean): void {
         if (item.ariaExpanded === null || item.ariaExpanded === String(expanded)) return;

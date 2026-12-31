@@ -190,3 +190,63 @@ test("smn-tag-group: 外そうとしたことを知らせ、消えたら隣へ�
   await userEvent.click(page.getByText("外す a"));
   await expect.poll(() => document.activeElement?.textContent).toBe("外す b");
 });
+
+test("smn-tree: 閉じた枝の中で選んでいた項目も、選び直すと外れる", async () => {
+  document.body.innerHTML = `<smn-tree selectable aria-label="地域">
+    <div role="treeitem" aria-level="1" aria-expanded="false" data-value="a">関東</div>
+    <div data-tree-group hidden><div role="treeitem" aria-level="2" data-value="b" aria-selected="true">東京</div></div>
+    <div role="treeitem" aria-level="1" data-value="c">大阪</div>
+  </smn-tree>`;
+  await userEvent.click(page.getByText("大阪"));
+  expect(chosen()).toEqual(["c"]);
+});
+
+test("smn-combobox inline: 打った後で候補が入れ替わっても、Enter で最初の候補を選べる", async () => {
+  document.body.innerHTML = `<smn-combobox inline nofilter>
+    <input role="combobox" aria-label="品" aria-controls="l" aria-expanded="true">
+    <div data-list><div role="listbox" id="l" aria-label="品"><div role="option" data-value="old">前の候補</div></div></div>
+  </smn-combobox>`;
+  const picked: string[] = [];
+  const box = document.querySelector("smn-combobox");
+  box?.addEventListener("optionselect", (event) => picked.push(event.detail.value));
+  await userEvent.fill(page.getByRole("combobox"), "本");
+  const next = document.createElement("div");
+  next.role = "option";
+  next.dataset["value"] = "new";
+  next.textContent = "後の候補";
+  document.querySelector("[role=listbox]")?.replaceChildren(next);
+  await userEvent.keyboard("{Enter}");
+  expect(picked).toEqual(["new"]);
+});
+
+test("smn-tabs: 面の中の操作が使えないときは、面そのものに Tab で止まる", async () => {
+  document.body.innerHTML = `<smn-tabs>
+    <div role="tablist" aria-label="予約"><button role="tab" value="a" aria-controls="pa">今日</button></div>
+    <div role="tabpanel" id="pa">なし<button disabled>送る</button><span tabindex="-1">a</span></div>
+  </smn-tabs>`;
+  await userEvent.keyboard("{Tab}{Tab}");
+  expect(document.activeElement?.id).toBe("pa");
+});
+
+test("文書を読み込んでいる途中でつながった要素は、中身を読み終わってから始める", async () => {
+  const frame = document.createElement("iframe");
+  const module = new URL("./combobox.ts", import.meta.url).href;
+  frame.srcdoc = `<!doctype html><script type="module" src="${module}"></script>`;
+  const loaded = new Promise((resolve) => frame.addEventListener("load", resolve, { once: true }));
+  document.body.append(frame);
+  await loaded;
+  // 開き直しても、登録した要素は残る。書き足す間は、解析の途中になる
+  const doc = frame.contentDocument;
+  if (!doc) throw new Error("iframe がない");
+  doc.open();
+  // oxlint-disable-next-line typescript/no-deprecated -- 解析の途中を作る方法が、ほかにない
+  const write = (html: string) => doc.write(html);
+  write(`<smn-combobox><input role="combobox" aria-label="場所" aria-controls="l">`);
+  expect(doc.readyState).toBe("loading");
+  write(
+    `<div popover="manual"><div role="listbox" id="l"><div role="option">店内</div></div></div>`,
+  );
+  write("</smn-combobox>");
+  doc.close();
+  await vi.waitFor(() => expect(doc.querySelector("input")?.ariaExpanded).toBe("false"));
+});

@@ -53,12 +53,14 @@ Flex は作らない。CSS の `display: flex` そのもので、部品にして
 | [Form、Label、FieldError、Group](./spec/form.md) | 標準 | |
 | [TextArea](./spec/text-field.md)、[SearchField](./spec/search-field.md) | 標準 | |
 | [Meter、ProgressBar、ProgressList](./spec/progress.md) | 標準 | `<meter>`、`<progress>` |
-| ListBox、GridList、TagGroup、TokenField | WC | |
-| ToggleButtonGroup | WC | |
+| [ListBox](./spec/listbox.md)、[GridList](./spec/grid-list.md) | WC | |
+| [TagGroup、TokenField](./spec/tag-group.md) | WC | |
+| [ToggleButtonGroup](./spec/toggle-button-group.md) | 標準 | `<input type="radio">` と `<input type="checkbox">` |
 | [Calendar、RangeCalendar](./spec/date-picker.md) | React | どの日を並べ、選べるかが、アプリの状態で決まる |
 | [DateField、DateRangePicker](./spec/date-picker.md) | WC | |
 | [TimeField](./spec/time-field.md) | 標準 | `<input type="time">` |
-| Tree、NavigationTree | WC | |
+| [Tree](./spec/tree.md) | WC | |
+| [NavigationTree](./spec/tree.md) | 標準 | リンクと `<details>` |
 | Sheet | 標準 | `<dialog>` |
 | DropZone | WC | |
 | ColorArea、ColorField、ColorPicker、ColorSlider、ColorSwatch、ColorSwatchPicker、ColorWheel | WC | |

@@ -2,6 +2,20 @@ import { type ReactNode, StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Accordion,
+  GridList,
+  GridListItem,
+  ListBox,
+  ListBoxGroup,
+  ListBoxOption,
+  NavigationTree,
+  NavigationTreeGroup,
+  NavigationTreeItem,
+  TagGroup,
+  TokenField,
+  ToggleButtonGroup,
+  ToggleOption,
+  Tree,
+  TreeItem,
   Alert,
   Avatar,
   Badge,
@@ -216,6 +230,103 @@ function Bookings({ worst }: { worst: boolean }) {
         ))}
       </tbody>
     </Table>
+  );
+}
+
+const FILES = [
+  { name: "見積書.pdf", note: "12 KB、12月3日" },
+  { name: "請求書.pdf", note: "18 KB、12月10日" },
+  { name: "納品書.pdf", note: "9 KB、12月24日" },
+];
+
+function Lists({ worst }: { worst: boolean }) {
+  const [files, setFiles] = useState(FILES);
+  return (
+    <div className="stack">
+      <div className="cards">
+        <ListBox aria-label="撮影の種類" defaultValue="753" selection="single">
+          <ListBoxGroup label="記念日">
+            <ListBoxOption value="753">{worst ? LONG : "七五三"}</ListBoxOption>
+            <ListBoxOption description="前撮りもできます" value="adult">
+              成人式
+            </ListBoxOption>
+          </ListBoxGroup>
+          <ListBoxGroup label="そのほか">
+            <ListBoxOption value="family">家族写真</ListBoxOption>
+            <ListBoxOption disabled value="id">
+              証明写真(受付を終えました)
+            </ListBoxOption>
+          </ListBoxGroup>
+        </ListBox>
+        <Tree
+          aria-label="店の場所"
+          defaultExpanded={["kanto", "tokyo"]}
+          defaultValue="shibuya"
+          selection="single"
+        >
+          <TreeItem label={worst ? LONG : "関東"} value="kanto">
+            <TreeItem label="東京" value="tokyo">
+              <TreeItem label={worst ? WORST : "渋谷"} value="shibuya" />
+              <TreeItem disabled label="上野(休業中)" value="ueno" />
+            </TreeItem>
+          </TreeItem>
+          <TreeItem label="関西" value="kansai">
+            <TreeItem label="大阪" value="osaka" />
+          </TreeItem>
+        </Tree>
+      </div>
+      <GridList aria-label="書類" defaultValue={["請求書.pdf"]} selection="multiple">
+        {files.map(({ name, note }) => (
+          <GridListItem
+            actions={
+              <Button
+                onClick={() => setFiles(files.filter((file) => file.name !== name))}
+                variant="text"
+              >
+                消す
+              </Button>
+            }
+            description={note}
+            key={name}
+            value={name}
+          >
+            {worst ? WORST : name}
+          </GridListItem>
+        ))}
+      </GridList>
+    </div>
+  );
+}
+
+function Tags({ worst }: { worst: boolean }) {
+  const [items, setItems] = useState(["東京", worst ? LONG : "駅から5分", "ペット可"]);
+  return (
+    <div className="stack">
+      <TagGroup
+        aria-label="絞り込み"
+        items={items.map((label) => ({ value: label, label }))}
+        onRemove={(value) => setItems(items.filter((item) => item !== value))}
+      />
+      <TokenField
+        defaultValue={["経理", worst ? WORST : "至急"]}
+        description="Enter か「、」で1つずつ決まります"
+        label="タグ"
+      />
+      <div className="cards">
+        <ToggleButtonGroup aria-label="表示" defaultValue="week">
+          <ToggleOption value="day">日</ToggleOption>
+          <ToggleOption value="week">{worst ? LONG : "週"}</ToggleOption>
+          <ToggleOption value="month">月</ToggleOption>
+          <ToggleOption disabled value="year">
+            年
+          </ToggleOption>
+        </ToggleButtonGroup>
+        <ToggleButtonGroup aria-label="書式" defaultValue={["bold"]} multiple>
+          <ToggleOption value="bold">太字</ToggleOption>
+          <ToggleOption value="line">下線</ToggleOption>
+        </ToggleButtonGroup>
+      </div>
+    </div>
   );
 }
 
@@ -727,6 +838,34 @@ function Page() {
 
         <Section title="Form、SearchField">
           <SignUp />
+        </Section>
+
+        <Section title="ListBox、GridList、Tree">
+          <Lists worst={worst} />
+        </Section>
+
+        <Section title="TagGroup、TokenField、ToggleButtonGroup">
+          <Tags worst={worst} />
+        </Section>
+
+        <Section title="NavigationTree">
+          <NavigationTree aria-label="説明書">
+            <NavigationTreeItem>
+              <a href="#start">{worst ? LONG : "はじめに"}</a>
+            </NavigationTreeItem>
+            <NavigationTreeGroup defaultOpen label={worst ? LONG : "部品"}>
+              <NavigationTreeItem>
+                <a aria-current="page" href="#button">
+                  Button
+                </a>
+              </NavigationTreeItem>
+              <NavigationTreeGroup label="欄">
+                <NavigationTreeItem>
+                  <a href="#text-field">TextField</a>
+                </NavigationTreeItem>
+              </NavigationTreeGroup>
+            </NavigationTreeGroup>
+          </NavigationTree>
         </Section>
 
         <Section title="Slider、FileField">

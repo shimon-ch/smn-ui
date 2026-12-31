@@ -1,10 +1,9 @@
 import { isPlainKey, isRtl, nextIndex } from "../aria/roving-focus.ts";
-import { findByPrefix } from "../aria/typeahead.ts";
+import { typeahead } from "../aria/typeahead.ts";
 
 export const MENU_TAG = "smn-menu";
 
 export const MENU_ITEM = "[role=menuitem], [role=menuitemcheckbox], [role=menuitemradio]";
-const TYPEAHEAD_LIFETIME = 700;
 /** 通りすぎただけでは開かず、斜めに動いて中へ入る間は閉じない長さ */
 const HOVER_DELAY = 250;
 
@@ -34,8 +33,7 @@ function define(): void {
       #stop: AbortController | null = null;
       #trigger: HTMLElement | null = null;
       #enter: "first" | "last" | null = null;
-      #typed = "";
-      #typedTimer = 0;
+      #typed = typeahead();
       #hovered: HTMLElement | null = null;
       #hoverTimer = 0;
 
@@ -60,7 +58,7 @@ function define(): void {
       disconnectedCallback(): void {
         this.#stop?.abort();
         this.#stop = null;
-        clearTimeout(this.#typedTimer);
+        this.#typed.clear();
         clearTimeout(this.#hoverTimer);
       }
 
@@ -127,7 +125,7 @@ function define(): void {
       /** ボタンを押してもフォーカスしない Safari では、戻る先をブラウザが覚えていない */
       #onBeforeToggle = (event: ToggleEvent): void => {
         if (event.target !== this || event.newState === "open") return;
-        this.#typed = "";
+        this.#typed.clear();
         this.#hover(null);
         if (this.contains(this.ownerDocument.activeElement)) this.#trigger?.focus();
       };
@@ -158,24 +156,18 @@ function define(): void {
         const items = this.#items();
         const index = items.findIndex((item) => item === target);
         // 打っている途中の空白は、名前の一部
-        const typing = event.key.length === 1 && (event.key !== " " || this.#typed !== "");
+        const typing = event.key.length === 1 && (event.key !== " " || this.#typed.typing);
         const to = typing
-          ? this.#find(event.key, items, index)
+          ? this.#typed.find(
+              event.key,
+              items.map((item) => item.textContent),
+              index,
+            )
           : nextIndex(event.key, index, items.length, { axis: "block", wrap: true, rtl: false });
         if (to === null) return;
         event.preventDefault();
         items[to]?.focus();
       };
-
-      #find(key: string, items: readonly HTMLElement[], index: number): number {
-        this.#typed += key;
-        clearTimeout(this.#typedTimer);
-        this.#typedTimer = window.setTimeout(() => {
-          this.#typed = "";
-        }, TYPEAHEAD_LIFETIME);
-        const labels = items.map((item) => item.textContent);
-        return findByPrefix(labels, this.#typed, index);
-      }
 
       #onDisabledClick = (event: Event): void => {
         if (this.#itemAt(event.target)?.ariaDisabled !== "true") return;

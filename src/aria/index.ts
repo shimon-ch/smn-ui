@@ -19,3 +19,6 @@ export { matchesSearch, searchKey } from "./search.ts";
 export { setInputValue } from "./set-value.ts";
 export { nextIndex, rovingFocus, type RovingFocusOptions } from "./roving-focus.ts";
 export { findByPrefix } from "./typeahead.ts";
+export { keepFocus } from "./keep-focus.ts";
+export { selectable, type SelectableOptions, toggleValue, valuesBetween } from "./selection.ts";
+export { splitTokens, tokenInput, type TokenInputOptions } from "./token-input.ts";

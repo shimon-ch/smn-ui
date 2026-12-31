@@ -3,11 +3,15 @@ import { page, userEvent } from "vite-plus/test/browser";
 import "./carousel.ts";
 import "./combobox.ts";
 import "./date-field.ts";
+import "./grid-list.ts";
+import "./listbox.ts";
 import "./menu.ts";
 import "./menubar.ts";
 import "./tabs.ts";
+import "./tag-group.ts";
 import "./toast-region.ts";
 import "./toolbar.ts";
+import "./tree.ts";
 
 afterEach(() => document.body.replaceChildren());
 
@@ -104,4 +108,64 @@ test("smn-date-field: React なしで使える", async () => {
   await userEvent.fill(page.getByLabelText("日"), "28");
   expect(seen).toHaveBeenCalledOnce();
   expect(document.querySelector<HTMLInputElement>("[name=date]")?.value).toBe("2027-02-28");
+});
+
+const chosen = () =>
+  [...document.querySelectorAll<HTMLElement>("[aria-selected=true]")].map(
+    (item) => item.dataset["value"],
+  );
+
+test("smn-listbox: React なしで選べる。断れば選ばない", async () => {
+  document.body.innerHTML = `<smn-listbox multiple aria-label="色">
+    <div role="option" data-value="a">赤</div><div role="option" data-value="b">青</div>
+  </smn-listbox>`;
+  const list = document.querySelector("smn-listbox");
+  await userEvent.keyboard("{Tab} {ArrowDown} ");
+  expect(chosen()).toEqual(["a", "b"]);
+  expect(list?.ariaMultiSelectable).toBe("true");
+  list?.addEventListener("itemselect", (event) => event.preventDefault());
+  await userEvent.click(page.getByText("赤"));
+  expect(chosen()).toEqual(["a", "b"]);
+});
+
+test("smn-grid-list: 右から左に書く向きでは、左の矢印で行の中へ入る。欄の中では奪わない", async () => {
+  document.body.innerHTML = `<smn-grid-list dir="rtl" aria-label="品">
+    <div role="row" data-value="a"><div role="gridcell">本<input aria-label="数" value="12"><button>消す</button></div></div>
+  </smn-grid-list>`;
+  const label = () => document.activeElement?.ariaLabel ?? document.activeElement?.textContent;
+  await userEvent.keyboard("{Tab}{ArrowLeft}");
+  expect(label()).toBe("数");
+  await userEvent.keyboard("{ArrowLeft}{ArrowRight}");
+  expect(label()).toBe("数");
+  document.querySelector("button")?.focus();
+  await userEvent.keyboard("{ArrowRight}");
+  expect(label()).toBe("数");
+});
+
+test("smn-tree: React なしで開け閉めする。右から左に書く向きでは、左で開く", async () => {
+  document.body.innerHTML = `<smn-tree dir="rtl" aria-label="地域">
+    <div role="treeitem" aria-level="1" aria-expanded="false" data-value="a">関東</div>
+    <div data-tree-group hidden><div role="treeitem" aria-level="2" data-value="b">東京</div></div>
+  </smn-tree>`;
+  const seen = vi.fn<(event: CustomEvent) => void>();
+  const tree = document.querySelector<HTMLElement>("smn-tree");
+  tree?.addEventListener("treetoggle", seen);
+  await userEvent.keyboard("{Tab}{ArrowLeft}{ArrowLeft}");
+  expect(document.activeElement?.textContent).toBe("東京");
+  expect(seen.mock.calls[0]?.[0].detail).toEqual({ value: "a", expanded: true });
+  await userEvent.keyboard("{ArrowRight}{ArrowRight}");
+  await expect.element(page.getByText("東京")).not.toBeVisible();
+  expect(seen).toHaveBeenCalledTimes(2);
+});
+
+test("smn-tag-group: 外そうとしたことを知らせ、消えたら隣へ移る", async () => {
+  document.body.innerHTML = `<smn-tag-group role="group" aria-label="条件">
+    <ul><li>東京<button data-remove value="a">外す a</button></li><li>大阪<button data-remove value="b">外す b</button></li></ul>
+  </smn-tag-group>`;
+  const group = document.querySelector<HTMLElement>("smn-tag-group");
+  group?.addEventListener("tagremove", ({ detail }) => {
+    document.querySelector(`[value=${detail.value}]`)?.closest("li")?.remove();
+  });
+  await userEvent.click(page.getByText("外す a"));
+  await expect.poll(() => document.activeElement?.textContent).toBe("外す b");
 });

@@ -89,3 +89,48 @@ export interface BreadcrumbItemProps extends ComponentPropsWithRef<"li"> {
 export function BreadcrumbItem({ current = false, children, ...props }: BreadcrumbItemProps) {
   return <li {...props}>{current ? <span aria-current="page">{children}</span> : children}</li>;
 }
+
+export type NavigationTreeProps = Omit<
+  ComponentPropsWithRef<"nav">,
+  "aria-label" | "aria-labelledby"
+> &
+  Named & {
+    /** `NavigationTreeItem` と `NavigationTreeGroup` */
+    children: ReactNode;
+  };
+
+/** 階層のある行き先を並べる。選ぶための `Tree` とは別のもの */
+export function NavigationTree({ className, children, ...props }: NavigationTreeProps) {
+  return (
+    <nav {...props} className={classNames("smn-navigation-tree", className)}>
+      <ul>{children}</ul>
+    </nav>
+  );
+}
+
+/** リンクを1つ置く。今いるページのリンクには `aria-current="page"` を付ける */
+export const NavigationTreeItem = NavigationItem;
+
+export interface NavigationTreeGroupProps extends Omit<ComponentPropsWithRef<"details">, "open"> {
+  label: ReactNode;
+  /** 最初から開いておく。今いるページを含む組は、必ず開いておく */
+  defaultOpen?: boolean;
+  /** `NavigationTreeItem` と `NavigationTreeGroup` */
+  children: ReactNode;
+}
+
+export function NavigationTreeGroup({
+  label,
+  defaultOpen,
+  children,
+  ...props
+}: NavigationTreeGroupProps) {
+  return (
+    <li>
+      <details {...props} open={defaultOpen}>
+        <summary>{label}</summary>
+        <ul>{children}</ul>
+      </details>
+    </li>
+  );
+}

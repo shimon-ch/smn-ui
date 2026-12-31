@@ -6,7 +6,13 @@ export default defineConfig({
     cache: true,
   },
   pack: {
-    entry: ["src/index.ts", "src/aria/index.ts", "src/elements/*.ts", "!src/**/*.test.ts"],
+    entry: [
+      "src/index.ts",
+      "src/aria/index.ts",
+      "src/elements/*.ts",
+      "!src/elements/item-list.ts",
+      "!src/**/*.test.ts",
+    ],
     platform: "neutral",
     dts: true,
     // "use client" をファイルごとに残すため、1つにまとめない
@@ -67,6 +73,10 @@ export default defineConfig({
             "./menubar.ts",
             "./tabs.ts",
             "./toolbar.ts",
+            "./grid-list.ts",
+            "./listbox.ts",
+            "./tag-group.ts",
+            "./tree.ts",
           ],
         },
       ],

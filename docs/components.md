@@ -1,0 +1,55 @@
+# 作る部品
+
+[Open UI](https://open-ui.org/) にあるものを先に、次に [React Aria Components](https://react-aria.adobe.com/) にだけあるものを作る。2026-12-31 に、Open UI のリポジトリ(340ac5b)と `react-aria-components` 1.23.0 の型定義から拾った。
+
+「層」は、着手前の見込み。`標準` は、標準の要素と CSS に React の薄い部品を足すもの。`WC` は、Web Component を足すもの。`React` は、React だけで持つもの。部品ごとの `spec.md` で確定する。
+
+## 1. Open UI にあるもの
+
+卒業した提案(標準になったか、標準化が固まったもの)から始める。
+
+| 部品 | Open UI の状態 | 層 | 補足 |
+|---|---|---|---|
+| Accordion、Disclosure | 卒業 | 標準 | `<details name>` |
+| Popover | 卒業 | 標準 | Popover API |
+| Tooltip | 卒業(interest invokers、`popover=hint`) | WC | `interestfor` は Chromium だけ(2026-12-31) |
+| Select | 卒業 | 標準 | 一覧の見た目を変える機能は Firefox が未対応(2026-12-31)。未対応では標準の `<select>` |
+| Dialog | 調査 | 標準 | `<dialog>` と Invoker Commands |
+| Button | 調査 | 標準 | |
+| ToggleButton | 休止(Press Buttons) | 標準 | `aria-pressed`。状態は React |
+| TextField | 検討中(Richer Text Fields) | 標準 | |
+| NumberField | 調査 | WC | 全角数字の入力を扱う |
+| Checkbox | 休止 | 標準 | |
+| RadioGroup | 調査 | 標準 | |
+| Switch | 検討中 | 標準 | `<input type="checkbox" role="switch">` |
+| Slider | 検討中(Enhanced Range Input) | 標準 | つまみ 2 つは WC |
+| FileField | 休止 | 標準 | |
+| Tabs | 草案 | WC | `focusgroup` は Chromium だけ(2026-12-31) |
+| Toolbar | 検討中 | WC | 同上 |
+| Menu | 検討中 | WC | |
+| Combobox、FilterableSelect | 検討中 | WC | 日本語入力の変換中の操作に注意する |
+| NavigationBar | 検討中 | 標準 | |
+| Breadcrumb | 休止 | 標準 | |
+| Carousel | 調査 | WC | |
+| DatePicker | 調査 | WC | |
+| Toast | 調査 | WC | 出す、消すの管理は React |
+| Alert、Avatar、Badge、Card、Icon、Image、List、Skeleton、Table、Tag、Text | 調査 | 標準 | 見た目が中心 |
+
+Flex は作らない。CSS の `display: flex` そのもので、部品にして足せるものがないため。
+
+## 2. React Aria Components にだけあるもの
+
+| 部品 | 層 | 補足 |
+|---|---|---|
+| Link、Label、FieldError、Form、Group、Heading、Keyboard、Separator | 標準 | |
+| TextArea、SearchField | 標準 | |
+| Meter、ProgressBar、ProgressList | 標準 | `<meter>`、`<progress>` |
+| ListBox、GridList、TagGroup、TokenField | WC | |
+| ToggleButtonGroup | WC | |
+| Calendar、RangeCalendar、DateField、DateRangePicker、TimeField | WC | |
+| Tree、NavigationTree | WC | |
+| Sheet | 標準 | `<dialog>` |
+| DropZone | WC | |
+| ColorArea、ColorField、ColorPicker、ColorSlider、ColorSwatch、ColorSwatchPicker、ColorWheel | WC | |
+| Autocomplete、Wizard | React | |
+| Virtualizer | React | 一覧の生成そのもの |

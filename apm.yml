@@ -6,3 +6,6 @@ dependencies:
   apm:
     - git: emilkowalski/skills
       skills: ["*"]
+    # 作者向けの元リポジトリは modern-web-guidance-src。ビルド済みのスキルはこちらで配布される
+    - git: GoogleChrome/modern-web-guidance
+      path: skills/modern-web-guidance

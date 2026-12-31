@@ -5,6 +5,9 @@ import { createContext } from "react";
 export interface TriggerContextValue {
   readonly popoverId?: string;
   readonly tooltipId?: string;
+  readonly dialogId?: string;
+  /** 入っている Dialog。`DialogClose` が閉じる相手 */
+  readonly closes?: string;
 }
 
 export const TriggerContext = createContext<TriggerContextValue>({});

@@ -15,9 +15,6 @@ export function PopoverTrigger({ children }: PopoverTriggerProps) {
   return <TriggerContext value={value}>{children}</TriggerContext>;
 }
 
-/** 中のボタンが、外の popover を開くボタンにならないようにする */
-const NO_TRIGGER = {};
-
 export type PopoverProps = Omit<
   ComponentPropsWithRef<"div">,
   "id" | "popover" | "aria-label" | "aria-labelledby"
@@ -25,7 +22,9 @@ export type PopoverProps = Omit<
   Named;
 
 export function Popover({ className, children, ...props }: PopoverProps) {
-  const { popoverId } = useContext(TriggerContext);
+  const { popoverId, closes } = useContext(TriggerContext);
+  // 中のボタンが、外の popover を開くボタンにならないようにする
+  const inside = useMemo(() => ({ closes }), [closes]);
   if (!popoverId) throw new Error("Popover は PopoverTrigger の中に置く");
   return (
     <div
@@ -35,7 +34,7 @@ export function Popover({ className, children, ...props }: PopoverProps) {
       id={popoverId}
       popover="auto"
     >
-      <TriggerContext value={NO_TRIGGER}>{children}</TriggerContext>
+      <TriggerContext value={inside}>{children}</TriggerContext>
     </div>
   );
 }

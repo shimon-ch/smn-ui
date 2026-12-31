@@ -1,0 +1,124 @@
+@layer smn.components {
+  .smn-dialog {
+    width: min(27.5rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    padding: calc(var(--_u) * 6) calc(var(--_u) * 6) 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    font: 400 var(--smn-font-size) / var(--_line) var(--smn-font-family);
+    color: var(--smn-color-text);
+    overflow-wrap: anywhere;
+    background: var(--smn-color-surface);
+    border: 0;
+    border-radius: var(--_overlay-radius);
+    /* 枠線は外に描く。border では、下に残したボタンの背景に、端数の分だけ隠れる */
+    box-shadow:
+      0 0 0 1px var(--smn-color-border),
+      var(--smn-shadow);
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity 200ms var(--_ease),
+      transform 200ms var(--_ease),
+      display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
+  }
+
+  .smn-dialog[open] {
+    opacity: 1;
+    transform: none;
+    transition-duration: 250ms;
+  }
+
+  @starting-style {
+    .smn-dialog[open] {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  .smn-dialog:not([open]) {
+    pointer-events: none;
+  }
+
+  /* overflow は、背景の上でのスクロールを後ろのページに伝えないために要る */
+  .smn-dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgb(0 0 0 / 0.45);
+  }
+
+  /* 指で操作する端末のスクロールバーは場所を取らない。止めても、後ろのページはずれない */
+  @media (pointer: coarse) {
+    :root:has(.smn-dialog:modal) {
+      overflow: hidden;
+    }
+  }
+
+  .smn-dialog-title {
+    margin: 0 0 calc(var(--_u) * 2);
+    font: 700 calc(var(--smn-font-size) * 1.25) / 1.4 var(--smn-font-family);
+    text-wrap: balance;
+  }
+
+  .smn-dialog-title:focus {
+    outline: none;
+  }
+
+  .smn-dialog-body > :first-child {
+    margin-block-start: 0;
+  }
+
+  .smn-dialog-body > :last-child {
+    margin-block-end: 0;
+  }
+
+  .smn-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: calc(var(--_u) * 2);
+    margin-block-start: calc(var(--_u) * 2);
+    padding-block: calc(var(--_u) * 4) calc(var(--_u) * 6);
+  }
+
+  /* 文が長くても、ボタンにフォーカスしたときに末尾まで送られず、頭から読める */
+  @media (min-height: 25rem) {
+    .smn-dialog-actions {
+      position: sticky;
+      inset-block-end: 0;
+      background: var(--smn-color-surface);
+    }
+
+    /* 移った先が、下に残したボタンに隠れないようにする。dialog の scroll-padding にすると、
+       ボタンにフォーカスしたときまで送られる */
+    .smn-dialog-body * {
+      scroll-margin-block-end: calc(var(--_h) + var(--_u) * 10);
+    }
+  }
+
+  /* キーボードで始めた操作は動かさない。入力欄は、マウスで開いても focus-visible になる */
+  .smn-dialog:has(:focus-visible:not(input, select, textarea)),
+  :root:has([commandfor]:focus-visible) .smn-dialog {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .smn-dialog {
+      transform: none;
+    }
+
+    @starting-style {
+      .smn-dialog[open] {
+        transform: none;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .smn-dialog {
+      outline: 1px solid;
+    }
+  }
+}

@@ -41,7 +41,8 @@
     outline-offset: 2px;
   }
 
-  .smn-button[data-variant="main"] {
+  .smn-button[data-variant="main"],
+  :is(.smn-button, .smn-icon-button)[aria-pressed="true"] {
     color: var(--_on-accent);
     background: var(--smn-color-accent);
     border-color: var(--smn-color-accent);
@@ -68,7 +69,8 @@
       background: linear-gradient(var(--_hover), var(--_hover)) var(--smn-color-background);
     }
 
-    .smn-button[data-variant="main"]:hover {
+    .smn-button[data-variant="main"]:hover,
+    :is(.smn-button, .smn-icon-button)[aria-pressed="true"]:hover {
       background: var(--_accent-hover);
     }
 
@@ -87,7 +89,8 @@
     background: linear-gradient(var(--_press), var(--_press)) var(--smn-color-background);
   }
 
-  .smn-button[data-variant="main"]:active {
+  .smn-button[data-variant="main"]:active,
+  :is(.smn-button, .smn-icon-button)[aria-pressed="true"]:active {
     background: var(--_accent-hover);
   }
 
@@ -112,6 +115,16 @@
   @media (prefers-reduced-motion: reduce) {
     :is(.smn-button, .smn-icon-button):active {
       transform: none;
+    }
+  }
+
+  /* 色が使えないので、押してある状態を反転で示す */
+  @media (forced-colors: active) {
+    :is(.smn-button, .smn-icon-button)[aria-pressed="true"] {
+      forced-color-adjust: none;
+      color: HighlightText;
+      background: Highlight;
+      border-color: Highlight;
     }
   }
 }

@@ -3,11 +3,22 @@ import { createRoot } from "react-dom/client";
 import {
   Accordion,
   Button,
+  Checkbox,
+  Dialog,
+  DialogClose,
+  DialogTrigger,
   Disclosure,
   IconButton,
+  NumberField,
   Popover,
   PopoverTrigger,
+  Radio,
+  RadioGroup,
   Select,
+  Switch,
+  TextArea,
+  TextField,
+  ToggleButton,
   Tooltip,
   TooltipTrigger,
 } from "../src/index.ts";
@@ -36,6 +47,7 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
 );
 
 const LONG = "長い名前でも崩れないことを確かめるための、とても長い文です。".repeat(3);
+const GUESTS = ["父", "母", "子ども"];
 const WORST =
   "https://example.com/reservations/2027/01/very-long-unbreakable-path-segment-0123456789";
 
@@ -44,6 +56,12 @@ function Page() {
   const [scheme, setScheme] = useState("light dark");
   const [kind, setKind] = useState("");
   const [checked, setChecked] = useState(false);
+  const [kana, setKana] = useState("");
+  const [people, setPeople] = useState<number | null>(2);
+  const [slot, setSlot] = useState<string | null>(null);
+  const [agreed, setAgreed] = useState(false);
+  const [guests, setGuests] = useState<readonly string[]>(["父"]);
+  const failed = (bad: boolean, text: string) => (checked && bad ? text : undefined);
   const worst = new URLSearchParams(location.search).has("worst");
 
   return (
@@ -132,6 +150,131 @@ function Page() {
             <Select disabled label="担当">
               <option>前の予約で決まっています</option>
             </Select>
+          </div>
+        </Section>
+
+        <Section title="入力欄">
+          <div className="stack narrow">
+            <TextField autoComplete="name" label={worst ? LONG : "お名前"} />
+            <TextField
+              description="ひらがなで書いてください"
+              error={failed(
+                !/^[ぁ-ゖー\s]+$/.test(kana),
+                worst ? LONG : "ひらがなで書いてください",
+              )}
+              label="ふりがな"
+              onChange={(e) => setKana(e.target.value)}
+              required
+              value={kana}
+            />
+            <NumberField
+              description="1名から12名まで。全角でも入ります"
+              error={failed(
+                people === null || people < 1 || people > 12,
+                "1から12までの数を入れてください",
+              )}
+              label={worst ? WORST : "人数"}
+              max={12}
+              min={1}
+              onValueChange={setPeople}
+              required
+              value={people}
+            />
+            <RadioGroup
+              error={failed(slot === null, "時間帯を選んでください")}
+              label={worst ? LONG : "時間帯"}
+              onValueChange={setSlot}
+              required
+              value={slot}
+            >
+              <Radio value="am">{worst ? WORST : "午前"}</Radio>
+              <Radio value="pm">午後</Radio>
+              <Radio disabled value="night">
+                夕方(満席)
+              </Radio>
+            </RadioGroup>
+            <TextArea description="200文字まで" label="連絡したいこと" />
+            <Checkbox
+              checked={agreed}
+              description="前日の18時を過ぎると、取り消しの料金がかかります"
+              error={failed(!agreed, "同意してください")}
+              onChange={(e) => setAgreed(e.target.checked)}
+              required
+            >
+              {worst ? LONG : "取り消しの決まりに同意する"}
+            </Checkbox>
+            <div>
+              <Button onClick={() => setChecked(true)} variant="main">
+                予約の内容を確かめる
+              </Button>
+            </div>
+          </div>
+        </Section>
+
+        <Section title="Checkbox、Switch、ToggleButton">
+          <div className="narrow">
+            <Checkbox
+              checked={guests.length === GUESTS.length}
+              indeterminate={guests.length > 0 && guests.length < GUESTS.length}
+              onChange={(e) => setGuests(e.target.checked ? GUESTS : [])}
+            >
+              全員が来る
+            </Checkbox>
+            {GUESTS.map((guest) => (
+              <Checkbox
+                checked={guests.includes(guest)}
+                key={guest}
+                onChange={(e) =>
+                  setGuests(
+                    e.target.checked ? [...guests, guest] : guests.filter((g) => g !== guest),
+                  )
+                }
+              >
+                {guest}
+              </Checkbox>
+            ))}
+            <Switch defaultChecked description="前日の18時に届きます">
+              {worst ? WORST : "お知らせを送る"}
+            </Switch>
+            <Switch disabled>メールでも送る</Switch>
+          </div>
+          <div className="line">
+            <ToggleButton defaultPressed>自分の担当だけ</ToggleButton>
+            <ToggleButton>確認待ちだけ</ToggleButton>
+          </div>
+        </Section>
+
+        <Section title="Dialog">
+          <div className="line">
+            <DialogTrigger>
+              <Button variant="danger">この予約を取り消す</Button>
+              <Dialog
+                actions={
+                  <>
+                    <DialogClose>取り消さない</DialogClose>
+                    <DialogClose variant="danger">取り消す</DialogClose>
+                  </>
+                }
+                alert
+                title={worst ? WORST : "予約を取り消しますか"}
+              >
+                <p>{worst ? LONG.repeat(12) : "お客様への連絡は届きません。"}</p>
+              </Dialog>
+            </DialogTrigger>
+            <DialogTrigger>
+              <Button>名前を変える</Button>
+              <Dialog
+                actions={
+                  <>
+                    <DialogClose>やめる</DialogClose>
+                    <DialogClose variant="main">変える</DialogClose>
+                  </>
+                }
+                title="予約の名前を変える"
+              >
+                <TextField defaultValue="高橋 結衣" label="お名前" />
+              </Dialog>
+            </DialogTrigger>
           </div>
         </Section>
 

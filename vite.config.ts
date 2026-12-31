@@ -6,7 +6,7 @@ export default defineConfig({
     cache: true,
   },
   pack: {
-    entry: ["src/index.ts", "src/aria/index.ts", "src/elements/tooltip.ts"],
+    entry: ["src/index.ts", "src/aria/index.ts", "src/elements/*.ts", "!src/**/*.test.ts"],
     platform: "neutral",
     dts: true,
     // "use client" をファイルごとに残すため、1つにまとめない
@@ -53,7 +53,7 @@ export default defineConfig({
       // CSS と Web Component の登録は、読み込むことそのものが目的になる
       "import/no-unassigned-import": [
         "error",
-        { allow: ["**/*.css", "**/elements/*", "./tooltip.ts"] },
+        { allow: ["**/*.css", "**/elements/*", "./tooltip.ts", "./number-field.ts"] },
       ],
       "typescript/consistent-type-assertions": ["error", { assertionStyle: "never" }],
       "typescript/no-deprecated": "error",

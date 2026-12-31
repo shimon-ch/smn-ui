@@ -14,14 +14,14 @@
 | [Popover](./spec/popover.md) | 卒業 | 標準 | Popover API |
 | [Tooltip](./spec/tooltip.md) | 卒業(interest invokers、`popover=hint`) | WC | `interestfor` は Chromium だけ(2026-12-31) |
 | [Select](./spec/select.md) | 卒業 | 標準 | 一覧の見た目を変える機能は Firefox が未対応(2026-12-31)。未対応では標準の `<select>` |
-| Dialog | 調査 | 標準 | `<dialog>` と Invoker Commands |
+| [Dialog](./spec/dialog.md) | 調査 | 標準 | `<dialog>` と Invoker Commands |
 | [Button](./spec/button.md) | 調査 | 標準 | |
-| ToggleButton | 休止(Press Buttons) | 標準 | `aria-pressed`。状態は React |
-| TextField | 検討中(Richer Text Fields) | 標準 | |
-| NumberField | 調査 | WC | 全角数字の入力を扱う |
-| Checkbox | 休止 | 標準 | |
-| RadioGroup | 調査 | 標準 | |
-| Switch | 検討中 | 標準 | `<input type="checkbox" role="switch">` |
+| [ToggleButton](./spec/toggle-button.md) | 休止(Press Buttons) | 標準 | `aria-pressed`。状態は React |
+| [TextField](./spec/text-field.md) | 検討中(Richer Text Fields) | 標準 | |
+| [NumberField](./spec/number-field.md) | 調査 | WC | 全角数字の入力を扱う |
+| [Checkbox](./spec/checkbox.md) | 休止 | 標準 | |
+| [RadioGroup](./spec/radio-group.md) | 調査 | 標準 | |
+| [Switch](./spec/switch.md) | 検討中 | 標準 | `<input type="checkbox" role="switch">` |
 | Slider | 検討中(Enhanced Range Input) | 標準 | つまみ 2 つは WC |
 | FileField | 休止 | 標準 | |
 | Tabs | 草案 | WC | `focusgroup` は Chromium だけ(2026-12-31) |
@@ -42,7 +42,7 @@ Flex は作らない。CSS の `display: flex` そのもので、部品にして
 | 部品 | 層 | 補足 |
 |---|---|---|
 | Link、Label、FieldError、Form、Group、Heading、Keyboard、Separator | 標準 | |
-| TextArea、SearchField | 標準 | |
+| [TextArea](./spec/text-field.md)、SearchField | 標準 | |
 | Meter、ProgressBar、ProgressList | 標準 | `<meter>`、`<progress>` |
 | ListBox、GridList、TagGroup、TokenField | WC | |
 | ToggleButtonGroup | WC | |

@@ -1,0 +1,202 @@
+@layer smn.components {
+  .smn-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 calc(var(--_u) * 6);
+  }
+
+  .smn-choice {
+    min-width: 0;
+    font: 400 var(--smn-font-size) / var(--_line) var(--smn-font-family);
+    color: var(--smn-color-text);
+    overflow-wrap: anywhere;
+    --_mark: 1.25rem;
+  }
+
+  .smn-choice > label {
+    display: inline-flex;
+    align-items: start;
+    gap: calc(var(--_u) * 2.5);
+    min-width: 0;
+    max-width: 100%;
+    padding-block: calc((var(--_h) - 1lh) / 2);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .smn-choice > label > span {
+    min-width: 0;
+  }
+
+  /* 説明は、選ぶ文の頭に揃えて近づける */
+  .smn-choice > .smn-description {
+    margin-block-start: calc((var(--_h) - 1.7em) / -2);
+    padding-block-end: calc(var(--_u) * 1.5);
+    padding-inline-start: calc(var(--_mark) + var(--_u) * 2.5);
+  }
+
+  .smn-choice > .smn-error {
+    padding-block-end: calc(var(--_u) * 1.5);
+  }
+
+  .smn-choice input {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-content: center;
+    width: var(--_mark);
+    height: var(--_mark);
+    margin: calc((1lh - var(--_mark)) / 2) 0 0;
+    font: inherit;
+    color: var(--_on-accent);
+    background: var(--smn-color-background);
+    border: 1px solid var(--smn-color-border-control);
+    border-radius: min(var(--smn-radius), 5px);
+    cursor: inherit;
+  }
+
+  .smn-choice[data-kind="radio"] input {
+    border-radius: 50%;
+  }
+
+  .smn-choice input:focus-visible {
+    outline: 2px solid var(--smn-color-accent);
+    outline-offset: 2px;
+  }
+
+  .smn-choice input:is(:checked, :indeterminate):not([type="radio"]),
+  .smn-choice input[type="radio"]:checked {
+    background: var(--smn-color-accent);
+    border-color: var(--smn-color-accent);
+  }
+
+  .smn-choice[data-kind="checkbox"] input::before {
+    content: "";
+    width: 0.875rem;
+    height: 0.875rem;
+    background: currentColor;
+    visibility: hidden;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l5 5L20 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .smn-choice[data-kind="checkbox"] input:indeterminate::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+  }
+
+  .smn-choice[data-kind="radio"] input::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    background: currentColor;
+    border-radius: 50%;
+    visibility: hidden;
+  }
+
+  .smn-choice input:is(:checked, :indeterminate)::before {
+    visibility: visible;
+  }
+
+  .smn-choice[data-kind="radio"] input:not(:checked)::before {
+    visibility: hidden;
+  }
+
+  /* スイッチ。文を先に、つまみを端に置く */
+  .smn-choice[data-kind="switch"] > label {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  .smn-choice[data-kind="switch"] > .smn-description {
+    padding-inline-start: 0;
+  }
+
+  .smn-choice[data-kind="switch"] input {
+    justify-content: start;
+    width: 2.5rem;
+    height: 1.5rem;
+    margin-block-start: calc((1lh - 1.5rem) / 2);
+    padding-inline: 3px;
+    border-radius: 0.75rem;
+    transition: background-color 150ms ease;
+  }
+
+  .smn-choice[data-kind="switch"] input::before {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    background: var(--smn-color-border-control);
+    border-radius: 50%;
+    visibility: visible;
+    transition: translate 150ms var(--_ease);
+  }
+
+  .smn-choice[data-kind="switch"] input:checked::before {
+    background: currentColor;
+    translate: 1rem 0;
+  }
+
+  .smn-choice[data-kind="switch"] input:checked:dir(rtl)::before {
+    translate: -1rem 0;
+  }
+
+  .smn-choice[data-kind="switch"] input:focus-visible,
+  .smn-choice[data-kind="switch"] input:focus-visible::before {
+    transition: none;
+  }
+
+  .smn-choice > label:has(:disabled) {
+    color: var(--smn-color-text-muted);
+    cursor: not-allowed;
+  }
+
+  .smn-choice input:disabled {
+    color: var(--smn-color-text-muted);
+    background: none;
+    border: 1px dashed var(--smn-color-border-control);
+  }
+
+  /* 誤りのときは、選んでいない印の枠も誤りの色にする */
+  .smn-choice input[aria-invalid="true"],
+  [role="radiogroup"][aria-invalid="true"] .smn-choice input:not(:checked, :disabled) {
+    border-color: var(--smn-color-danger);
+    box-shadow: inset 0 0 0 1px var(--smn-color-danger);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .smn-choice[data-kind="switch"] input::before {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .smn-choice input {
+      forced-color-adjust: none;
+      color: CanvasText;
+      background: Canvas;
+      border-color: CanvasText;
+    }
+
+    .smn-choice input:is(:checked, :indeterminate):not([type="radio"]),
+    .smn-choice input[type="radio"]:checked {
+      color: HighlightText;
+      background: Highlight;
+      border-color: Highlight;
+    }
+
+    .smn-choice[data-kind="switch"] input:not(:checked)::before {
+      background: CanvasText;
+    }
+
+    .smn-choice input:disabled {
+      color: GrayText;
+      background: Canvas;
+      border-color: GrayText;
+    }
+
+    .smn-choice input:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

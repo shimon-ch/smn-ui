@@ -8,6 +8,9 @@ declare module "react" {
   interface ButtonHTMLAttributes<T> {
     /** 乗ったとき、フォーカスしたときに開くポップオーバーの `id`。React の型にまだない */
     interestfor?: string | undefined;
+    /** 押したときに操作する要素の `id`。React の型にまだない */
+    commandfor?: string | undefined;
+    command?: string | undefined;
   }
   namespace JSX {
     interface IntrinsicElements {
@@ -28,11 +31,12 @@ export interface ButtonProps extends NativeButtonProps {
 }
 
 function useTrigger(props: NativeButtonProps): NativeButtonProps {
-  const { popoverId, tooltipId } = useContext(TriggerContext);
+  const { popoverId, tooltipId, dialogId } = useContext(TriggerContext);
   return {
     // フォームの中でも、頼まれるまで送信しない
     type: "button",
     ...(popoverId && { popoverTarget: popoverId }),
+    ...(dialogId && { commandfor: dialogId, command: "show-modal" }),
     ...(tooltipId && { interestfor: tooltipId }),
     ...props,
     "aria-describedby": ids(props["aria-describedby"], tooltipId),

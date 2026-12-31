@@ -20,6 +20,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./aria": "./src/aria/index.ts",
+    "./elements/number-field": "./src/elements/number-field.ts",
     "./elements/tooltip": "./src/elements/tooltip.ts",
     "./styles.css": "./src/styles/index.css",
     "./package.json": "./package.json"
@@ -28,6 +29,7 @@
     "exports": {
       ".": "./dist/index.js",
       "./aria": "./dist/aria/index.js",
+      "./elements/number-field": "./dist/elements/number-field.js",
       "./elements/tooltip": "./dist/elements/tooltip.js",
       "./styles.css": "./src/styles/index.css",
       "./package.json": "./package.json"

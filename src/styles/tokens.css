@@ -1,0 +1,39 @@
+/*
+ * smn-ui のトークン。ここにある --smn-* だけが、利用者が上書きしてよい値。
+ * 名前と守る基準は docs/tokens.md に書く。
+ *
+ * レイヤーに入れてあるので、利用者がレイヤーの外に書いた値は、読み込む順番によらず勝つ。
+ */
+@layer smn.tokens, smn.components;
+
+@layer smn.tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* 色 */
+    --smn-color-background: light-dark(#ffffff, #161719);
+    --smn-color-surface: light-dark(#ffffff, #202225);
+    --smn-color-text: light-dark(#1c1d1f, #ededee);
+    --smn-color-text-muted: light-dark(#5c5f66, #a9acb3);
+    --smn-color-border: light-dark(#dcdee2, #3a3d42);
+    --smn-color-border-control: light-dark(#80848c, #84888f);
+    --smn-color-accent: light-dark(#1f62d0, #8ab4f8);
+    --smn-color-danger: light-dark(#c62828, #ff9b93);
+    --smn-color-success: light-dark(#1b7a3d, #7bd197);
+
+    /* 文字 */
+    --smn-font-family:
+      "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui,
+      sans-serif;
+    --smn-font-size: 1rem;
+    --smn-line-height: 1.7;
+
+    /* 寸法。余白は、すべて --smn-spacing の倍数で決まる */
+    --smn-spacing: 0.25rem;
+    --smn-control-height: 2.5rem;
+    --smn-radius: 0.375rem;
+
+    /* 重なるものの影 */
+    --smn-shadow: 0 1px 3px rgb(0 0 0 / 0.1), 0 8px 24px rgb(0 0 0 / 0.14);
+  }
+}

@@ -1,0 +1,7 @@
+/* 部品は公開トークンだけを読む。何を上書きしてよいかは docs/tokens.md にある */
+@import "./tokens.css";
+@import "./base.css";
+@import "./button.css";
+@import "./disclosure.css";
+@import "./field.css";
+@import "./overlay.css";

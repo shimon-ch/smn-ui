@@ -132,3 +132,4 @@ dist
 
 # APM dependencies
 apm_modules/
+example/dist

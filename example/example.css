@@ -1,0 +1,65 @@
+body {
+  margin: 0;
+}
+
+.page {
+  min-height: 100dvh;
+  padding: 2rem 1rem 6rem;
+  font: 400 var(--smn-font-size) / var(--smn-line-height) var(--smn-font-family);
+  color: var(--smn-color-text);
+  background: var(--smn-color-background);
+}
+
+.page main {
+  max-width: 44rem;
+  margin: auto;
+}
+
+.page h1 {
+  margin: 0 0 1rem;
+  font-size: 1.5em;
+}
+
+.page h2 {
+  margin: 3rem 0 0.75rem;
+  font-size: 1.25em;
+}
+
+.page p {
+  margin: 0 0 0.75rem;
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.narrow {
+  max-width: 24rem;
+}
+
+/* 上書きの例。変えたいものだけを書く */
+[data-brand="green"] {
+  --smn-color-accent: light-dark(#0b6b4f, #6fd3ae);
+  --smn-radius: 0.75rem;
+  --smn-button-radius: 999px;
+}
+
+[data-brand="ink"] {
+  --smn-color-background: light-dark(#faf8f4, #181715);
+  --smn-color-surface: light-dark(#ffffff, #24221f);
+  --smn-color-accent: light-dark(#1c1d1f, #f0f0f0);
+  --smn-radius: 0;
+}

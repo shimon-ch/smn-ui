@@ -45,7 +45,7 @@ import "@shimon-ch/smn-ui/styles.css";
 
 - **Shadow DOM は使わない。** ラベルの参照、フォームへの参加、スタイルの上書きを、標準のまま働かせるため
 - **子要素を作らず、動かさず、消さない。** DOM の構造は React が持つ。Web Component が変えるのは、自分が受け持つ属性だけにする
-- **React の部品では、hydration の後に動き始める。** 先に属性を書き換えると、サーバーで描画した HTML と食い違い、React がエラーを出す。要素は `start()` を持ち、React の部品は effect から呼ぶ。単独で使うときは、接続されたときに自分で始める
+- **React の部品では、hydration の後に動き始める。** 先に属性を書き換えると、サーバーで描画した HTML と食い違い、React がエラーを出す。要素は `start()` を持ち、React の部品は effect から呼ぶ。単独で使うときは、接続されたときに自分で始める。属性を書き換えない要素には `start()` は要らない(例: Tooltip)
 - **最初の属性は React が出力する。** `role` や `aria-selected` は、サーバーの HTML に含める。計算は `aria` の関数 1 つに置き、React と Web Component の両方がそれを使う
 - **始めた後の属性は Web Component が持つ。** React の部品は、同じ属性を後から書き換えない。外から変えるときは、要素の公開した属性かメソッドを使う
 - **変化はイベントで知らせる。** 取り消せる変化は、起こる前に `cancelable` なイベントを出す。制御された値は、React がイベントを受けて決める
@@ -131,7 +131,7 @@ React Aria は Apache-2.0、デジタル庁のコードは MIT で公開され�
 
 作る部品と順番は [docs/components.md](./docs/components.md) にある。Open UI にあるものを先に、次に React Aria Components にだけあるものを作る。
 
-1. `spec.md` を書く。目的、どの層に何を置くか、キーボード操作、読み上げられ方、JS が動く前の状態、対応ブラウザ、出典
+1. `docs/spec/<名前>.md` に仕様を書く。このファイルで `spec.md` と呼ぶのはこれ。目的、どの層に何を置くか、キーボード操作、読み上げられ方、JS が動く前の状態、対応ブラウザ、出典
 2. `design/` に見た目を作る
 3. 下の層から作る。`aria`、`elements`、`react` の順
 4. テストを書く
@@ -143,6 +143,20 @@ React Aria は Apache-2.0、デジタル庁のコードは MIT で公開され�
 - Web Component だけを、React なしで使えること
 - axe による自動検査
 - 足したテストが、直す前のコードで落ちること
+
+### 検査
+
+操作は [Vite+](https://viteplus.dev) の `vp` で行う。
+
+| すること | コマンド |
+|---|---|
+| 依存を入れる | `vp install` |
+| まとめて通す | `vp run ready` |
+| 書式、lint、型 | `vp check`(直すときは `--fix`) |
+| テスト | `vp test`。ブラウザは `vp exec playwright install --only-shell` で入る |
+| 見本を動かす | `vp run dev` |
+
+部品が出す文(補助の文、誤りの文)に `<p>` を使わない。利用者のページが `p` に付けた余白が入り込む。
 
 ## 作業の進め方
 

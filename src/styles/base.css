@@ -1,0 +1,40 @@
+/* 部品だけに当てる。利用者のページの要素には触れない */
+@layer smn.components {
+  :where([class*="smn-"]) {
+    box-sizing: border-box;
+    --_ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --_u: var(--smn-spacing);
+    --_h: max(var(--smn-control-height), 1.5rem);
+    --_line: max(1.5, var(--smn-line-height));
+    --_small: max(0.8125rem, calc(var(--smn-font-size) * 0.875));
+    --_button-radius: var(--smn-button-radius, var(--smn-radius));
+    --_field-radius: var(--smn-field-radius, var(--smn-radius));
+    --_overlay-radius: var(--smn-overlay-radius, calc(var(--smn-radius) * 1.5));
+
+    /* 派生する色。:root で計算すると、途中の要素での上書きが効かない */
+    --_on-accent: var(--smn-color-on-accent, light-dark(#fff, #161719));
+    --_on-danger: var(--smn-color-on-danger, light-dark(#fff, #161719));
+    --_hover: color-mix(in oklab, var(--smn-color-text) 7%, transparent);
+    --_press: color-mix(in oklab, var(--smn-color-text) 13%, transparent);
+    /* 触れたときの色は、上の文字から遠ざかる向きに混ぜる。近づけると 4.5:1 を割る */
+    --_away-accent: light-dark(#000, #fff);
+    --_away-danger: light-dark(#000, #fff);
+    --_accent-hover: color-mix(in oklab, var(--smn-color-accent), var(--_away-accent) 12%);
+    --_danger-hover: color-mix(in oklab, var(--smn-color-danger), var(--_away-danger) 12%);
+  }
+
+  @supports (color: contrast-color(red)) {
+    :where([class*="smn-"]) {
+      --_on-accent: var(--smn-color-on-accent, contrast-color(var(--smn-color-accent)));
+      --_on-danger: var(--smn-color-on-danger, contrast-color(var(--smn-color-danger)));
+      --_away-accent: contrast-color(var(--_on-accent));
+      --_away-danger: contrast-color(var(--_on-danger));
+    }
+  }
+
+  @media (pointer: coarse) {
+    :where([class*="smn-"]) {
+      --_h: max(var(--smn-control-height), 2.75rem);
+    }
+  }
+}

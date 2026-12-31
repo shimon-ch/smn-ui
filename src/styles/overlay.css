@@ -1,0 +1,145 @@
+@layer smn.components {
+  .smn-popover,
+  .smn-tooltip {
+    font: 400 var(--smn-font-size) / var(--_line) var(--smn-font-family);
+    overflow-wrap: anywhere;
+    opacity: 0;
+    transition:
+      opacity 150ms var(--_ease),
+      transform 150ms var(--_ease),
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+  }
+
+  .smn-popover {
+    width: max-content;
+    /* 中の Select で短い項目を選んでも、幅が縮まないようにする */
+    min-width: min(16rem, calc(100vw - 2rem));
+    max-width: min(24rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: calc(var(--_u) * 4);
+    color: var(--smn-color-text);
+    background: var(--smn-color-surface);
+    border: 1px solid var(--smn-color-border);
+    border-radius: var(--_overlay-radius);
+    box-shadow: var(--smn-shadow);
+    transform: scale(0.96);
+    transform-origin: top;
+  }
+
+  .smn-popover > :first-child {
+    margin-block-start: 0;
+  }
+
+  .smn-popover > :last-child {
+    margin-block-end: 0;
+  }
+
+  .smn-popover:focus-visible {
+    outline: 2px solid var(--smn-color-accent);
+    outline-offset: 2px;
+  }
+
+  .smn-tooltip {
+    width: max-content;
+    max-width: min(20rem, calc(100vw - 2rem));
+    padding: var(--_u) calc(var(--_u) * 2);
+    font-size: var(--_small);
+    line-height: 1.5;
+    color: var(--smn-color-background);
+    background: var(--smn-color-text);
+    border: 0;
+    border-radius: var(--smn-radius);
+    transform: scale(0.97);
+    transform-origin: bottom;
+    transition-duration: 100ms;
+  }
+
+  :is(.smn-popover, .smn-tooltip):popover-open {
+    opacity: 1;
+    transform: none;
+  }
+
+  .smn-popover:popover-open {
+    transition-duration: 180ms;
+  }
+
+  .smn-tooltip:popover-open {
+    transition-duration: 125ms;
+  }
+
+  @starting-style {
+    .smn-popover:popover-open {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+
+    .smn-tooltip:popover-open {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+
+  :is(.smn-popover, .smn-tooltip):not(:popover-open) {
+    pointer-events: none;
+  }
+
+  /* 開いたボタンを基準に置く。未対応のブラウザでは、下の @supports not の場所に出す */
+  @supports (position-area: block-end) {
+    .smn-popover {
+      inset: auto;
+      margin: 4px 0;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+
+    .smn-tooltip {
+      inset: auto;
+      margin: 6px;
+      position-area: block-start;
+      position-try-fallbacks: flip-block;
+    }
+  }
+
+  @supports not (position-area: block-end) {
+    .smn-tooltip {
+      inset: auto 0 1rem;
+      margin: 0 auto;
+    }
+  }
+
+  /* 1つ見ている間は、隣の説明を待たせない */
+  @supports selector(:interest-source) {
+    :root:has(:interest-source) [interestfor] {
+      interest-delay-start: 0s;
+    }
+  }
+
+  /* キーボードで始めた操作は動かさない */
+  :root:has([popovertarget]:focus-visible) .smn-popover,
+  :root:has([interestfor]:focus-visible) .smn-tooltip {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .smn-popover,
+    .smn-tooltip {
+      transform: none;
+    }
+
+    @starting-style {
+      .smn-popover:popover-open,
+      .smn-tooltip:popover-open {
+        transform: none;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .smn-tooltip {
+      border: 1px solid;
+    }
+  }
+}

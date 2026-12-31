@@ -1,0 +1,117 @@
+@layer smn.components {
+  .smn-button,
+  .smn-icon-button {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--_u) * 2);
+    min-height: var(--_h);
+    margin: 0;
+    padding: calc(var(--_u) * 1.5) calc(var(--_u) * 4);
+    font: 600 var(--smn-font-size) / 1.4 var(--smn-font-family);
+    text-align: center;
+    color: var(--smn-color-text);
+    background: var(--smn-color-background);
+    border: 1px solid var(--smn-color-border-control);
+    border-radius: var(--_button-radius);
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 160ms var(--_ease), background-color 120ms ease;
+  }
+
+  .smn-icon-button {
+    flex: none;
+    width: var(--_h);
+    padding: 0;
+  }
+
+  :is(.smn-button, .smn-icon-button) svg {
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+  }
+
+  :is(.smn-button, .smn-icon-button):focus-visible {
+    outline: 2px solid var(--smn-color-accent);
+    outline-offset: 2px;
+  }
+
+  .smn-button[data-variant="main"] {
+    color: var(--_on-accent);
+    background: var(--smn-color-accent);
+    border-color: var(--smn-color-accent);
+  }
+
+  .smn-button[data-variant="danger"] {
+    color: var(--_on-danger);
+    background: var(--smn-color-danger);
+    border-color: var(--smn-color-danger);
+  }
+
+  .smn-button[data-variant="text"] {
+    color: var(--smn-color-accent);
+  }
+
+  .smn-button[data-variant="text"],
+  .smn-icon-button[data-variant="quiet"] {
+    background: none;
+    border-color: transparent;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.smn-button, .smn-icon-button):hover {
+      background: linear-gradient(var(--_hover), var(--_hover)) var(--smn-color-background);
+    }
+
+    .smn-button[data-variant="main"]:hover {
+      background: var(--_accent-hover);
+    }
+
+    .smn-button[data-variant="danger"]:hover {
+      background: var(--_danger-hover);
+    }
+
+    .smn-button[data-variant="text"]:hover,
+    .smn-icon-button[data-variant="quiet"]:hover {
+      background: var(--_hover);
+    }
+  }
+
+  :is(.smn-button, .smn-icon-button):active {
+    transform: scale(0.97);
+    background: linear-gradient(var(--_press), var(--_press)) var(--smn-color-background);
+  }
+
+  .smn-button[data-variant="main"]:active {
+    background: var(--_accent-hover);
+  }
+
+  .smn-button[data-variant="danger"]:active {
+    background: var(--_danger-hover);
+  }
+
+  .smn-button[data-variant="text"]:active,
+  .smn-icon-button[data-variant="quiet"]:active {
+    background: var(--_press);
+  }
+
+  /* 薄くするだけだと読めなくなるので、文字の濃さは保ち、枠を破線にする */
+  :is(.smn-button, .smn-icon-button):disabled {
+    color: var(--smn-color-text-muted);
+    background: none;
+    border: 1px dashed var(--smn-color-border-control);
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(.smn-button, .smn-icon-button):active {
+      transform: none;
+    }
+  }
+}

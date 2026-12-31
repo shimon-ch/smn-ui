@@ -567,7 +567,7 @@
      "children": [
       {
        "type": "frame",
-       "id": "n0060",
+       "id": "n0069",
        "name": "top",
        "width": "fill_container",
        "justifyContent": "space_between",
@@ -575,7 +575,7 @@
        "children": [
         {
          "type": "text",
-         "id": "n0058",
+         "id": "n0067",
          "name": "あおば写真館の予約",
          "content": "あおば写真館の予約",
          "fontFamily": "$font-family",
@@ -586,7 +586,7 @@
         },
         {
          "type": "ref",
-         "id": "n0059",
+         "id": "n0068",
          "name": "seg",
          "ref": "seg"
         }
@@ -594,14 +594,14 @@
       },
       {
        "type": "frame",
-       "id": "n0114",
+       "id": "n0123",
        "name": "cols",
        "width": "fill_container",
        "gap": 48,
        "children": [
         {
          "type": "frame",
-         "id": "n0092",
+         "id": "n0101",
          "name": "list",
          "layout": "vertical",
          "width": "fill_container",
@@ -609,28 +609,28 @@
          "children": [
           {
            "type": "ref",
-           "id": "n0061",
+           "id": "n0070",
            "name": "prog",
            "ref": "prog",
            "width": "fill_container"
           },
           {
            "type": "frame",
-           "id": "n0091",
+           "id": "n0100",
            "name": "tabs and rows",
            "layout": "vertical",
            "width": "fill_container",
            "children": [
             {
              "type": "ref",
-             "id": "n0062",
+             "id": "n0071",
              "name": "tabs",
              "ref": "tabs",
              "width": "fill_container"
             },
             {
              "type": "frame",
-             "id": "n0069",
+             "id": "n0078",
              "name": "row 高橋 結衣",
              "width": "fill_container",
              "padding": [
@@ -647,7 +647,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0067",
+               "id": "n0076",
                "name": "10:00",
                "content": "10:00",
                "fontFamily": "$font-family",
@@ -658,14 +658,14 @@
               },
               {
                "type": "frame",
-               "id": "n0066",
+               "id": "n0075",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0064",
+                 "id": "n0073",
                  "name": "高橋 結衣",
                  "content": "高橋 結衣",
                  "fontFamily": "$font-family",
@@ -676,7 +676,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0065",
+                 "id": "n0074",
                  "name": "七五三、4名",
                  "content": "七五三、4名",
                  "fontFamily": "$font-family",
@@ -689,13 +689,13 @@
               },
               {
                "type": "ref",
-               "id": "n0063",
+               "id": "n0072",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0068",
+               "id": "n0077",
                "name": "icb",
                "ref": "icb"
               }
@@ -703,7 +703,7 @@
             },
             {
              "type": "frame",
-             "id": "n0076",
+             "id": "n0085",
              "name": "row 渡邉 健太郎",
              "width": "fill_container",
              "padding": [
@@ -720,7 +720,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0074",
+               "id": "n0083",
                "name": "11:30",
                "content": "11:30",
                "fontFamily": "$font-family",
@@ -731,14 +731,14 @@
               },
               {
                "type": "frame",
-               "id": "n0073",
+               "id": "n0082",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0071",
+                 "id": "n0080",
                  "name": "渡邉 健太郎",
                  "content": "渡邉 健太郎",
                  "fontFamily": "$font-family",
@@ -749,7 +749,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0072",
+                 "id": "n0081",
                  "name": "証明写真、1名",
                  "content": "証明写真、1名",
                  "fontFamily": "$font-family",
@@ -762,13 +762,13 @@
               },
               {
                "type": "ref",
-               "id": "n0070",
+               "id": "n0079",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0075",
+               "id": "n0084",
                "name": "icb",
                "ref": "icb"
               }
@@ -776,7 +776,7 @@
             },
             {
              "type": "frame",
-             "id": "n0083",
+             "id": "n0092",
              "name": "row 小林 さくら",
              "width": "fill_container",
              "padding": [
@@ -793,7 +793,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0081",
+               "id": "n0090",
                "name": "14:00",
                "content": "14:00",
                "fontFamily": "$font-family",
@@ -804,14 +804,14 @@
               },
               {
                "type": "frame",
-               "id": "n0080",
+               "id": "n0089",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0078",
+                 "id": "n0087",
                  "name": "小林 さくら",
                  "content": "小林 さくら",
                  "fontFamily": "$font-family",
@@ -822,7 +822,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0079",
+                 "id": "n0088",
                  "name": "家族写真、6名",
                  "content": "家族写真、6名",
                  "fontFamily": "$font-family",
@@ -835,13 +835,13 @@
               },
               {
                "type": "ref",
-               "id": "n0077",
+               "id": "n0086",
                "name": "badge-wait",
                "ref": "badge-wait"
               },
               {
                "type": "ref",
-               "id": "n0082",
+               "id": "n0091",
                "name": "icb",
                "ref": "icb"
               }
@@ -849,7 +849,7 @@
             },
             {
              "type": "frame",
-             "id": "n0090",
+             "id": "n0099",
              "name": "row グエン ティ ラン",
              "width": "fill_container",
              "padding": [
@@ -866,7 +866,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0088",
+               "id": "n0097",
                "name": "16:00",
                "content": "16:00",
                "fontFamily": "$font-family",
@@ -877,14 +877,14 @@
               },
               {
                "type": "frame",
-               "id": "n0087",
+               "id": "n0096",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0085",
+                 "id": "n0094",
                  "name": "グエン ティ ラン",
                  "content": "グエン ティ ラン",
                  "fontFamily": "$font-family",
@@ -895,7 +895,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0086",
+                 "id": "n0095",
                  "name": "マタニティフォト、2名",
                  "content": "マタニティフォト、2名",
                  "fontFamily": "$font-family",
@@ -908,13 +908,13 @@
               },
               {
                "type": "ref",
-               "id": "n0084",
+               "id": "n0093",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0089",
+               "id": "n0098",
                "name": "icb",
                "ref": "icb"
               }
@@ -926,7 +926,7 @@
         },
         {
          "type": "frame",
-         "id": "n0113",
+         "id": "n0122",
          "name": "form",
          "layout": "vertical",
          "width": 420,
@@ -934,7 +934,7 @@
          "children": [
           {
            "type": "text",
-           "id": "n0093",
+           "id": "n0102",
            "name": "予約を登録する",
            "content": "予約を登録する",
            "fontFamily": "$font-family",
@@ -945,14 +945,14 @@
           },
           {
            "type": "frame",
-           "id": "n0096",
+           "id": "n0105",
            "name": "pair",
            "width": "fill_container",
            "gap": 16,
            "children": [
             {
              "type": "ref",
-             "id": "n0094",
+             "id": "n0103",
              "name": "お名前",
              "ref": "field",
              "descendants": {
@@ -964,7 +964,7 @@
             },
             {
              "type": "ref",
-             "id": "n0095",
+             "id": "n0104",
              "name": "ふりがな",
              "ref": "field",
              "descendants": {
@@ -978,14 +978,14 @@
           },
           {
            "type": "frame",
-           "id": "n0099",
+           "id": "n0108",
            "name": "pair",
            "width": "fill_container",
            "gap": 16,
            "children": [
             {
              "type": "ref",
-             "id": "n0097",
+             "id": "n0106",
              "name": "撮影の種類",
              "ref": "select",
              "descendants": {
@@ -997,7 +997,7 @@
             },
             {
              "type": "ref",
-             "id": "n0098",
+             "id": "n0107",
              "name": "日にち",
              "ref": "select",
              "descendants": {
@@ -1014,7 +1014,7 @@
           },
           {
            "type": "frame",
-           "id": "n0105",
+           "id": "n0114",
            "name": "slots",
            "layout": "vertical",
            "width": "fill_container",
@@ -1022,14 +1022,14 @@
            "children": [
             {
              "type": "frame",
-             "id": "n0100",
+             "id": "n0109",
              "name": "label",
              "gap": 8,
              "alignItems": "center",
              "children": [
               {
                "type": "text",
-               "id": "slot99-t",
+               "id": "slot108-t",
                "name": "時間帯",
                "content": "時間帯",
                "fontFamily": "$font-family",
@@ -1040,7 +1040,7 @@
               },
               {
                "type": "text",
-               "id": "slot99-r",
+               "id": "slot108-r",
                "name": "必須",
                "content": "必須",
                "fontFamily": "$font-family",
@@ -1053,13 +1053,13 @@
             },
             {
              "type": "frame",
-             "id": "n0104",
+             "id": "n0113",
              "name": "choices",
              "gap": 24,
              "children": [
               {
                "type": "ref",
-               "id": "n0101",
+               "id": "n0110",
                "name": "午前",
                "ref": "radio-on",
                "descendants": {
@@ -1073,7 +1073,7 @@
               },
               {
                "type": "ref",
-               "id": "n0102",
+               "id": "n0111",
                "name": "午後",
                "ref": "radio",
                "descendants": {
@@ -1087,7 +1087,7 @@
               },
               {
                "type": "ref",
-               "id": "n0103",
+               "id": "n0112",
                "name": "夕方",
                "ref": "radio",
                "descendants": {
@@ -1105,28 +1105,28 @@
           },
           {
            "type": "ref",
-           "id": "n0106",
+           "id": "n0115",
            "name": "stepper",
            "ref": "stepper",
            "width": "fill_container"
           },
           {
            "type": "frame",
-           "id": "n0109",
+           "id": "n0118",
            "name": "options",
            "layout": "vertical",
            "width": "fill_container",
            "children": [
             {
              "type": "ref",
-             "id": "n0107",
+             "id": "n0116",
              "name": "switch-on",
              "ref": "switch-on",
              "width": "fill_container"
             },
             {
              "type": "ref",
-             "id": "n0108",
+             "id": "n0117",
              "name": "check",
              "ref": "check"
             }
@@ -1134,20 +1134,20 @@
           },
           {
            "type": "frame",
-           "id": "n0112",
+           "id": "n0121",
            "name": "actions",
            "width": "fill_container",
            "gap": 8,
            "children": [
             {
              "type": "ref",
-             "id": "n0110",
+             "id": "n0119",
              "name": "btn-main",
              "ref": "btn-main"
             },
             {
              "type": "ref",
-             "id": "n0111",
+             "id": "n0120",
              "name": "btn-text",
              "ref": "btn-text"
             }
@@ -1182,7 +1182,7 @@
      "children": [
       {
        "type": "frame",
-       "id": "n0117",
+       "id": "n0126",
        "name": "top",
        "width": "fill_container",
        "justifyContent": "space_between",
@@ -1190,7 +1190,7 @@
        "children": [
         {
          "type": "text",
-         "id": "n0115",
+         "id": "n0124",
          "name": "あおば写真館の予約",
          "content": "あおば写真館の予約",
          "fontFamily": "$font-family",
@@ -1201,7 +1201,7 @@
         },
         {
          "type": "ref",
-         "id": "n0116",
+         "id": "n0125",
          "name": "seg",
          "ref": "seg"
         }
@@ -1209,14 +1209,14 @@
       },
       {
        "type": "frame",
-       "id": "n0171",
+       "id": "n0180",
        "name": "cols",
        "width": "fill_container",
        "gap": 48,
        "children": [
         {
          "type": "frame",
-         "id": "n0149",
+         "id": "n0158",
          "name": "list",
          "layout": "vertical",
          "width": "fill_container",
@@ -1224,28 +1224,28 @@
          "children": [
           {
            "type": "ref",
-           "id": "n0118",
+           "id": "n0127",
            "name": "prog",
            "ref": "prog",
            "width": "fill_container"
           },
           {
            "type": "frame",
-           "id": "n0148",
+           "id": "n0157",
            "name": "tabs and rows",
            "layout": "vertical",
            "width": "fill_container",
            "children": [
             {
              "type": "ref",
-             "id": "n0119",
+             "id": "n0128",
              "name": "tabs",
              "ref": "tabs",
              "width": "fill_container"
             },
             {
              "type": "frame",
-             "id": "n0126",
+             "id": "n0135",
              "name": "row 高橋 結衣",
              "width": "fill_container",
              "padding": [
@@ -1262,7 +1262,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0124",
+               "id": "n0133",
                "name": "10:00",
                "content": "10:00",
                "fontFamily": "$font-family",
@@ -1273,14 +1273,14 @@
               },
               {
                "type": "frame",
-               "id": "n0123",
+               "id": "n0132",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0121",
+                 "id": "n0130",
                  "name": "高橋 結衣",
                  "content": "高橋 結衣",
                  "fontFamily": "$font-family",
@@ -1291,7 +1291,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0122",
+                 "id": "n0131",
                  "name": "七五三、4名",
                  "content": "七五三、4名",
                  "fontFamily": "$font-family",
@@ -1304,13 +1304,13 @@
               },
               {
                "type": "ref",
-               "id": "n0120",
+               "id": "n0129",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0125",
+               "id": "n0134",
                "name": "icb",
                "ref": "icb"
               }
@@ -1318,7 +1318,7 @@
             },
             {
              "type": "frame",
-             "id": "n0133",
+             "id": "n0142",
              "name": "row 渡邉 健太郎",
              "width": "fill_container",
              "padding": [
@@ -1335,7 +1335,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0131",
+               "id": "n0140",
                "name": "11:30",
                "content": "11:30",
                "fontFamily": "$font-family",
@@ -1346,14 +1346,14 @@
               },
               {
                "type": "frame",
-               "id": "n0130",
+               "id": "n0139",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0128",
+                 "id": "n0137",
                  "name": "渡邉 健太郎",
                  "content": "渡邉 健太郎",
                  "fontFamily": "$font-family",
@@ -1364,7 +1364,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0129",
+                 "id": "n0138",
                  "name": "証明写真、1名",
                  "content": "証明写真、1名",
                  "fontFamily": "$font-family",
@@ -1377,13 +1377,13 @@
               },
               {
                "type": "ref",
-               "id": "n0127",
+               "id": "n0136",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0132",
+               "id": "n0141",
                "name": "icb",
                "ref": "icb"
               }
@@ -1391,7 +1391,7 @@
             },
             {
              "type": "frame",
-             "id": "n0140",
+             "id": "n0149",
              "name": "row 小林 さくら",
              "width": "fill_container",
              "padding": [
@@ -1408,7 +1408,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0138",
+               "id": "n0147",
                "name": "14:00",
                "content": "14:00",
                "fontFamily": "$font-family",
@@ -1419,14 +1419,14 @@
               },
               {
                "type": "frame",
-               "id": "n0137",
+               "id": "n0146",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0135",
+                 "id": "n0144",
                  "name": "小林 さくら",
                  "content": "小林 さくら",
                  "fontFamily": "$font-family",
@@ -1437,7 +1437,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0136",
+                 "id": "n0145",
                  "name": "家族写真、6名",
                  "content": "家族写真、6名",
                  "fontFamily": "$font-family",
@@ -1450,13 +1450,13 @@
               },
               {
                "type": "ref",
-               "id": "n0134",
+               "id": "n0143",
                "name": "badge-wait",
                "ref": "badge-wait"
               },
               {
                "type": "ref",
-               "id": "n0139",
+               "id": "n0148",
                "name": "icb",
                "ref": "icb"
               }
@@ -1464,7 +1464,7 @@
             },
             {
              "type": "frame",
-             "id": "n0147",
+             "id": "n0156",
              "name": "row グエン ティ ラン",
              "width": "fill_container",
              "padding": [
@@ -1481,7 +1481,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0145",
+               "id": "n0154",
                "name": "16:00",
                "content": "16:00",
                "fontFamily": "$font-family",
@@ -1492,14 +1492,14 @@
               },
               {
                "type": "frame",
-               "id": "n0144",
+               "id": "n0153",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0142",
+                 "id": "n0151",
                  "name": "グエン ティ ラン",
                  "content": "グエン ティ ラン",
                  "fontFamily": "$font-family",
@@ -1510,7 +1510,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0143",
+                 "id": "n0152",
                  "name": "マタニティフォト、2名",
                  "content": "マタニティフォト、2名",
                  "fontFamily": "$font-family",
@@ -1523,13 +1523,13 @@
               },
               {
                "type": "ref",
-               "id": "n0141",
+               "id": "n0150",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0146",
+               "id": "n0155",
                "name": "icb",
                "ref": "icb"
               }
@@ -1541,7 +1541,7 @@
         },
         {
          "type": "frame",
-         "id": "n0170",
+         "id": "n0179",
          "name": "form",
          "layout": "vertical",
          "width": 420,
@@ -1549,7 +1549,7 @@
          "children": [
           {
            "type": "text",
-           "id": "n0150",
+           "id": "n0159",
            "name": "予約を登録する",
            "content": "予約を登録する",
            "fontFamily": "$font-family",
@@ -1560,14 +1560,14 @@
           },
           {
            "type": "frame",
-           "id": "n0153",
+           "id": "n0162",
            "name": "pair",
            "width": "fill_container",
            "gap": 16,
            "children": [
             {
              "type": "ref",
-             "id": "n0151",
+             "id": "n0160",
              "name": "お名前",
              "ref": "field",
              "descendants": {
@@ -1579,7 +1579,7 @@
             },
             {
              "type": "ref",
-             "id": "n0152",
+             "id": "n0161",
              "name": "ふりがな",
              "ref": "field",
              "descendants": {
@@ -1593,14 +1593,14 @@
           },
           {
            "type": "frame",
-           "id": "n0156",
+           "id": "n0165",
            "name": "pair",
            "width": "fill_container",
            "gap": 16,
            "children": [
             {
              "type": "ref",
-             "id": "n0154",
+             "id": "n0163",
              "name": "撮影の種類",
              "ref": "select",
              "descendants": {
@@ -1612,7 +1612,7 @@
             },
             {
              "type": "ref",
-             "id": "n0155",
+             "id": "n0164",
              "name": "日にち",
              "ref": "select",
              "descendants": {
@@ -1629,7 +1629,7 @@
           },
           {
            "type": "frame",
-           "id": "n0162",
+           "id": "n0171",
            "name": "slots",
            "layout": "vertical",
            "width": "fill_container",
@@ -1637,14 +1637,14 @@
            "children": [
             {
              "type": "frame",
-             "id": "n0157",
+             "id": "n0166",
              "name": "label",
              "gap": 8,
              "alignItems": "center",
              "children": [
               {
                "type": "text",
-               "id": "slot156-t",
+               "id": "slot165-t",
                "name": "時間帯",
                "content": "時間帯",
                "fontFamily": "$font-family",
@@ -1655,7 +1655,7 @@
               },
               {
                "type": "text",
-               "id": "slot156-r",
+               "id": "slot165-r",
                "name": "必須",
                "content": "必須",
                "fontFamily": "$font-family",
@@ -1668,13 +1668,13 @@
             },
             {
              "type": "frame",
-             "id": "n0161",
+             "id": "n0170",
              "name": "choices",
              "gap": 24,
              "children": [
               {
                "type": "ref",
-               "id": "n0158",
+               "id": "n0167",
                "name": "午前",
                "ref": "radio-on",
                "descendants": {
@@ -1688,7 +1688,7 @@
               },
               {
                "type": "ref",
-               "id": "n0159",
+               "id": "n0168",
                "name": "午後",
                "ref": "radio",
                "descendants": {
@@ -1702,7 +1702,7 @@
               },
               {
                "type": "ref",
-               "id": "n0160",
+               "id": "n0169",
                "name": "夕方",
                "ref": "radio",
                "descendants": {
@@ -1720,28 +1720,28 @@
           },
           {
            "type": "ref",
-           "id": "n0163",
+           "id": "n0172",
            "name": "stepper",
            "ref": "stepper",
            "width": "fill_container"
           },
           {
            "type": "frame",
-           "id": "n0166",
+           "id": "n0175",
            "name": "options",
            "layout": "vertical",
            "width": "fill_container",
            "children": [
             {
              "type": "ref",
-             "id": "n0164",
+             "id": "n0173",
              "name": "switch-on",
              "ref": "switch-on",
              "width": "fill_container"
             },
             {
              "type": "ref",
-             "id": "n0165",
+             "id": "n0174",
              "name": "check",
              "ref": "check"
             }
@@ -1749,20 +1749,20 @@
           },
           {
            "type": "frame",
-           "id": "n0169",
+           "id": "n0178",
            "name": "actions",
            "width": "fill_container",
            "gap": 8,
            "children": [
             {
              "type": "ref",
-             "id": "n0167",
+             "id": "n0176",
              "name": "btn-main",
              "ref": "btn-main"
             },
             {
              "type": "ref",
-             "id": "n0168",
+             "id": "n0177",
              "name": "btn-text",
              "ref": "btn-text"
             }
@@ -1797,7 +1797,7 @@
      "children": [
       {
        "type": "text",
-       "id": "n0172",
+       "id": "n0181",
        "name": "あおば写真館の予約",
        "content": "あおば写真館の予約",
        "fontFamily": "$font-family",
@@ -1808,13 +1808,13 @@
       },
       {
        "type": "ref",
-       "id": "n0173",
+       "id": "n0182",
        "name": "seg",
        "ref": "seg"
       },
       {
        "type": "frame",
-       "id": "n0213",
+       "id": "n0222",
        "name": "list",
        "layout": "vertical",
        "width": "fill_container",
@@ -1822,121 +1822,29 @@
        "children": [
         {
          "type": "ref",
-         "id": "n0174",
+         "id": "n0183",
          "name": "prog",
          "ref": "prog",
          "width": "fill_container"
         },
         {
          "type": "frame",
-         "id": "n0212",
+         "id": "n0221",
          "name": "tabs and rows",
          "layout": "vertical",
          "width": "fill_container",
          "children": [
           {
            "type": "ref",
-           "id": "n0175",
+           "id": "n0184",
            "name": "tabs",
            "ref": "tabs",
            "width": "fill_container"
           },
           {
            "type": "frame",
-           "id": "n0184",
-           "name": "row 高橋 結衣",
-           "layout": "vertical",
-           "width": "fill_container",
-           "padding": [
-            "$space-3",
-            0
-           ],
-           "gap": 2,
-           "stroke": "$color-border",
-           "strokeWidth": {
-            "bottom": 1
-           },
-           "strokeAlignment": "inner",
-           "children": [
-            {
-             "type": "frame",
-             "id": "n0181",
-             "name": "top",
-             "width": "fill_container",
-             "justifyContent": "space_between",
-             "alignItems": "center",
-             "children": [
-              {
-               "type": "text",
-               "id": "n0180",
-               "name": "10:00",
-               "content": "10:00",
-               "fontFamily": "$font-family",
-               "fontSize": "$font-size",
-               "fontWeight": "400",
-               "fill": "$color-text",
-               "lineHeight": 1.5
-              },
-              {
-               "type": "ref",
-               "id": "n0176",
-               "name": "badge-ok",
-               "ref": "badge-ok"
-              }
-             ]
-            },
-            {
-             "type": "frame",
-             "id": "n0183",
-             "name": "bottom",
-             "width": "fill_container",
-             "alignItems": "center",
-             "children": [
-              {
-               "type": "frame",
-               "id": "n0179",
-               "name": "who",
-               "layout": "vertical",
-               "width": "fill_container",
-               "children": [
-                {
-                 "type": "text",
-                 "id": "n0177",
-                 "name": "高橋 結衣",
-                 "content": "高橋 結衣",
-                 "fontFamily": "$font-family",
-                 "fontSize": "$font-size",
-                 "fontWeight": "600",
-                 "fill": "$color-text",
-                 "lineHeight": 1.5
-                },
-                {
-                 "type": "text",
-                 "id": "n0178",
-                 "name": "七五三、4名",
-                 "content": "七五三、4名",
-                 "fontFamily": "$font-family",
-                 "fontSize": "$font-size-small",
-                 "fontWeight": "400",
-                 "fill": "$color-text-muted",
-                 "lineHeight": 1.6
-                }
-               ]
-              },
-              {
-               "type": "ref",
-               "id": "n0182",
-               "name": "icb",
-               "ref": "icb"
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "type": "frame",
            "id": "n0193",
-           "name": "row 渡邉 健太郎",
+           "name": "row 高橋 結衣",
            "layout": "vertical",
            "width": "fill_container",
            "padding": [
@@ -1961,8 +1869,8 @@
               {
                "type": "text",
                "id": "n0189",
-               "name": "11:30",
-               "content": "11:30",
+               "name": "10:00",
+               "content": "10:00",
                "fontFamily": "$font-family",
                "fontSize": "$font-size",
                "fontWeight": "400",
@@ -1994,8 +1902,8 @@
                 {
                  "type": "text",
                  "id": "n0186",
-                 "name": "渡邉 健太郎",
-                 "content": "渡邉 健太郎",
+                 "name": "高橋 結衣",
+                 "content": "高橋 結衣",
                  "fontFamily": "$font-family",
                  "fontSize": "$font-size",
                  "fontWeight": "600",
@@ -2005,8 +1913,8 @@
                 {
                  "type": "text",
                  "id": "n0187",
-                 "name": "証明写真、1名",
-                 "content": "証明写真、1名",
+                 "name": "七五三、4名",
+                 "content": "七五三、4名",
                  "fontFamily": "$font-family",
                  "fontSize": "$font-size-small",
                  "fontWeight": "400",
@@ -2028,7 +1936,7 @@
           {
            "type": "frame",
            "id": "n0202",
-           "name": "row 小林 さくら",
+           "name": "row 渡邉 健太郎",
            "layout": "vertical",
            "width": "fill_container",
            "padding": [
@@ -2053,8 +1961,8 @@
               {
                "type": "text",
                "id": "n0198",
-               "name": "14:00",
-               "content": "14:00",
+               "name": "11:30",
+               "content": "11:30",
                "fontFamily": "$font-family",
                "fontSize": "$font-size",
                "fontWeight": "400",
@@ -2064,8 +1972,8 @@
               {
                "type": "ref",
                "id": "n0194",
-               "name": "badge-wait",
-               "ref": "badge-wait"
+               "name": "badge-ok",
+               "ref": "badge-ok"
               }
              ]
             },
@@ -2086,8 +1994,8 @@
                 {
                  "type": "text",
                  "id": "n0195",
-                 "name": "小林 さくら",
-                 "content": "小林 さくら",
+                 "name": "渡邉 健太郎",
+                 "content": "渡邉 健太郎",
                  "fontFamily": "$font-family",
                  "fontSize": "$font-size",
                  "fontWeight": "600",
@@ -2097,8 +2005,8 @@
                 {
                  "type": "text",
                  "id": "n0196",
-                 "name": "家族写真、6名",
-                 "content": "家族写真、6名",
+                 "name": "証明写真、1名",
+                 "content": "証明写真、1名",
                  "fontFamily": "$font-family",
                  "fontSize": "$font-size-small",
                  "fontWeight": "400",
@@ -2120,7 +2028,7 @@
           {
            "type": "frame",
            "id": "n0211",
-           "name": "row グエン ティ ラン",
+           "name": "row 小林 さくら",
            "layout": "vertical",
            "width": "fill_container",
            "padding": [
@@ -2145,8 +2053,8 @@
               {
                "type": "text",
                "id": "n0207",
-               "name": "16:00",
-               "content": "16:00",
+               "name": "14:00",
+               "content": "14:00",
                "fontFamily": "$font-family",
                "fontSize": "$font-size",
                "fontWeight": "400",
@@ -2156,8 +2064,8 @@
               {
                "type": "ref",
                "id": "n0203",
-               "name": "badge-ok",
-               "ref": "badge-ok"
+               "name": "badge-wait",
+               "ref": "badge-wait"
               }
              ]
             },
@@ -2178,8 +2086,8 @@
                 {
                  "type": "text",
                  "id": "n0204",
-                 "name": "グエン ティ ラン",
-                 "content": "グエン ティ ラン",
+                 "name": "小林 さくら",
+                 "content": "小林 さくら",
                  "fontFamily": "$font-family",
                  "fontSize": "$font-size",
                  "fontWeight": "600",
@@ -2189,8 +2097,8 @@
                 {
                  "type": "text",
                  "id": "n0205",
-                 "name": "マタニティフォト、2名",
-                 "content": "マタニティフォト、2名",
+                 "name": "家族写真、6名",
+                 "content": "家族写真、6名",
                  "fontFamily": "$font-family",
                  "fontSize": "$font-size-small",
                  "fontWeight": "400",
@@ -2208,6 +2116,98 @@
              ]
             }
            ]
+          },
+          {
+           "type": "frame",
+           "id": "n0220",
+           "name": "row グエン ティ ラン",
+           "layout": "vertical",
+           "width": "fill_container",
+           "padding": [
+            "$space-3",
+            0
+           ],
+           "gap": 2,
+           "stroke": "$color-border",
+           "strokeWidth": {
+            "bottom": 1
+           },
+           "strokeAlignment": "inner",
+           "children": [
+            {
+             "type": "frame",
+             "id": "n0217",
+             "name": "top",
+             "width": "fill_container",
+             "justifyContent": "space_between",
+             "alignItems": "center",
+             "children": [
+              {
+               "type": "text",
+               "id": "n0216",
+               "name": "16:00",
+               "content": "16:00",
+               "fontFamily": "$font-family",
+               "fontSize": "$font-size",
+               "fontWeight": "400",
+               "fill": "$color-text",
+               "lineHeight": 1.5
+              },
+              {
+               "type": "ref",
+               "id": "n0212",
+               "name": "badge-ok",
+               "ref": "badge-ok"
+              }
+             ]
+            },
+            {
+             "type": "frame",
+             "id": "n0219",
+             "name": "bottom",
+             "width": "fill_container",
+             "alignItems": "center",
+             "children": [
+              {
+               "type": "frame",
+               "id": "n0215",
+               "name": "who",
+               "layout": "vertical",
+               "width": "fill_container",
+               "children": [
+                {
+                 "type": "text",
+                 "id": "n0213",
+                 "name": "グエン ティ ラン",
+                 "content": "グエン ティ ラン",
+                 "fontFamily": "$font-family",
+                 "fontSize": "$font-size",
+                 "fontWeight": "600",
+                 "fill": "$color-text",
+                 "lineHeight": 1.5
+                },
+                {
+                 "type": "text",
+                 "id": "n0214",
+                 "name": "マタニティフォト、2名",
+                 "content": "マタニティフォト、2名",
+                 "fontFamily": "$font-family",
+                 "fontSize": "$font-size-small",
+                 "fontWeight": "400",
+                 "fill": "$color-text-muted",
+                 "lineHeight": 1.6
+                }
+               ]
+              },
+              {
+               "type": "ref",
+               "id": "n0218",
+               "name": "icb",
+               "ref": "icb"
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -2215,7 +2215,7 @@
       },
       {
        "type": "frame",
-       "id": "n0232",
+       "id": "n0241",
        "name": "form",
        "layout": "vertical",
        "width": "fill_container",
@@ -2223,7 +2223,7 @@
        "children": [
         {
          "type": "text",
-         "id": "n0214",
+         "id": "n0223",
          "name": "予約を登録する",
          "content": "予約を登録する",
          "fontFamily": "$font-family",
@@ -2234,7 +2234,7 @@
         },
         {
          "type": "ref",
-         "id": "n0215",
+         "id": "n0224",
          "name": "お名前",
          "ref": "field",
          "descendants": {
@@ -2246,7 +2246,7 @@
         },
         {
          "type": "ref",
-         "id": "n0216",
+         "id": "n0225",
          "name": "ふりがな",
          "ref": "field",
          "descendants": {
@@ -2258,7 +2258,7 @@
         },
         {
          "type": "ref",
-         "id": "n0217",
+         "id": "n0226",
          "name": "撮影の種類",
          "ref": "select",
          "descendants": {
@@ -2270,7 +2270,7 @@
         },
         {
          "type": "ref",
-         "id": "n0218",
+         "id": "n0227",
          "name": "日にち",
          "ref": "select",
          "descendants": {
@@ -2285,7 +2285,7 @@
         },
         {
          "type": "frame",
-         "id": "n0224",
+         "id": "n0233",
          "name": "slots",
          "layout": "vertical",
          "width": "fill_container",
@@ -2293,14 +2293,14 @@
          "children": [
           {
            "type": "frame",
-           "id": "n0219",
+           "id": "n0228",
            "name": "label",
            "gap": 8,
            "alignItems": "center",
            "children": [
             {
              "type": "text",
-             "id": "slot218-t",
+             "id": "slot227-t",
              "name": "時間帯",
              "content": "時間帯",
              "fontFamily": "$font-family",
@@ -2311,7 +2311,7 @@
             },
             {
              "type": "text",
-             "id": "slot218-r",
+             "id": "slot227-r",
              "name": "必須",
              "content": "必須",
              "fontFamily": "$font-family",
@@ -2324,13 +2324,13 @@
           },
           {
            "type": "frame",
-           "id": "n0223",
+           "id": "n0232",
            "name": "choices",
            "gap": 16,
            "children": [
             {
              "type": "ref",
-             "id": "n0220",
+             "id": "n0229",
              "name": "午前",
              "ref": "radio-on",
              "descendants": {
@@ -2344,7 +2344,7 @@
             },
             {
              "type": "ref",
-             "id": "n0221",
+             "id": "n0230",
              "name": "午後",
              "ref": "radio",
              "descendants": {
@@ -2358,7 +2358,7 @@
             },
             {
              "type": "ref",
-             "id": "n0222",
+             "id": "n0231",
              "name": "夕方",
              "ref": "radio",
              "descendants": {
@@ -2376,28 +2376,28 @@
         },
         {
          "type": "ref",
-         "id": "n0225",
+         "id": "n0234",
          "name": "stepper",
          "ref": "stepper",
          "width": "fill_container"
         },
         {
          "type": "frame",
-         "id": "n0228",
+         "id": "n0237",
          "name": "options",
          "layout": "vertical",
          "width": "fill_container",
          "children": [
           {
            "type": "ref",
-           "id": "n0226",
+           "id": "n0235",
            "name": "switch-on",
            "ref": "switch-on",
            "width": "fill_container"
           },
           {
            "type": "ref",
-           "id": "n0227",
+           "id": "n0236",
            "name": "check",
            "ref": "check"
           }
@@ -2405,20 +2405,20 @@
         },
         {
          "type": "frame",
-         "id": "n0231",
+         "id": "n0240",
          "name": "actions",
          "width": "fill_container",
          "gap": 8,
          "children": [
           {
            "type": "ref",
-           "id": "n0229",
+           "id": "n0238",
            "name": "btn-main",
            "ref": "btn-main"
           },
           {
            "type": "ref",
-           "id": "n0230",
+           "id": "n0239",
            "name": "btn-text",
            "ref": "btn-text"
           }
@@ -2451,7 +2451,7 @@
      "children": [
       {
        "type": "text",
-       "id": "n0233",
+       "id": "n0242",
        "name": "あおば写真館の予約",
        "content": "あおば写真館の予約",
        "fontFamily": "$font-family",
@@ -2462,13 +2462,13 @@
       },
       {
        "type": "ref",
-       "id": "n0234",
+       "id": "n0243",
        "name": "seg",
        "ref": "seg"
       },
       {
        "type": "frame",
-       "id": "n0274",
+       "id": "n0283",
        "name": "list",
        "layout": "vertical",
        "width": "fill_container",
@@ -2476,121 +2476,29 @@
        "children": [
         {
          "type": "ref",
-         "id": "n0235",
+         "id": "n0244",
          "name": "prog",
          "ref": "prog",
          "width": "fill_container"
         },
         {
          "type": "frame",
-         "id": "n0273",
+         "id": "n0282",
          "name": "tabs and rows",
          "layout": "vertical",
          "width": "fill_container",
          "children": [
           {
            "type": "ref",
-           "id": "n0236",
+           "id": "n0245",
            "name": "tabs",
            "ref": "tabs",
            "width": "fill_container"
           },
           {
            "type": "frame",
-           "id": "n0245",
-           "name": "row 高橋 結衣",
-           "layout": "vertical",
-           "width": "fill_container",
-           "padding": [
-            "$space-3",
-            0
-           ],
-           "gap": 2,
-           "stroke": "$color-border",
-           "strokeWidth": {
-            "bottom": 1
-           },
-           "strokeAlignment": "inner",
-           "children": [
-            {
-             "type": "frame",
-             "id": "n0242",
-             "name": "top",
-             "width": "fill_container",
-             "justifyContent": "space_between",
-             "alignItems": "center",
-             "children": [
-              {
-               "type": "text",
-               "id": "n0241",
-               "name": "10:00",
-               "content": "10:00",
-               "fontFamily": "$font-family",
-               "fontSize": "$font-size",
-               "fontWeight": "400",
-               "fill": "$color-text",
-               "lineHeight": 1.5
-              },
-              {
-               "type": "ref",
-               "id": "n0237",
-               "name": "badge-ok",
-               "ref": "badge-ok"
-              }
-             ]
-            },
-            {
-             "type": "frame",
-             "id": "n0244",
-             "name": "bottom",
-             "width": "fill_container",
-             "alignItems": "center",
-             "children": [
-              {
-               "type": "frame",
-               "id": "n0240",
-               "name": "who",
-               "layout": "vertical",
-               "width": "fill_container",
-               "children": [
-                {
-                 "type": "text",
-                 "id": "n0238",
-                 "name": "高橋 結衣",
-                 "content": "高橋 結衣",
-                 "fontFamily": "$font-family",
-                 "fontSize": "$font-size",
-                 "fontWeight": "600",
-                 "fill": "$color-text",
-                 "lineHeight": 1.5
-                },
-                {
-                 "type": "text",
-                 "id": "n0239",
-                 "name": "七五三、4名",
-                 "content": "七五三、4名",
-                 "fontFamily": "$font-family",
-                 "fontSize": "$font-size-small",
-                 "fontWeight": "400",
-                 "fill": "$color-text-muted",
-                 "lineHeight": 1.6
-                }
-               ]
-              },
-              {
-               "type": "ref",
-               "id": "n0243",
-               "name": "icb",
-               "ref": "icb"
-              }
-             ]
-            }
-           ]
-          },
-          {
-           "type": "frame",
            "id": "n0254",
-           "name": "row 渡邉 健太郎",
+           "name": "row 高橋 結衣",
            "layout": "vertical",
            "width": "fill_container",
            "padding": [
@@ -2615,8 +2523,8 @@
               {
                "type": "text",
                "id": "n0250",
-               "name": "11:30",
-               "content": "11:30",
+               "name": "10:00",
+               "content": "10:00",
                "fontFamily": "$font-family",
                "fontSize": "$font-size",
                "fontWeight": "400",
@@ -2648,8 +2556,8 @@
                 {
                  "type": "text",
                  "id": "n0247",
-                 "name": "渡邉 健太郎",
-                 "content": "渡邉 健太郎",
+                 "name": "高橋 結衣",
+                 "content": "高橋 結衣",
                  "fontFamily": "$font-family",
                  "fontSize": "$font-size",
                  "fontWeight": "600",
@@ -2659,8 +2567,8 @@
                 {
                  "type": "text",
                  "id": "n0248",
-                 "name": "証明写真、1名",
-                 "content": "証明写真、1名",
+                 "name": "七五三、4名",
+                 "content": "七五三、4名",
                  "fontFamily": "$font-family",
                  "fontSize": "$font-size-small",
                  "fontWeight": "400",
@@ -2682,7 +2590,7 @@
           {
            "type": "frame",
            "id": "n0263",
-           "name": "row 小林 さくら",
+           "name": "row 渡邉 健太郎",
            "layout": "vertical",
            "width": "fill_container",
            "padding": [
@@ -2707,8 +2615,8 @@
               {
                "type": "text",
                "id": "n0259",
-               "name": "14:00",
-               "content": "14:00",
+               "name": "11:30",
+               "content": "11:30",
                "fontFamily": "$font-family",
                "fontSize": "$font-size",
                "fontWeight": "400",
@@ -2718,8 +2626,8 @@
               {
                "type": "ref",
                "id": "n0255",
-               "name": "badge-wait",
-               "ref": "badge-wait"
+               "name": "badge-ok",
+               "ref": "badge-ok"
               }
              ]
             },
@@ -2740,8 +2648,8 @@
                 {
                  "type": "text",
                  "id": "n0256",
-                 "name": "小林 さくら",
-                 "content": "小林 さくら",
+                 "name": "渡邉 健太郎",
+                 "content": "渡邉 健太郎",
                  "fontFamily": "$font-family",
                  "fontSize": "$font-size",
                  "fontWeight": "600",
@@ -2751,8 +2659,8 @@
                 {
                  "type": "text",
                  "id": "n0257",
-                 "name": "家族写真、6名",
-                 "content": "家族写真、6名",
+                 "name": "証明写真、1名",
+                 "content": "証明写真、1名",
                  "fontFamily": "$font-family",
                  "fontSize": "$font-size-small",
                  "fontWeight": "400",
@@ -2774,7 +2682,7 @@
           {
            "type": "frame",
            "id": "n0272",
-           "name": "row グエン ティ ラン",
+           "name": "row 小林 さくら",
            "layout": "vertical",
            "width": "fill_container",
            "padding": [
@@ -2799,8 +2707,8 @@
               {
                "type": "text",
                "id": "n0268",
-               "name": "16:00",
-               "content": "16:00",
+               "name": "14:00",
+               "content": "14:00",
                "fontFamily": "$font-family",
                "fontSize": "$font-size",
                "fontWeight": "400",
@@ -2810,8 +2718,8 @@
               {
                "type": "ref",
                "id": "n0264",
-               "name": "badge-ok",
-               "ref": "badge-ok"
+               "name": "badge-wait",
+               "ref": "badge-wait"
               }
              ]
             },
@@ -2832,8 +2740,8 @@
                 {
                  "type": "text",
                  "id": "n0265",
-                 "name": "グエン ティ ラン",
-                 "content": "グエン ティ ラン",
+                 "name": "小林 さくら",
+                 "content": "小林 さくら",
                  "fontFamily": "$font-family",
                  "fontSize": "$font-size",
                  "fontWeight": "600",
@@ -2843,8 +2751,8 @@
                 {
                  "type": "text",
                  "id": "n0266",
-                 "name": "マタニティフォト、2名",
-                 "content": "マタニティフォト、2名",
+                 "name": "家族写真、6名",
+                 "content": "家族写真、6名",
                  "fontFamily": "$font-family",
                  "fontSize": "$font-size-small",
                  "fontWeight": "400",
@@ -2862,6 +2770,98 @@
              ]
             }
            ]
+          },
+          {
+           "type": "frame",
+           "id": "n0281",
+           "name": "row グエン ティ ラン",
+           "layout": "vertical",
+           "width": "fill_container",
+           "padding": [
+            "$space-3",
+            0
+           ],
+           "gap": 2,
+           "stroke": "$color-border",
+           "strokeWidth": {
+            "bottom": 1
+           },
+           "strokeAlignment": "inner",
+           "children": [
+            {
+             "type": "frame",
+             "id": "n0278",
+             "name": "top",
+             "width": "fill_container",
+             "justifyContent": "space_between",
+             "alignItems": "center",
+             "children": [
+              {
+               "type": "text",
+               "id": "n0277",
+               "name": "16:00",
+               "content": "16:00",
+               "fontFamily": "$font-family",
+               "fontSize": "$font-size",
+               "fontWeight": "400",
+               "fill": "$color-text",
+               "lineHeight": 1.5
+              },
+              {
+               "type": "ref",
+               "id": "n0273",
+               "name": "badge-ok",
+               "ref": "badge-ok"
+              }
+             ]
+            },
+            {
+             "type": "frame",
+             "id": "n0280",
+             "name": "bottom",
+             "width": "fill_container",
+             "alignItems": "center",
+             "children": [
+              {
+               "type": "frame",
+               "id": "n0276",
+               "name": "who",
+               "layout": "vertical",
+               "width": "fill_container",
+               "children": [
+                {
+                 "type": "text",
+                 "id": "n0274",
+                 "name": "グエン ティ ラン",
+                 "content": "グエン ティ ラン",
+                 "fontFamily": "$font-family",
+                 "fontSize": "$font-size",
+                 "fontWeight": "600",
+                 "fill": "$color-text",
+                 "lineHeight": 1.5
+                },
+                {
+                 "type": "text",
+                 "id": "n0275",
+                 "name": "マタニティフォト、2名",
+                 "content": "マタニティフォト、2名",
+                 "fontFamily": "$font-family",
+                 "fontSize": "$font-size-small",
+                 "fontWeight": "400",
+                 "fill": "$color-text-muted",
+                 "lineHeight": 1.6
+                }
+               ]
+              },
+              {
+               "type": "ref",
+               "id": "n0279",
+               "name": "icb",
+               "ref": "icb"
+              }
+             ]
+            }
+           ]
           }
          ]
         }
@@ -2869,7 +2869,7 @@
       },
       {
        "type": "frame",
-       "id": "n0293",
+       "id": "n0302",
        "name": "form",
        "layout": "vertical",
        "width": "fill_container",
@@ -2877,7 +2877,7 @@
        "children": [
         {
          "type": "text",
-         "id": "n0275",
+         "id": "n0284",
          "name": "予約を登録する",
          "content": "予約を登録する",
          "fontFamily": "$font-family",
@@ -2888,7 +2888,7 @@
         },
         {
          "type": "ref",
-         "id": "n0276",
+         "id": "n0285",
          "name": "お名前",
          "ref": "field",
          "descendants": {
@@ -2900,7 +2900,7 @@
         },
         {
          "type": "ref",
-         "id": "n0277",
+         "id": "n0286",
          "name": "ふりがな",
          "ref": "field",
          "descendants": {
@@ -2912,7 +2912,7 @@
         },
         {
          "type": "ref",
-         "id": "n0278",
+         "id": "n0287",
          "name": "撮影の種類",
          "ref": "select",
          "descendants": {
@@ -2924,7 +2924,7 @@
         },
         {
          "type": "ref",
-         "id": "n0279",
+         "id": "n0288",
          "name": "日にち",
          "ref": "select",
          "descendants": {
@@ -2939,7 +2939,7 @@
         },
         {
          "type": "frame",
-         "id": "n0285",
+         "id": "n0294",
          "name": "slots",
          "layout": "vertical",
          "width": "fill_container",
@@ -2947,14 +2947,14 @@
          "children": [
           {
            "type": "frame",
-           "id": "n0280",
+           "id": "n0289",
            "name": "label",
            "gap": 8,
            "alignItems": "center",
            "children": [
             {
              "type": "text",
-             "id": "slot279-t",
+             "id": "slot288-t",
              "name": "時間帯",
              "content": "時間帯",
              "fontFamily": "$font-family",
@@ -2965,7 +2965,7 @@
             },
             {
              "type": "text",
-             "id": "slot279-r",
+             "id": "slot288-r",
              "name": "必須",
              "content": "必須",
              "fontFamily": "$font-family",
@@ -2978,13 +2978,13 @@
           },
           {
            "type": "frame",
-           "id": "n0284",
+           "id": "n0293",
            "name": "choices",
            "gap": 16,
            "children": [
             {
              "type": "ref",
-             "id": "n0281",
+             "id": "n0290",
              "name": "午前",
              "ref": "radio-on",
              "descendants": {
@@ -2998,7 +2998,7 @@
             },
             {
              "type": "ref",
-             "id": "n0282",
+             "id": "n0291",
              "name": "午後",
              "ref": "radio",
              "descendants": {
@@ -3012,7 +3012,7 @@
             },
             {
              "type": "ref",
-             "id": "n0283",
+             "id": "n0292",
              "name": "夕方",
              "ref": "radio",
              "descendants": {
@@ -3030,28 +3030,28 @@
         },
         {
          "type": "ref",
-         "id": "n0286",
+         "id": "n0295",
          "name": "stepper",
          "ref": "stepper",
          "width": "fill_container"
         },
         {
          "type": "frame",
-         "id": "n0289",
+         "id": "n0298",
          "name": "options",
          "layout": "vertical",
          "width": "fill_container",
          "children": [
           {
            "type": "ref",
-           "id": "n0287",
+           "id": "n0296",
            "name": "switch-on",
            "ref": "switch-on",
            "width": "fill_container"
           },
           {
            "type": "ref",
-           "id": "n0288",
+           "id": "n0297",
            "name": "check",
            "ref": "check"
           }
@@ -3059,20 +3059,20 @@
         },
         {
          "type": "frame",
-         "id": "n0292",
+         "id": "n0301",
          "name": "actions",
          "width": "fill_container",
          "gap": 8,
          "children": [
           {
            "type": "ref",
-           "id": "n0290",
+           "id": "n0299",
            "name": "btn-main",
            "ref": "btn-main"
           },
           {
            "type": "ref",
-           "id": "n0291",
+           "id": "n0300",
            "name": "btn-text",
            "ref": "btn-text"
           }
@@ -3108,14 +3108,14 @@
      "children": [
       {
        "type": "frame",
-       "id": "n0541",
+       "id": "n0550",
        "name": "group ボタン",
        "layout": "vertical",
        "gap": 20,
        "children": [
         {
          "type": "text",
-         "id": "n0522",
+         "id": "n0531",
          "name": "ボタン",
          "content": "ボタン",
          "fontFamily": "$font-family",
@@ -3126,21 +3126,21 @@
         },
         {
          "type": "frame",
-         "id": "n0539",
+         "id": "n0548",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0524",
+           "id": "n0533",
            "name": "cell btn-main",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0523",
+             "id": "n0532",
              "name": "Button main",
              "content": "Button main",
              "fontFamily": "$font-family",
@@ -3181,14 +3181,14 @@
           },
           {
            "type": "frame",
-           "id": "n0526",
+           "id": "n0535",
            "name": "cell btn",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0525",
+             "id": "n0534",
              "name": "Button",
              "content": "Button",
              "fontFamily": "$font-family",
@@ -3232,14 +3232,14 @@
           },
           {
            "type": "frame",
-           "id": "n0528",
+           "id": "n0537",
            "name": "cell btn-danger",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0527",
+             "id": "n0536",
              "name": "Button danger",
              "content": "Button danger",
              "fontFamily": "$font-family",
@@ -3280,14 +3280,14 @@
           },
           {
            "type": "frame",
-           "id": "n0530",
+           "id": "n0539",
            "name": "cell btn-text",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0529",
+             "id": "n0538",
              "name": "Button text",
              "content": "Button text",
              "fontFamily": "$font-family",
@@ -3327,14 +3327,14 @@
           },
           {
            "type": "frame",
-           "id": "n0532",
+           "id": "n0541",
            "name": "cell btn-hover",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0531",
+             "id": "n0540",
              "name": "Button main hove",
              "content": "Button main hover",
              "fontFamily": "$font-family",
@@ -3375,14 +3375,14 @@
           },
           {
            "type": "frame",
-           "id": "n0534",
+           "id": "n0543",
            "name": "cell btn-off",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0533",
+             "id": "n0542",
              "name": "Button disabled",
              "content": "Button disabled",
              "fontFamily": "$font-family",
@@ -3429,14 +3429,14 @@
           },
           {
            "type": "frame",
-           "id": "n0536",
+           "id": "n0545",
            "name": "cell icb",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0535",
+             "id": "n0544",
              "name": "Icon button",
              "content": "Icon button",
              "fontFamily": "$font-family",
@@ -3482,21 +3482,21 @@
         },
         {
          "type": "frame",
-         "id": "n0540",
+         "id": "n0549",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0538",
+           "id": "n0547",
            "name": "cell icb-o",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0537",
+             "id": "n0546",
              "name": "Icon button outl",
              "content": "Icon button outline",
              "fontFamily": "$font-family",
@@ -3548,14 +3548,14 @@
       },
       {
        "type": "frame",
-       "id": "n0555",
+       "id": "n0564",
        "name": "group 入力欄",
        "layout": "vertical",
        "gap": 20,
        "children": [
         {
          "type": "text",
-         "id": "n0542",
+         "id": "n0551",
          "name": "入力欄",
          "content": "入力欄",
          "fontFamily": "$font-family",
@@ -3566,21 +3566,21 @@
         },
         {
          "type": "frame",
-         "id": "n0553",
+         "id": "n0562",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0544",
+           "id": "n0553",
            "name": "cell field",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0543",
+             "id": "n0552",
              "name": "Text field",
              "content": "Text field",
              "fontFamily": "$font-family",
@@ -3666,14 +3666,14 @@
           },
           {
            "type": "frame",
-           "id": "n0546",
+           "id": "n0555",
            "name": "cell field-filled",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0545",
+             "id": "n0554",
              "name": "Text field fille",
              "content": "Text field filled",
              "fontFamily": "$font-family",
@@ -3759,14 +3759,14 @@
           },
           {
            "type": "frame",
-           "id": "n0548",
+           "id": "n0557",
            "name": "cell field-focus",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0547",
+             "id": "n0556",
              "name": "Text field focus",
              "content": "Text field focus",
              "fontFamily": "$font-family",
@@ -3854,21 +3854,21 @@
         },
         {
          "type": "frame",
-         "id": "n0554",
+         "id": "n0563",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0550",
+           "id": "n0559",
            "name": "cell field-error",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0549",
+             "id": "n0558",
              "name": "Text field error",
              "content": "Text field error",
              "fontFamily": "$font-family",
@@ -3992,14 +3992,14 @@
           },
           {
            "type": "frame",
-           "id": "n0552",
+           "id": "n0561",
            "name": "cell field-off",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0551",
+             "id": "n0560",
              "name": "Text field disab",
              "content": "Text field disabled",
              "fontFamily": "$font-family",
@@ -4092,14 +4092,14 @@
       },
       {
        "type": "frame",
-       "id": "n0575",
+       "id": "n0584",
        "name": "group 選ぶ",
        "layout": "vertical",
        "gap": 20,
        "children": [
         {
          "type": "text",
-         "id": "n0556",
+         "id": "n0565",
          "name": "選ぶ",
          "content": "選ぶ",
          "fontFamily": "$font-family",
@@ -4110,21 +4110,21 @@
         },
         {
          "type": "frame",
-         "id": "n0573",
+         "id": "n0582",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0558",
+           "id": "n0567",
            "name": "cell select",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0557",
+             "id": "n0566",
              "name": "Select",
              "content": "Select",
              "fontFamily": "$font-family",
@@ -4228,14 +4228,14 @@
           },
           {
            "type": "frame",
-           "id": "n0560",
+           "id": "n0569",
            "name": "cell stepper",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0559",
+             "id": "n0568",
              "name": "Number field",
              "content": "Number field",
              "fontFamily": "$font-family",
@@ -4358,14 +4358,14 @@
           },
           {
            "type": "frame",
-           "id": "n0562",
+           "id": "n0571",
            "name": "cell radio",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0561",
+             "id": "n0570",
              "name": "Radio",
              "content": "Radio",
              "fontFamily": "$font-family",
@@ -4445,14 +4445,14 @@
           },
           {
            "type": "frame",
-           "id": "n0564",
+           "id": "n0573",
            "name": "cell radio-on",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0563",
+             "id": "n0572",
              "name": "Radio selected",
              "content": "Radio selected",
              "fontFamily": "$font-family",
@@ -4540,14 +4540,14 @@
           },
           {
            "type": "frame",
-           "id": "n0566",
+           "id": "n0575",
            "name": "cell check",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0565",
+             "id": "n0574",
              "name": "Checkbox",
              "content": "Checkbox",
              "fontFamily": "$font-family",
@@ -4599,21 +4599,21 @@
         },
         {
          "type": "frame",
-         "id": "n0574",
+         "id": "n0583",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0568",
+           "id": "n0577",
            "name": "cell check-on",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0567",
+             "id": "n0576",
              "name": "Checkbox checked",
              "content": "Checkbox checked",
              "fontFamily": "$font-family",
@@ -4679,14 +4679,14 @@
           },
           {
            "type": "frame",
-           "id": "n0570",
+           "id": "n0579",
            "name": "cell switch",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0569",
+             "id": "n0578",
              "name": "Switch off",
              "content": "Switch off",
              "fontFamily": "$font-family",
@@ -4752,14 +4752,14 @@
           },
           {
            "type": "frame",
-           "id": "n0572",
+           "id": "n0581",
            "name": "cell switch-on",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0571",
+             "id": "n0580",
              "name": "Switch on",
              "content": "Switch on",
              "fontFamily": "$font-family",
@@ -4826,14 +4826,14 @@
       },
       {
        "type": "frame",
-       "id": "n0589",
+       "id": "n0603",
        "name": "group 移動と状態",
        "layout": "vertical",
        "gap": 20,
        "children": [
         {
          "type": "text",
-         "id": "n0576",
+         "id": "n0585",
          "name": "移動と状態",
          "content": "移動と状態",
          "fontFamily": "$font-family",
@@ -4844,21 +4844,21 @@
         },
         {
          "type": "frame",
-         "id": "n0587",
+         "id": "n0600",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0578",
+           "id": "n0587",
            "name": "cell tabs",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0577",
+             "id": "n0586",
              "name": "Tabs",
              "content": "Tabs",
              "fontFamily": "$font-family",
@@ -4965,14 +4965,14 @@
           },
           {
            "type": "frame",
-           "id": "n0580",
+           "id": "n0589",
            "name": "cell seg",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0579",
+             "id": "n0588",
              "name": "Segmented contro",
              "content": "Segmented control",
              "fontFamily": "$font-family",
@@ -5084,14 +5084,210 @@
           },
           {
            "type": "frame",
-           "id": "n0582",
+           "id": "n0591",
+           "name": "cell disc",
+           "layout": "vertical",
+           "gap": 8,
+           "children": [
+            {
+             "type": "text",
+             "id": "n0590",
+             "name": "Disclosure",
+             "content": "Disclosure",
+             "fontFamily": "$font-family",
+             "fontSize": 12,
+             "fontWeight": "400",
+             "fill": "$color-text-muted",
+             "lineHeight": 1.5
+            },
+            {
+             "type": "frame",
+             "id": "disc",
+             "name": "Disclosure",
+             "layout": "vertical",
+             "width": 480,
+             "stroke": "$color-border",
+             "strokeWidth": {
+              "bottom": 1
+             },
+             "strokeAlignment": "inner",
+             "children": [
+              {
+               "type": "frame",
+               "id": "n0061",
+               "name": "summary",
+               "width": "fill_container",
+               "padding": [
+                "$space-3",
+                8
+               ],
+               "gap": 8,
+               "alignItems": "center",
+               "children": [
+                {
+                 "type": "path",
+                 "id": "n0059",
+                 "name": "icon right",
+                 "geometry": "M9 6l6 6-6 6",
+                 "viewBox": [
+                  0,
+                  0,
+                  24,
+                  24
+                 ],
+                 "width": 20,
+                 "height": 20,
+                 "stroke": "$color-text",
+                 "strokeWidth": 1.67,
+                 "strokeLinecap": "round",
+                 "strokeLinejoin": "round"
+                },
+                {
+                 "type": "text",
+                 "id": "n0060",
+                 "name": "駐車場はありますか",
+                 "content": "駐車場はありますか",
+                 "fontFamily": "$font-family",
+                 "fontSize": "$font-size",
+                 "fontWeight": "600",
+                 "fill": "$color-text",
+                 "lineHeight": 1.5,
+                 "width": "fill_container",
+                 "textGrowth": "fixed-width"
+                }
+               ]
+              }
+             ],
+             "reusable": true
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "id": "n0601",
+         "name": "line",
+         "gap": 32,
+         "alignItems": "start",
+         "children": [
+          {
+           "type": "frame",
+           "id": "n0593",
+           "name": "cell disc-on",
+           "layout": "vertical",
+           "gap": 8,
+           "children": [
+            {
+             "type": "text",
+             "id": "n0592",
+             "name": "Disclosure open",
+             "content": "Disclosure open",
+             "fontFamily": "$font-family",
+             "fontSize": 12,
+             "fontWeight": "400",
+             "fill": "$color-text-muted",
+             "lineHeight": 1.5
+            },
+            {
+             "type": "frame",
+             "id": "disc-on",
+             "name": "Disclosure open",
+             "layout": "vertical",
+             "width": 480,
+             "stroke": "$color-border",
+             "strokeWidth": {
+              "bottom": 1
+             },
+             "strokeAlignment": "inner",
+             "children": [
+              {
+               "type": "frame",
+               "id": "n0064",
+               "name": "summary",
+               "width": "fill_container",
+               "padding": [
+                "$space-3",
+                8
+               ],
+               "gap": 8,
+               "alignItems": "center",
+               "children": [
+                {
+                 "type": "path",
+                 "id": "n0062",
+                 "name": "icon down",
+                 "geometry": "M6 9l6 6 6-6",
+                 "viewBox": [
+                  0,
+                  0,
+                  24,
+                  24
+                 ],
+                 "width": 20,
+                 "height": 20,
+                 "stroke": "$color-text",
+                 "strokeWidth": 1.67,
+                 "strokeLinecap": "round",
+                 "strokeLinejoin": "round"
+                },
+                {
+                 "type": "text",
+                 "id": "n0063",
+                 "name": "駐車場はありますか",
+                 "content": "駐車場はありますか",
+                 "fontFamily": "$font-family",
+                 "fontSize": "$font-size",
+                 "fontWeight": "600",
+                 "fill": "$color-text",
+                 "lineHeight": 1.5,
+                 "width": "fill_container",
+                 "textGrowth": "fixed-width"
+                }
+               ]
+              },
+              {
+               "type": "frame",
+               "id": "n0066",
+               "name": "content",
+               "width": "fill_container",
+               "padding": [
+                4,
+                8,
+                20,
+                36
+               ],
+               "children": [
+                {
+                 "type": "text",
+                 "id": "n0065",
+                 "name": "店の前に2台分あります。満車のと",
+                 "content": "店の前に2台分あります。満車のときは、向かいの駐車場を使ってください。",
+                 "fontFamily": "$font-family",
+                 "fontSize": "$font-size",
+                 "fontWeight": "400",
+                 "fill": "$color-text",
+                 "lineHeight": 1.7,
+                 "width": "fill_container",
+                 "textGrowth": "fixed-width"
+                }
+               ]
+              }
+             ],
+             "reusable": true
+            }
+           ]
+          },
+          {
+           "type": "frame",
+           "id": "n0595",
            "name": "cell badge-ok",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0581",
+             "id": "n0594",
              "name": "Status confirmed",
              "content": "Status confirmed",
              "fontFamily": "$font-family",
@@ -5143,14 +5339,14 @@
           },
           {
            "type": "frame",
-           "id": "n0584",
+           "id": "n0597",
            "name": "cell badge-wait",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0583",
+             "id": "n0596",
              "name": "Status waiting",
              "content": "Status waiting",
              "fontFamily": "$font-family",
@@ -5204,21 +5400,21 @@
         },
         {
          "type": "frame",
-         "id": "n0588",
+         "id": "n0602",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0586",
+           "id": "n0599",
            "name": "cell prog",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0585",
+             "id": "n0598",
              "name": "Progress",
              "content": "Progress",
              "fontFamily": "$font-family",
@@ -5280,14 +5476,14 @@
       },
       {
        "type": "frame",
-       "id": "n0601",
+       "id": "n0617",
        "name": "group 重なるもの",
        "layout": "vertical",
        "gap": 20,
        "children": [
         {
          "type": "text",
-         "id": "n0590",
+         "id": "n0604",
          "name": "重なるもの",
          "content": "重なるもの",
          "fontFamily": "$font-family",
@@ -5298,21 +5494,85 @@
         },
         {
          "type": "frame",
-         "id": "n0599",
+         "id": "n0615",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0592",
+           "id": "n0606",
+           "name": "cell popover",
+           "layout": "vertical",
+           "gap": 8,
+           "children": [
+            {
+             "type": "text",
+             "id": "n0605",
+             "name": "Popover",
+             "content": "Popover",
+             "fontFamily": "$font-family",
+             "fontSize": 12,
+             "fontWeight": "400",
+             "fill": "$color-text-muted",
+             "lineHeight": 1.5
+            },
+            {
+             "type": "frame",
+             "id": "popover",
+             "name": "Popover",
+             "layout": "vertical",
+             "width": 256,
+             "padding": 16,
+             "gap": 20,
+             "cornerRadius": "$overlay-radius",
+             "fill": "$color-surface",
+             "effect": [
+              {
+               "type": "shadow",
+               "offset": {
+                "x": 0,
+                "y": 1
+               },
+               "blur": 3,
+               "color": "#0000001a"
+              },
+              {
+               "type": "shadow",
+               "offset": {
+                "x": 0,
+                "y": 8
+               },
+               "blur": 24,
+               "color": "#00000024"
+              }
+             ],
+             "stroke": "$color-border",
+             "strokeWidth": 1,
+             "strokeAlignment": "inner",
+             "children": [
+              {
+               "type": "ref",
+               "id": "n0058",
+               "name": "select",
+               "ref": "select",
+               "width": "fill_container"
+              }
+             ],
+             "reusable": true
+            }
+           ]
+          },
+          {
+           "type": "frame",
+           "id": "n0608",
            "name": "cell menu",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0591",
+             "id": "n0607",
              "name": "Menu",
              "content": "Menu",
              "fontFamily": "$font-family",
@@ -5440,14 +5700,14 @@
           },
           {
            "type": "frame",
-           "id": "n0594",
+           "id": "n0610",
            "name": "cell dialog",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0593",
+             "id": "n0609",
              "name": "Dialog",
              "content": "Dialog",
              "fontFamily": "$font-family",
@@ -5546,17 +5806,26 @@
              "reusable": true
             }
            ]
-          },
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "id": "n0616",
+         "name": "line",
+         "gap": 32,
+         "alignItems": "start",
+         "children": [
           {
            "type": "frame",
-           "id": "n0596",
+           "id": "n0612",
            "name": "cell toast",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0595",
+             "id": "n0611",
              "name": "Toast",
              "content": "Toast",
              "fontFamily": "$font-family",
@@ -5660,26 +5929,17 @@
              "reusable": true
             }
            ]
-          }
-         ]
-        },
-        {
-         "type": "frame",
-         "id": "n0600",
-         "name": "line",
-         "gap": 32,
-         "alignItems": "start",
-         "children": [
+          },
           {
            "type": "frame",
-           "id": "n0598",
+           "id": "n0614",
            "name": "cell tip",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0597",
+             "id": "n0613",
              "name": "Tooltip",
              "content": "Tooltip",
              "fontFamily": "$font-family",
@@ -5740,14 +6000,14 @@
      "children": [
       {
        "type": "frame",
-       "id": "n0629",
+       "id": "n0645",
        "name": "group ボタン",
        "layout": "vertical",
        "gap": 20,
        "children": [
         {
          "type": "text",
-         "id": "n0602",
+         "id": "n0618",
          "name": "ボタン",
          "content": "ボタン",
          "fontFamily": "$font-family",
@@ -5758,21 +6018,21 @@
         },
         {
          "type": "frame",
-         "id": "n0627",
+         "id": "n0643",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0605",
+           "id": "n0621",
            "name": "cell btn-main",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0603",
+             "id": "n0619",
              "name": "Button main",
              "content": "Button main",
              "fontFamily": "$font-family",
@@ -5783,7 +6043,7 @@
             },
             {
              "type": "ref",
-             "id": "n0604",
+             "id": "n0620",
              "name": "btn-main",
              "ref": "btn-main"
             }
@@ -5791,14 +6051,14 @@
           },
           {
            "type": "frame",
-           "id": "n0608",
+           "id": "n0624",
            "name": "cell btn",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0606",
+             "id": "n0622",
              "name": "Button",
              "content": "Button",
              "fontFamily": "$font-family",
@@ -5809,7 +6069,7 @@
             },
             {
              "type": "ref",
-             "id": "n0607",
+             "id": "n0623",
              "name": "btn",
              "ref": "btn"
             }
@@ -5817,14 +6077,14 @@
           },
           {
            "type": "frame",
-           "id": "n0611",
+           "id": "n0627",
            "name": "cell btn-danger",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0609",
+             "id": "n0625",
              "name": "Button danger",
              "content": "Button danger",
              "fontFamily": "$font-family",
@@ -5835,7 +6095,7 @@
             },
             {
              "type": "ref",
-             "id": "n0610",
+             "id": "n0626",
              "name": "btn-danger",
              "ref": "btn-danger"
             }
@@ -5843,14 +6103,14 @@
           },
           {
            "type": "frame",
-           "id": "n0614",
+           "id": "n0630",
            "name": "cell btn-text",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0612",
+             "id": "n0628",
              "name": "Button text",
              "content": "Button text",
              "fontFamily": "$font-family",
@@ -5861,7 +6121,7 @@
             },
             {
              "type": "ref",
-             "id": "n0613",
+             "id": "n0629",
              "name": "btn-text",
              "ref": "btn-text"
             }
@@ -5869,14 +6129,14 @@
           },
           {
            "type": "frame",
-           "id": "n0617",
+           "id": "n0633",
            "name": "cell btn-hover",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0615",
+             "id": "n0631",
              "name": "Button main hove",
              "content": "Button main hover",
              "fontFamily": "$font-family",
@@ -5887,7 +6147,7 @@
             },
             {
              "type": "ref",
-             "id": "n0616",
+             "id": "n0632",
              "name": "btn-hover",
              "ref": "btn-hover"
             }
@@ -5895,14 +6155,14 @@
           },
           {
            "type": "frame",
-           "id": "n0620",
+           "id": "n0636",
            "name": "cell btn-off",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0618",
+             "id": "n0634",
              "name": "Button disabled",
              "content": "Button disabled",
              "fontFamily": "$font-family",
@@ -5913,7 +6173,7 @@
             },
             {
              "type": "ref",
-             "id": "n0619",
+             "id": "n0635",
              "name": "btn-off",
              "ref": "btn-off"
             }
@@ -5921,14 +6181,14 @@
           },
           {
            "type": "frame",
-           "id": "n0623",
+           "id": "n0639",
            "name": "cell icb",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0621",
+             "id": "n0637",
              "name": "Icon button",
              "content": "Icon button",
              "fontFamily": "$font-family",
@@ -5939,7 +6199,7 @@
             },
             {
              "type": "ref",
-             "id": "n0622",
+             "id": "n0638",
              "name": "icb",
              "ref": "icb"
             }
@@ -5949,21 +6209,21 @@
         },
         {
          "type": "frame",
-         "id": "n0628",
+         "id": "n0644",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0626",
+           "id": "n0642",
            "name": "cell icb-o",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0624",
+             "id": "n0640",
              "name": "Icon button outl",
              "content": "Icon button outline",
              "fontFamily": "$font-family",
@@ -5974,7 +6234,7 @@
             },
             {
              "type": "ref",
-             "id": "n0625",
+             "id": "n0641",
              "name": "icb-o",
              "ref": "icb-o"
             }
@@ -5986,14 +6246,14 @@
       },
       {
        "type": "frame",
-       "id": "n0648",
+       "id": "n0664",
        "name": "group 入力欄",
        "layout": "vertical",
        "gap": 20,
        "children": [
         {
          "type": "text",
-         "id": "n0630",
+         "id": "n0646",
          "name": "入力欄",
          "content": "入力欄",
          "fontFamily": "$font-family",
@@ -6004,21 +6264,21 @@
         },
         {
          "type": "frame",
-         "id": "n0646",
+         "id": "n0662",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0633",
+           "id": "n0649",
            "name": "cell field",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0631",
+             "id": "n0647",
              "name": "Text field",
              "content": "Text field",
              "fontFamily": "$font-family",
@@ -6029,7 +6289,7 @@
             },
             {
              "type": "ref",
-             "id": "n0632",
+             "id": "n0648",
              "name": "field",
              "ref": "field"
             }
@@ -6037,14 +6297,14 @@
           },
           {
            "type": "frame",
-           "id": "n0636",
+           "id": "n0652",
            "name": "cell field-filled",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0634",
+             "id": "n0650",
              "name": "Text field fille",
              "content": "Text field filled",
              "fontFamily": "$font-family",
@@ -6055,7 +6315,7 @@
             },
             {
              "type": "ref",
-             "id": "n0635",
+             "id": "n0651",
              "name": "field-filled",
              "ref": "field-filled"
             }
@@ -6063,14 +6323,14 @@
           },
           {
            "type": "frame",
-           "id": "n0639",
+           "id": "n0655",
            "name": "cell field-focus",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0637",
+             "id": "n0653",
              "name": "Text field focus",
              "content": "Text field focus",
              "fontFamily": "$font-family",
@@ -6081,7 +6341,7 @@
             },
             {
              "type": "ref",
-             "id": "n0638",
+             "id": "n0654",
              "name": "field-focus",
              "ref": "field-focus"
             }
@@ -6091,21 +6351,21 @@
         },
         {
          "type": "frame",
-         "id": "n0647",
+         "id": "n0663",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0642",
+           "id": "n0658",
            "name": "cell field-error",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0640",
+             "id": "n0656",
              "name": "Text field error",
              "content": "Text field error",
              "fontFamily": "$font-family",
@@ -6116,7 +6376,7 @@
             },
             {
              "type": "ref",
-             "id": "n0641",
+             "id": "n0657",
              "name": "field-error",
              "ref": "field-error"
             }
@@ -6124,14 +6384,14 @@
           },
           {
            "type": "frame",
-           "id": "n0645",
+           "id": "n0661",
            "name": "cell field-off",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0643",
+             "id": "n0659",
              "name": "Text field disab",
              "content": "Text field disabled",
              "fontFamily": "$font-family",
@@ -6142,7 +6402,7 @@
             },
             {
              "type": "ref",
-             "id": "n0644",
+             "id": "n0660",
              "name": "field-off",
              "ref": "field-off"
             }
@@ -6154,14 +6414,14 @@
       },
       {
        "type": "frame",
-       "id": "n0676",
+       "id": "n0692",
        "name": "group 選ぶ",
        "layout": "vertical",
        "gap": 20,
        "children": [
         {
          "type": "text",
-         "id": "n0649",
+         "id": "n0665",
          "name": "選ぶ",
          "content": "選ぶ",
          "fontFamily": "$font-family",
@@ -6172,21 +6432,21 @@
         },
         {
          "type": "frame",
-         "id": "n0674",
+         "id": "n0690",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0652",
+           "id": "n0668",
            "name": "cell select",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0650",
+             "id": "n0666",
              "name": "Select",
              "content": "Select",
              "fontFamily": "$font-family",
@@ -6197,7 +6457,7 @@
             },
             {
              "type": "ref",
-             "id": "n0651",
+             "id": "n0667",
              "name": "select",
              "ref": "select"
             }
@@ -6205,14 +6465,14 @@
           },
           {
            "type": "frame",
-           "id": "n0655",
+           "id": "n0671",
            "name": "cell stepper",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0653",
+             "id": "n0669",
              "name": "Number field",
              "content": "Number field",
              "fontFamily": "$font-family",
@@ -6223,7 +6483,7 @@
             },
             {
              "type": "ref",
-             "id": "n0654",
+             "id": "n0670",
              "name": "stepper",
              "ref": "stepper"
             }
@@ -6231,14 +6491,14 @@
           },
           {
            "type": "frame",
-           "id": "n0658",
+           "id": "n0674",
            "name": "cell radio",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0656",
+             "id": "n0672",
              "name": "Radio",
              "content": "Radio",
              "fontFamily": "$font-family",
@@ -6249,7 +6509,7 @@
             },
             {
              "type": "ref",
-             "id": "n0657",
+             "id": "n0673",
              "name": "radio",
              "ref": "radio"
             }
@@ -6257,14 +6517,14 @@
           },
           {
            "type": "frame",
-           "id": "n0661",
+           "id": "n0677",
            "name": "cell radio-on",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0659",
+             "id": "n0675",
              "name": "Radio selected",
              "content": "Radio selected",
              "fontFamily": "$font-family",
@@ -6275,7 +6535,7 @@
             },
             {
              "type": "ref",
-             "id": "n0660",
+             "id": "n0676",
              "name": "radio-on",
              "ref": "radio-on"
             }
@@ -6283,14 +6543,14 @@
           },
           {
            "type": "frame",
-           "id": "n0664",
+           "id": "n0680",
            "name": "cell check",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0662",
+             "id": "n0678",
              "name": "Checkbox",
              "content": "Checkbox",
              "fontFamily": "$font-family",
@@ -6301,7 +6561,7 @@
             },
             {
              "type": "ref",
-             "id": "n0663",
+             "id": "n0679",
              "name": "check",
              "ref": "check"
             }
@@ -6311,21 +6571,21 @@
         },
         {
          "type": "frame",
-         "id": "n0675",
+         "id": "n0691",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0667",
+           "id": "n0683",
            "name": "cell check-on",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0665",
+             "id": "n0681",
              "name": "Checkbox checked",
              "content": "Checkbox checked",
              "fontFamily": "$font-family",
@@ -6336,7 +6596,7 @@
             },
             {
              "type": "ref",
-             "id": "n0666",
+             "id": "n0682",
              "name": "check-on",
              "ref": "check-on"
             }
@@ -6344,14 +6604,14 @@
           },
           {
            "type": "frame",
-           "id": "n0670",
+           "id": "n0686",
            "name": "cell switch",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0668",
+             "id": "n0684",
              "name": "Switch off",
              "content": "Switch off",
              "fontFamily": "$font-family",
@@ -6362,7 +6622,7 @@
             },
             {
              "type": "ref",
-             "id": "n0669",
+             "id": "n0685",
              "name": "switch",
              "ref": "switch"
             }
@@ -6370,14 +6630,14 @@
           },
           {
            "type": "frame",
-           "id": "n0673",
+           "id": "n0689",
            "name": "cell switch-on",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0671",
+             "id": "n0687",
              "name": "Switch on",
              "content": "Switch on",
              "fontFamily": "$font-family",
@@ -6388,7 +6648,7 @@
             },
             {
              "type": "ref",
-             "id": "n0672",
+             "id": "n0688",
              "name": "switch-on",
              "ref": "switch-on"
             }
@@ -6400,14 +6660,14 @@
       },
       {
        "type": "frame",
-       "id": "n0695",
+       "id": "n0718",
        "name": "group 移動と状態",
        "layout": "vertical",
        "gap": 20,
        "children": [
         {
          "type": "text",
-         "id": "n0677",
+         "id": "n0693",
          "name": "移動と状態",
          "content": "移動と状態",
          "fontFamily": "$font-family",
@@ -6418,21 +6678,21 @@
         },
         {
          "type": "frame",
-         "id": "n0693",
+         "id": "n0715",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0680",
+           "id": "n0696",
            "name": "cell tabs",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0678",
+             "id": "n0694",
              "name": "Tabs",
              "content": "Tabs",
              "fontFamily": "$font-family",
@@ -6443,7 +6703,7 @@
             },
             {
              "type": "ref",
-             "id": "n0679",
+             "id": "n0695",
              "name": "tabs",
              "ref": "tabs"
             }
@@ -6451,14 +6711,14 @@
           },
           {
            "type": "frame",
-           "id": "n0683",
+           "id": "n0699",
            "name": "cell seg",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0681",
+             "id": "n0697",
              "name": "Segmented contro",
              "content": "Segmented control",
              "fontFamily": "$font-family",
@@ -6469,7 +6729,7 @@
             },
             {
              "type": "ref",
-             "id": "n0682",
+             "id": "n0698",
              "name": "seg",
              "ref": "seg"
             }
@@ -6477,14 +6737,75 @@
           },
           {
            "type": "frame",
-           "id": "n0686",
+           "id": "n0702",
+           "name": "cell disc",
+           "layout": "vertical",
+           "gap": 8,
+           "children": [
+            {
+             "type": "text",
+             "id": "n0700",
+             "name": "Disclosure",
+             "content": "Disclosure",
+             "fontFamily": "$font-family",
+             "fontSize": 12,
+             "fontWeight": "400",
+             "fill": "$color-text-muted",
+             "lineHeight": 1.5
+            },
+            {
+             "type": "ref",
+             "id": "n0701",
+             "name": "disc",
+             "ref": "disc"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "id": "n0716",
+         "name": "line",
+         "gap": 32,
+         "alignItems": "start",
+         "children": [
+          {
+           "type": "frame",
+           "id": "n0705",
+           "name": "cell disc-on",
+           "layout": "vertical",
+           "gap": 8,
+           "children": [
+            {
+             "type": "text",
+             "id": "n0703",
+             "name": "Disclosure open",
+             "content": "Disclosure open",
+             "fontFamily": "$font-family",
+             "fontSize": 12,
+             "fontWeight": "400",
+             "fill": "$color-text-muted",
+             "lineHeight": 1.5
+            },
+            {
+             "type": "ref",
+             "id": "n0704",
+             "name": "disc-on",
+             "ref": "disc-on"
+            }
+           ]
+          },
+          {
+           "type": "frame",
+           "id": "n0708",
            "name": "cell badge-ok",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0684",
+             "id": "n0706",
              "name": "Status confirmed",
              "content": "Status confirmed",
              "fontFamily": "$font-family",
@@ -6495,7 +6816,7 @@
             },
             {
              "type": "ref",
-             "id": "n0685",
+             "id": "n0707",
              "name": "badge-ok",
              "ref": "badge-ok"
             }
@@ -6503,14 +6824,14 @@
           },
           {
            "type": "frame",
-           "id": "n0689",
+           "id": "n0711",
            "name": "cell badge-wait",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0687",
+             "id": "n0709",
              "name": "Status waiting",
              "content": "Status waiting",
              "fontFamily": "$font-family",
@@ -6521,7 +6842,7 @@
             },
             {
              "type": "ref",
-             "id": "n0688",
+             "id": "n0710",
              "name": "badge-wait",
              "ref": "badge-wait"
             }
@@ -6531,21 +6852,21 @@
         },
         {
          "type": "frame",
-         "id": "n0694",
+         "id": "n0717",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0692",
+           "id": "n0714",
            "name": "cell prog",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0690",
+             "id": "n0712",
              "name": "Progress",
              "content": "Progress",
              "fontFamily": "$font-family",
@@ -6556,7 +6877,7 @@
             },
             {
              "type": "ref",
-             "id": "n0691",
+             "id": "n0713",
              "name": "prog",
              "ref": "prog"
             }
@@ -6568,14 +6889,14 @@
       },
       {
        "type": "frame",
-       "id": "n0711",
+       "id": "n0737",
        "name": "group 重なるもの",
        "layout": "vertical",
        "gap": 20,
        "children": [
         {
          "type": "text",
-         "id": "n0696",
+         "id": "n0719",
          "name": "重なるもの",
          "content": "重なるもの",
          "fontFamily": "$font-family",
@@ -6586,21 +6907,47 @@
         },
         {
          "type": "frame",
-         "id": "n0709",
+         "id": "n0735",
          "name": "line",
          "gap": 32,
          "alignItems": "start",
          "children": [
           {
            "type": "frame",
-           "id": "n0699",
+           "id": "n0722",
+           "name": "cell popover",
+           "layout": "vertical",
+           "gap": 8,
+           "children": [
+            {
+             "type": "text",
+             "id": "n0720",
+             "name": "Popover",
+             "content": "Popover",
+             "fontFamily": "$font-family",
+             "fontSize": 12,
+             "fontWeight": "400",
+             "fill": "$color-text-muted",
+             "lineHeight": 1.5
+            },
+            {
+             "type": "ref",
+             "id": "n0721",
+             "name": "popover",
+             "ref": "popover"
+            }
+           ]
+          },
+          {
+           "type": "frame",
+           "id": "n0725",
            "name": "cell menu",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0697",
+             "id": "n0723",
              "name": "Menu",
              "content": "Menu",
              "fontFamily": "$font-family",
@@ -6611,7 +6958,7 @@
             },
             {
              "type": "ref",
-             "id": "n0698",
+             "id": "n0724",
              "name": "menu",
              "ref": "menu"
             }
@@ -6619,14 +6966,14 @@
           },
           {
            "type": "frame",
-           "id": "n0702",
+           "id": "n0728",
            "name": "cell dialog",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0700",
+             "id": "n0726",
              "name": "Dialog",
              "content": "Dialog",
              "fontFamily": "$font-family",
@@ -6637,22 +6984,31 @@
             },
             {
              "type": "ref",
-             "id": "n0701",
+             "id": "n0727",
              "name": "dialog",
              "ref": "dialog"
             }
            ]
-          },
+          }
+         ]
+        },
+        {
+         "type": "frame",
+         "id": "n0736",
+         "name": "line",
+         "gap": 32,
+         "alignItems": "start",
+         "children": [
           {
            "type": "frame",
-           "id": "n0705",
+           "id": "n0731",
            "name": "cell toast",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0703",
+             "id": "n0729",
              "name": "Toast",
              "content": "Toast",
              "fontFamily": "$font-family",
@@ -6663,31 +7019,22 @@
             },
             {
              "type": "ref",
-             "id": "n0704",
+             "id": "n0730",
              "name": "toast",
              "ref": "toast"
             }
            ]
-          }
-         ]
-        },
-        {
-         "type": "frame",
-         "id": "n0710",
-         "name": "line",
-         "gap": 32,
-         "alignItems": "start",
-         "children": [
+          },
           {
            "type": "frame",
-           "id": "n0708",
+           "id": "n0734",
            "name": "cell tip",
            "layout": "vertical",
            "gap": 8,
            "children": [
             {
              "type": "text",
-             "id": "n0706",
+             "id": "n0732",
              "name": "Tooltip",
              "content": "Tooltip",
              "fontFamily": "$font-family",
@@ -6698,7 +7045,7 @@
             },
             {
              "type": "ref",
-             "id": "n0707",
+             "id": "n0733",
              "name": "tip",
              "ref": "tip"
             }
@@ -6740,7 +7087,7 @@
      "children": [
       {
        "type": "frame",
-       "id": "n0296",
+       "id": "n0305",
        "name": "top",
        "width": "fill_container",
        "justifyContent": "space_between",
@@ -6748,7 +7095,7 @@
        "children": [
         {
          "type": "text",
-         "id": "n0294",
+         "id": "n0303",
          "name": "あおば写真館の予約",
          "content": "あおば写真館の予約",
          "fontFamily": "$font-family",
@@ -6759,7 +7106,7 @@
         },
         {
          "type": "ref",
-         "id": "n0295",
+         "id": "n0304",
          "name": "seg",
          "ref": "seg"
         }
@@ -6767,14 +7114,14 @@
       },
       {
        "type": "frame",
-       "id": "n0350",
+       "id": "n0359",
        "name": "cols",
        "width": "fill_container",
        "gap": 48,
        "children": [
         {
          "type": "frame",
-         "id": "n0328",
+         "id": "n0337",
          "name": "list",
          "layout": "vertical",
          "width": "fill_container",
@@ -6782,28 +7129,28 @@
          "children": [
           {
            "type": "ref",
-           "id": "n0297",
+           "id": "n0306",
            "name": "prog",
            "ref": "prog",
            "width": "fill_container"
           },
           {
            "type": "frame",
-           "id": "n0327",
+           "id": "n0336",
            "name": "tabs and rows",
            "layout": "vertical",
            "width": "fill_container",
            "children": [
             {
              "type": "ref",
-             "id": "n0298",
+             "id": "n0307",
              "name": "tabs",
              "ref": "tabs",
              "width": "fill_container"
             },
             {
              "type": "frame",
-             "id": "n0305",
+             "id": "n0314",
              "name": "row 高橋 結衣",
              "width": "fill_container",
              "padding": [
@@ -6820,7 +7167,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0303",
+               "id": "n0312",
                "name": "10:00",
                "content": "10:00",
                "fontFamily": "$font-family",
@@ -6831,14 +7178,14 @@
               },
               {
                "type": "frame",
-               "id": "n0302",
+               "id": "n0311",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0300",
+                 "id": "n0309",
                  "name": "高橋 結衣",
                  "content": "高橋 結衣",
                  "fontFamily": "$font-family",
@@ -6849,7 +7196,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0301",
+                 "id": "n0310",
                  "name": "七五三、4名",
                  "content": "七五三、4名",
                  "fontFamily": "$font-family",
@@ -6862,13 +7209,13 @@
               },
               {
                "type": "ref",
-               "id": "n0299",
+               "id": "n0308",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0304",
+               "id": "n0313",
                "name": "icb",
                "ref": "icb"
               }
@@ -6876,7 +7223,7 @@
             },
             {
              "type": "frame",
-             "id": "n0312",
+             "id": "n0321",
              "name": "row 渡邉 健太郎",
              "width": "fill_container",
              "padding": [
@@ -6893,7 +7240,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0310",
+               "id": "n0319",
                "name": "11:30",
                "content": "11:30",
                "fontFamily": "$font-family",
@@ -6904,14 +7251,14 @@
               },
               {
                "type": "frame",
-               "id": "n0309",
+               "id": "n0318",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0307",
+                 "id": "n0316",
                  "name": "渡邉 健太郎",
                  "content": "渡邉 健太郎",
                  "fontFamily": "$font-family",
@@ -6922,7 +7269,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0308",
+                 "id": "n0317",
                  "name": "証明写真、1名",
                  "content": "証明写真、1名",
                  "fontFamily": "$font-family",
@@ -6935,13 +7282,13 @@
               },
               {
                "type": "ref",
-               "id": "n0306",
+               "id": "n0315",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0311",
+               "id": "n0320",
                "name": "icb",
                "ref": "icb"
               }
@@ -6949,7 +7296,7 @@
             },
             {
              "type": "frame",
-             "id": "n0319",
+             "id": "n0328",
              "name": "row 小林 さくら",
              "width": "fill_container",
              "padding": [
@@ -6966,7 +7313,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0317",
+               "id": "n0326",
                "name": "14:00",
                "content": "14:00",
                "fontFamily": "$font-family",
@@ -6977,14 +7324,14 @@
               },
               {
                "type": "frame",
-               "id": "n0316",
+               "id": "n0325",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0314",
+                 "id": "n0323",
                  "name": "小林 さくら",
                  "content": "小林 さくら",
                  "fontFamily": "$font-family",
@@ -6995,7 +7342,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0315",
+                 "id": "n0324",
                  "name": "家族写真、6名",
                  "content": "家族写真、6名",
                  "fontFamily": "$font-family",
@@ -7008,13 +7355,13 @@
               },
               {
                "type": "ref",
-               "id": "n0313",
+               "id": "n0322",
                "name": "badge-wait",
                "ref": "badge-wait"
               },
               {
                "type": "ref",
-               "id": "n0318",
+               "id": "n0327",
                "name": "icb",
                "ref": "icb"
               }
@@ -7022,7 +7369,7 @@
             },
             {
              "type": "frame",
-             "id": "n0326",
+             "id": "n0335",
              "name": "row グエン ティ ラン",
              "width": "fill_container",
              "padding": [
@@ -7039,7 +7386,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0324",
+               "id": "n0333",
                "name": "16:00",
                "content": "16:00",
                "fontFamily": "$font-family",
@@ -7050,14 +7397,14 @@
               },
               {
                "type": "frame",
-               "id": "n0323",
+               "id": "n0332",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0321",
+                 "id": "n0330",
                  "name": "グエン ティ ラン",
                  "content": "グエン ティ ラン",
                  "fontFamily": "$font-family",
@@ -7068,7 +7415,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0322",
+                 "id": "n0331",
                  "name": "マタニティフォト、2名",
                  "content": "マタニティフォト、2名",
                  "fontFamily": "$font-family",
@@ -7081,13 +7428,13 @@
               },
               {
                "type": "ref",
-               "id": "n0320",
+               "id": "n0329",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0325",
+               "id": "n0334",
                "name": "icb",
                "ref": "icb"
               }
@@ -7099,7 +7446,7 @@
         },
         {
          "type": "frame",
-         "id": "n0349",
+         "id": "n0358",
          "name": "form",
          "layout": "vertical",
          "width": 420,
@@ -7107,7 +7454,7 @@
          "children": [
           {
            "type": "text",
-           "id": "n0329",
+           "id": "n0338",
            "name": "予約を登録する",
            "content": "予約を登録する",
            "fontFamily": "$font-family",
@@ -7118,14 +7465,14 @@
           },
           {
            "type": "frame",
-           "id": "n0332",
+           "id": "n0341",
            "name": "pair",
            "width": "fill_container",
            "gap": 16,
            "children": [
             {
              "type": "ref",
-             "id": "n0330",
+             "id": "n0339",
              "name": "お名前",
              "ref": "field",
              "descendants": {
@@ -7137,7 +7484,7 @@
             },
             {
              "type": "ref",
-             "id": "n0331",
+             "id": "n0340",
              "name": "ふりがな",
              "ref": "field",
              "descendants": {
@@ -7151,14 +7498,14 @@
           },
           {
            "type": "frame",
-           "id": "n0335",
+           "id": "n0344",
            "name": "pair",
            "width": "fill_container",
            "gap": 16,
            "children": [
             {
              "type": "ref",
-             "id": "n0333",
+             "id": "n0342",
              "name": "撮影の種類",
              "ref": "select",
              "descendants": {
@@ -7170,7 +7517,7 @@
             },
             {
              "type": "ref",
-             "id": "n0334",
+             "id": "n0343",
              "name": "日にち",
              "ref": "select",
              "descendants": {
@@ -7187,7 +7534,7 @@
           },
           {
            "type": "frame",
-           "id": "n0341",
+           "id": "n0350",
            "name": "slots",
            "layout": "vertical",
            "width": "fill_container",
@@ -7195,14 +7542,14 @@
            "children": [
             {
              "type": "frame",
-             "id": "n0336",
+             "id": "n0345",
              "name": "label",
              "gap": 8,
              "alignItems": "center",
              "children": [
               {
                "type": "text",
-               "id": "slot335-t",
+               "id": "slot344-t",
                "name": "時間帯",
                "content": "時間帯",
                "fontFamily": "$font-family",
@@ -7213,7 +7560,7 @@
               },
               {
                "type": "text",
-               "id": "slot335-r",
+               "id": "slot344-r",
                "name": "必須",
                "content": "必須",
                "fontFamily": "$font-family",
@@ -7226,13 +7573,13 @@
             },
             {
              "type": "frame",
-             "id": "n0340",
+             "id": "n0349",
              "name": "choices",
              "gap": 24,
              "children": [
               {
                "type": "ref",
-               "id": "n0337",
+               "id": "n0346",
                "name": "午前",
                "ref": "radio-on",
                "descendants": {
@@ -7246,7 +7593,7 @@
               },
               {
                "type": "ref",
-               "id": "n0338",
+               "id": "n0347",
                "name": "午後",
                "ref": "radio",
                "descendants": {
@@ -7260,7 +7607,7 @@
               },
               {
                "type": "ref",
-               "id": "n0339",
+               "id": "n0348",
                "name": "夕方",
                "ref": "radio",
                "descendants": {
@@ -7278,28 +7625,28 @@
           },
           {
            "type": "ref",
-           "id": "n0342",
+           "id": "n0351",
            "name": "stepper",
            "ref": "stepper",
            "width": "fill_container"
           },
           {
            "type": "frame",
-           "id": "n0345",
+           "id": "n0354",
            "name": "options",
            "layout": "vertical",
            "width": "fill_container",
            "children": [
             {
              "type": "ref",
-             "id": "n0343",
+             "id": "n0352",
              "name": "switch-on",
              "ref": "switch-on",
              "width": "fill_container"
             },
             {
              "type": "ref",
-             "id": "n0344",
+             "id": "n0353",
              "name": "check",
              "ref": "check"
             }
@@ -7307,20 +7654,20 @@
           },
           {
            "type": "frame",
-           "id": "n0348",
+           "id": "n0357",
            "name": "actions",
            "width": "fill_container",
            "gap": 8,
            "children": [
             {
              "type": "ref",
-             "id": "n0346",
+             "id": "n0355",
              "name": "btn-main",
              "ref": "btn-main"
             },
             {
              "type": "ref",
-             "id": "n0347",
+             "id": "n0356",
              "name": "btn-text",
              "ref": "btn-text"
             }
@@ -7355,7 +7702,7 @@
      "children": [
       {
        "type": "frame",
-       "id": "n0353",
+       "id": "n0362",
        "name": "top",
        "width": "fill_container",
        "justifyContent": "space_between",
@@ -7363,7 +7710,7 @@
        "children": [
         {
          "type": "text",
-         "id": "n0351",
+         "id": "n0360",
          "name": "あおば写真館の予約",
          "content": "あおば写真館の予約",
          "fontFamily": "$font-family",
@@ -7374,7 +7721,7 @@
         },
         {
          "type": "ref",
-         "id": "n0352",
+         "id": "n0361",
          "name": "seg",
          "ref": "seg"
         }
@@ -7382,14 +7729,14 @@
       },
       {
        "type": "frame",
-       "id": "n0407",
+       "id": "n0416",
        "name": "cols",
        "width": "fill_container",
        "gap": 48,
        "children": [
         {
          "type": "frame",
-         "id": "n0385",
+         "id": "n0394",
          "name": "list",
          "layout": "vertical",
          "width": "fill_container",
@@ -7397,28 +7744,28 @@
          "children": [
           {
            "type": "ref",
-           "id": "n0354",
+           "id": "n0363",
            "name": "prog",
            "ref": "prog",
            "width": "fill_container"
           },
           {
            "type": "frame",
-           "id": "n0384",
+           "id": "n0393",
            "name": "tabs and rows",
            "layout": "vertical",
            "width": "fill_container",
            "children": [
             {
              "type": "ref",
-             "id": "n0355",
+             "id": "n0364",
              "name": "tabs",
              "ref": "tabs",
              "width": "fill_container"
             },
             {
              "type": "frame",
-             "id": "n0362",
+             "id": "n0371",
              "name": "row 高橋 結衣",
              "width": "fill_container",
              "padding": [
@@ -7435,7 +7782,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0360",
+               "id": "n0369",
                "name": "10:00",
                "content": "10:00",
                "fontFamily": "$font-family",
@@ -7446,14 +7793,14 @@
               },
               {
                "type": "frame",
-               "id": "n0359",
+               "id": "n0368",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0357",
+                 "id": "n0366",
                  "name": "高橋 結衣",
                  "content": "高橋 結衣",
                  "fontFamily": "$font-family",
@@ -7464,7 +7811,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0358",
+                 "id": "n0367",
                  "name": "七五三、4名",
                  "content": "七五三、4名",
                  "fontFamily": "$font-family",
@@ -7477,13 +7824,13 @@
               },
               {
                "type": "ref",
-               "id": "n0356",
+               "id": "n0365",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0361",
+               "id": "n0370",
                "name": "icb",
                "ref": "icb"
               }
@@ -7491,7 +7838,7 @@
             },
             {
              "type": "frame",
-             "id": "n0369",
+             "id": "n0378",
              "name": "row 渡邉 健太郎",
              "width": "fill_container",
              "padding": [
@@ -7508,7 +7855,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0367",
+               "id": "n0376",
                "name": "11:30",
                "content": "11:30",
                "fontFamily": "$font-family",
@@ -7519,14 +7866,14 @@
               },
               {
                "type": "frame",
-               "id": "n0366",
+               "id": "n0375",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0364",
+                 "id": "n0373",
                  "name": "渡邉 健太郎",
                  "content": "渡邉 健太郎",
                  "fontFamily": "$font-family",
@@ -7537,7 +7884,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0365",
+                 "id": "n0374",
                  "name": "証明写真、1名",
                  "content": "証明写真、1名",
                  "fontFamily": "$font-family",
@@ -7550,13 +7897,13 @@
               },
               {
                "type": "ref",
-               "id": "n0363",
+               "id": "n0372",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0368",
+               "id": "n0377",
                "name": "icb",
                "ref": "icb"
               }
@@ -7564,7 +7911,7 @@
             },
             {
              "type": "frame",
-             "id": "n0376",
+             "id": "n0385",
              "name": "row 小林 さくら",
              "width": "fill_container",
              "padding": [
@@ -7581,7 +7928,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0374",
+               "id": "n0383",
                "name": "14:00",
                "content": "14:00",
                "fontFamily": "$font-family",
@@ -7592,14 +7939,14 @@
               },
               {
                "type": "frame",
-               "id": "n0373",
+               "id": "n0382",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0371",
+                 "id": "n0380",
                  "name": "小林 さくら",
                  "content": "小林 さくら",
                  "fontFamily": "$font-family",
@@ -7610,7 +7957,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0372",
+                 "id": "n0381",
                  "name": "家族写真、6名",
                  "content": "家族写真、6名",
                  "fontFamily": "$font-family",
@@ -7623,13 +7970,13 @@
               },
               {
                "type": "ref",
-               "id": "n0370",
+               "id": "n0379",
                "name": "badge-wait",
                "ref": "badge-wait"
               },
               {
                "type": "ref",
-               "id": "n0375",
+               "id": "n0384",
                "name": "icb",
                "ref": "icb"
               }
@@ -7637,7 +7984,7 @@
             },
             {
              "type": "frame",
-             "id": "n0383",
+             "id": "n0392",
              "name": "row グエン ティ ラン",
              "width": "fill_container",
              "padding": [
@@ -7654,7 +8001,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0381",
+               "id": "n0390",
                "name": "16:00",
                "content": "16:00",
                "fontFamily": "$font-family",
@@ -7665,14 +8012,14 @@
               },
               {
                "type": "frame",
-               "id": "n0380",
+               "id": "n0389",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0378",
+                 "id": "n0387",
                  "name": "グエン ティ ラン",
                  "content": "グエン ティ ラン",
                  "fontFamily": "$font-family",
@@ -7683,7 +8030,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0379",
+                 "id": "n0388",
                  "name": "マタニティフォト、2名",
                  "content": "マタニティフォト、2名",
                  "fontFamily": "$font-family",
@@ -7696,13 +8043,13 @@
               },
               {
                "type": "ref",
-               "id": "n0377",
+               "id": "n0386",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0382",
+               "id": "n0391",
                "name": "icb",
                "ref": "icb"
               }
@@ -7714,7 +8061,7 @@
         },
         {
          "type": "frame",
-         "id": "n0406",
+         "id": "n0415",
          "name": "form",
          "layout": "vertical",
          "width": 420,
@@ -7722,7 +8069,7 @@
          "children": [
           {
            "type": "text",
-           "id": "n0386",
+           "id": "n0395",
            "name": "予約を登録する",
            "content": "予約を登録する",
            "fontFamily": "$font-family",
@@ -7733,14 +8080,14 @@
           },
           {
            "type": "frame",
-           "id": "n0389",
+           "id": "n0398",
            "name": "pair",
            "width": "fill_container",
            "gap": 16,
            "children": [
             {
              "type": "ref",
-             "id": "n0387",
+             "id": "n0396",
              "name": "お名前",
              "ref": "field",
              "descendants": {
@@ -7752,7 +8099,7 @@
             },
             {
              "type": "ref",
-             "id": "n0388",
+             "id": "n0397",
              "name": "ふりがな",
              "ref": "field",
              "descendants": {
@@ -7766,14 +8113,14 @@
           },
           {
            "type": "frame",
-           "id": "n0392",
+           "id": "n0401",
            "name": "pair",
            "width": "fill_container",
            "gap": 16,
            "children": [
             {
              "type": "ref",
-             "id": "n0390",
+             "id": "n0399",
              "name": "撮影の種類",
              "ref": "select",
              "descendants": {
@@ -7785,7 +8132,7 @@
             },
             {
              "type": "ref",
-             "id": "n0391",
+             "id": "n0400",
              "name": "日にち",
              "ref": "select",
              "descendants": {
@@ -7802,7 +8149,7 @@
           },
           {
            "type": "frame",
-           "id": "n0398",
+           "id": "n0407",
            "name": "slots",
            "layout": "vertical",
            "width": "fill_container",
@@ -7810,14 +8157,14 @@
            "children": [
             {
              "type": "frame",
-             "id": "n0393",
+             "id": "n0402",
              "name": "label",
              "gap": 8,
              "alignItems": "center",
              "children": [
               {
                "type": "text",
-               "id": "slot392-t",
+               "id": "slot401-t",
                "name": "時間帯",
                "content": "時間帯",
                "fontFamily": "$font-family",
@@ -7828,7 +8175,7 @@
               },
               {
                "type": "text",
-               "id": "slot392-r",
+               "id": "slot401-r",
                "name": "必須",
                "content": "必須",
                "fontFamily": "$font-family",
@@ -7841,13 +8188,13 @@
             },
             {
              "type": "frame",
-             "id": "n0397",
+             "id": "n0406",
              "name": "choices",
              "gap": 24,
              "children": [
               {
                "type": "ref",
-               "id": "n0394",
+               "id": "n0403",
                "name": "午前",
                "ref": "radio-on",
                "descendants": {
@@ -7861,7 +8208,7 @@
               },
               {
                "type": "ref",
-               "id": "n0395",
+               "id": "n0404",
                "name": "午後",
                "ref": "radio",
                "descendants": {
@@ -7875,7 +8222,7 @@
               },
               {
                "type": "ref",
-               "id": "n0396",
+               "id": "n0405",
                "name": "夕方",
                "ref": "radio",
                "descendants": {
@@ -7893,28 +8240,28 @@
           },
           {
            "type": "ref",
-           "id": "n0399",
+           "id": "n0408",
            "name": "stepper",
            "ref": "stepper",
            "width": "fill_container"
           },
           {
            "type": "frame",
-           "id": "n0402",
+           "id": "n0411",
            "name": "options",
            "layout": "vertical",
            "width": "fill_container",
            "children": [
             {
              "type": "ref",
-             "id": "n0400",
+             "id": "n0409",
              "name": "switch-on",
              "ref": "switch-on",
              "width": "fill_container"
             },
             {
              "type": "ref",
-             "id": "n0401",
+             "id": "n0410",
              "name": "check",
              "ref": "check"
             }
@@ -7922,20 +8269,20 @@
           },
           {
            "type": "frame",
-           "id": "n0405",
+           "id": "n0414",
            "name": "actions",
            "width": "fill_container",
            "gap": 8,
            "children": [
             {
              "type": "ref",
-             "id": "n0403",
+             "id": "n0412",
              "name": "btn-main",
              "ref": "btn-main"
             },
             {
              "type": "ref",
-             "id": "n0404",
+             "id": "n0413",
              "name": "btn-text",
              "ref": "btn-text"
             }
@@ -7970,7 +8317,7 @@
      "children": [
       {
        "type": "frame",
-       "id": "n0410",
+       "id": "n0419",
        "name": "top",
        "width": "fill_container",
        "justifyContent": "space_between",
@@ -7978,7 +8325,7 @@
        "children": [
         {
          "type": "text",
-         "id": "n0408",
+         "id": "n0417",
          "name": "あおば写真館の予約",
          "content": "あおば写真館の予約",
          "fontFamily": "$font-family",
@@ -7989,7 +8336,7 @@
         },
         {
          "type": "ref",
-         "id": "n0409",
+         "id": "n0418",
          "name": "seg",
          "ref": "seg"
         }
@@ -7997,14 +8344,14 @@
       },
       {
        "type": "frame",
-       "id": "n0464",
+       "id": "n0473",
        "name": "cols",
        "width": "fill_container",
        "gap": 48,
        "children": [
         {
          "type": "frame",
-         "id": "n0442",
+         "id": "n0451",
          "name": "list",
          "layout": "vertical",
          "width": "fill_container",
@@ -8012,28 +8359,28 @@
          "children": [
           {
            "type": "ref",
-           "id": "n0411",
+           "id": "n0420",
            "name": "prog",
            "ref": "prog",
            "width": "fill_container"
           },
           {
            "type": "frame",
-           "id": "n0441",
+           "id": "n0450",
            "name": "tabs and rows",
            "layout": "vertical",
            "width": "fill_container",
            "children": [
             {
              "type": "ref",
-             "id": "n0412",
+             "id": "n0421",
              "name": "tabs",
              "ref": "tabs",
              "width": "fill_container"
             },
             {
              "type": "frame",
-             "id": "n0419",
+             "id": "n0428",
              "name": "row 高橋 結衣",
              "width": "fill_container",
              "padding": [
@@ -8050,7 +8397,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0417",
+               "id": "n0426",
                "name": "10:00",
                "content": "10:00",
                "fontFamily": "$font-family",
@@ -8061,14 +8408,14 @@
               },
               {
                "type": "frame",
-               "id": "n0416",
+               "id": "n0425",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0414",
+                 "id": "n0423",
                  "name": "高橋 結衣",
                  "content": "高橋 結衣",
                  "fontFamily": "$font-family",
@@ -8079,7 +8426,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0415",
+                 "id": "n0424",
                  "name": "七五三、4名",
                  "content": "七五三、4名",
                  "fontFamily": "$font-family",
@@ -8092,13 +8439,13 @@
               },
               {
                "type": "ref",
-               "id": "n0413",
+               "id": "n0422",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0418",
+               "id": "n0427",
                "name": "icb",
                "ref": "icb"
               }
@@ -8106,7 +8453,7 @@
             },
             {
              "type": "frame",
-             "id": "n0426",
+             "id": "n0435",
              "name": "row 渡邉 健太郎",
              "width": "fill_container",
              "padding": [
@@ -8123,7 +8470,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0424",
+               "id": "n0433",
                "name": "11:30",
                "content": "11:30",
                "fontFamily": "$font-family",
@@ -8134,14 +8481,14 @@
               },
               {
                "type": "frame",
-               "id": "n0423",
+               "id": "n0432",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0421",
+                 "id": "n0430",
                  "name": "渡邉 健太郎",
                  "content": "渡邉 健太郎",
                  "fontFamily": "$font-family",
@@ -8152,7 +8499,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0422",
+                 "id": "n0431",
                  "name": "証明写真、1名",
                  "content": "証明写真、1名",
                  "fontFamily": "$font-family",
@@ -8165,13 +8512,13 @@
               },
               {
                "type": "ref",
-               "id": "n0420",
+               "id": "n0429",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0425",
+               "id": "n0434",
                "name": "icb",
                "ref": "icb"
               }
@@ -8179,7 +8526,7 @@
             },
             {
              "type": "frame",
-             "id": "n0433",
+             "id": "n0442",
              "name": "row 小林 さくら",
              "width": "fill_container",
              "padding": [
@@ -8196,7 +8543,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0431",
+               "id": "n0440",
                "name": "14:00",
                "content": "14:00",
                "fontFamily": "$font-family",
@@ -8207,14 +8554,14 @@
               },
               {
                "type": "frame",
-               "id": "n0430",
+               "id": "n0439",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0428",
+                 "id": "n0437",
                  "name": "小林 さくら",
                  "content": "小林 さくら",
                  "fontFamily": "$font-family",
@@ -8225,7 +8572,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0429",
+                 "id": "n0438",
                  "name": "家族写真、6名",
                  "content": "家族写真、6名",
                  "fontFamily": "$font-family",
@@ -8238,13 +8585,13 @@
               },
               {
                "type": "ref",
-               "id": "n0427",
+               "id": "n0436",
                "name": "badge-wait",
                "ref": "badge-wait"
               },
               {
                "type": "ref",
-               "id": "n0432",
+               "id": "n0441",
                "name": "icb",
                "ref": "icb"
               }
@@ -8252,7 +8599,7 @@
             },
             {
              "type": "frame",
-             "id": "n0440",
+             "id": "n0449",
              "name": "row グエン ティ ラン",
              "width": "fill_container",
              "padding": [
@@ -8269,7 +8616,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0438",
+               "id": "n0447",
                "name": "16:00",
                "content": "16:00",
                "fontFamily": "$font-family",
@@ -8280,14 +8627,14 @@
               },
               {
                "type": "frame",
-               "id": "n0437",
+               "id": "n0446",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0435",
+                 "id": "n0444",
                  "name": "グエン ティ ラン",
                  "content": "グエン ティ ラン",
                  "fontFamily": "$font-family",
@@ -8298,7 +8645,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0436",
+                 "id": "n0445",
                  "name": "マタニティフォト、2名",
                  "content": "マタニティフォト、2名",
                  "fontFamily": "$font-family",
@@ -8311,13 +8658,13 @@
               },
               {
                "type": "ref",
-               "id": "n0434",
+               "id": "n0443",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0439",
+               "id": "n0448",
                "name": "icb",
                "ref": "icb"
               }
@@ -8329,7 +8676,7 @@
         },
         {
          "type": "frame",
-         "id": "n0463",
+         "id": "n0472",
          "name": "form",
          "layout": "vertical",
          "width": 420,
@@ -8337,7 +8684,7 @@
          "children": [
           {
            "type": "text",
-           "id": "n0443",
+           "id": "n0452",
            "name": "予約を登録する",
            "content": "予約を登録する",
            "fontFamily": "$font-family",
@@ -8348,14 +8695,14 @@
           },
           {
            "type": "frame",
-           "id": "n0446",
+           "id": "n0455",
            "name": "pair",
            "width": "fill_container",
            "gap": 16,
            "children": [
             {
              "type": "ref",
-             "id": "n0444",
+             "id": "n0453",
              "name": "お名前",
              "ref": "field",
              "descendants": {
@@ -8367,7 +8714,7 @@
             },
             {
              "type": "ref",
-             "id": "n0445",
+             "id": "n0454",
              "name": "ふりがな",
              "ref": "field",
              "descendants": {
@@ -8381,14 +8728,14 @@
           },
           {
            "type": "frame",
-           "id": "n0449",
+           "id": "n0458",
            "name": "pair",
            "width": "fill_container",
            "gap": 16,
            "children": [
             {
              "type": "ref",
-             "id": "n0447",
+             "id": "n0456",
              "name": "撮影の種類",
              "ref": "select",
              "descendants": {
@@ -8400,7 +8747,7 @@
             },
             {
              "type": "ref",
-             "id": "n0448",
+             "id": "n0457",
              "name": "日にち",
              "ref": "select",
              "descendants": {
@@ -8417,7 +8764,7 @@
           },
           {
            "type": "frame",
-           "id": "n0455",
+           "id": "n0464",
            "name": "slots",
            "layout": "vertical",
            "width": "fill_container",
@@ -8425,14 +8772,14 @@
            "children": [
             {
              "type": "frame",
-             "id": "n0450",
+             "id": "n0459",
              "name": "label",
              "gap": 8,
              "alignItems": "center",
              "children": [
               {
                "type": "text",
-               "id": "slot449-t",
+               "id": "slot458-t",
                "name": "時間帯",
                "content": "時間帯",
                "fontFamily": "$font-family",
@@ -8443,7 +8790,7 @@
               },
               {
                "type": "text",
-               "id": "slot449-r",
+               "id": "slot458-r",
                "name": "必須",
                "content": "必須",
                "fontFamily": "$font-family",
@@ -8456,13 +8803,13 @@
             },
             {
              "type": "frame",
-             "id": "n0454",
+             "id": "n0463",
              "name": "choices",
              "gap": 24,
              "children": [
               {
                "type": "ref",
-               "id": "n0451",
+               "id": "n0460",
                "name": "午前",
                "ref": "radio-on",
                "descendants": {
@@ -8476,7 +8823,7 @@
               },
               {
                "type": "ref",
-               "id": "n0452",
+               "id": "n0461",
                "name": "午後",
                "ref": "radio",
                "descendants": {
@@ -8490,7 +8837,7 @@
               },
               {
                "type": "ref",
-               "id": "n0453",
+               "id": "n0462",
                "name": "夕方",
                "ref": "radio",
                "descendants": {
@@ -8508,28 +8855,28 @@
           },
           {
            "type": "ref",
-           "id": "n0456",
+           "id": "n0465",
            "name": "stepper",
            "ref": "stepper",
            "width": "fill_container"
           },
           {
            "type": "frame",
-           "id": "n0459",
+           "id": "n0468",
            "name": "options",
            "layout": "vertical",
            "width": "fill_container",
            "children": [
             {
              "type": "ref",
-             "id": "n0457",
+             "id": "n0466",
              "name": "switch-on",
              "ref": "switch-on",
              "width": "fill_container"
             },
             {
              "type": "ref",
-             "id": "n0458",
+             "id": "n0467",
              "name": "check",
              "ref": "check"
             }
@@ -8537,20 +8884,20 @@
           },
           {
            "type": "frame",
-           "id": "n0462",
+           "id": "n0471",
            "name": "actions",
            "width": "fill_container",
            "gap": 8,
            "children": [
             {
              "type": "ref",
-             "id": "n0460",
+             "id": "n0469",
              "name": "btn-main",
              "ref": "btn-main"
             },
             {
              "type": "ref",
-             "id": "n0461",
+             "id": "n0470",
              "name": "btn-text",
              "ref": "btn-text"
             }
@@ -8585,7 +8932,7 @@
      "children": [
       {
        "type": "frame",
-       "id": "n0467",
+       "id": "n0476",
        "name": "top",
        "width": "fill_container",
        "justifyContent": "space_between",
@@ -8593,7 +8940,7 @@
        "children": [
         {
          "type": "text",
-         "id": "n0465",
+         "id": "n0474",
          "name": "あおば写真館の予約",
          "content": "あおば写真館の予約",
          "fontFamily": "$font-family",
@@ -8604,7 +8951,7 @@
         },
         {
          "type": "ref",
-         "id": "n0466",
+         "id": "n0475",
          "name": "seg",
          "ref": "seg"
         }
@@ -8612,14 +8959,14 @@
       },
       {
        "type": "frame",
-       "id": "n0521",
+       "id": "n0530",
        "name": "cols",
        "width": "fill_container",
        "gap": 48,
        "children": [
         {
          "type": "frame",
-         "id": "n0499",
+         "id": "n0508",
          "name": "list",
          "layout": "vertical",
          "width": "fill_container",
@@ -8627,28 +8974,28 @@
          "children": [
           {
            "type": "ref",
-           "id": "n0468",
+           "id": "n0477",
            "name": "prog",
            "ref": "prog",
            "width": "fill_container"
           },
           {
            "type": "frame",
-           "id": "n0498",
+           "id": "n0507",
            "name": "tabs and rows",
            "layout": "vertical",
            "width": "fill_container",
            "children": [
             {
              "type": "ref",
-             "id": "n0469",
+             "id": "n0478",
              "name": "tabs",
              "ref": "tabs",
              "width": "fill_container"
             },
             {
              "type": "frame",
-             "id": "n0476",
+             "id": "n0485",
              "name": "row 高橋 結衣",
              "width": "fill_container",
              "padding": [
@@ -8665,7 +9012,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0474",
+               "id": "n0483",
                "name": "10:00",
                "content": "10:00",
                "fontFamily": "$font-family",
@@ -8676,14 +9023,14 @@
               },
               {
                "type": "frame",
-               "id": "n0473",
+               "id": "n0482",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0471",
+                 "id": "n0480",
                  "name": "高橋 結衣",
                  "content": "高橋 結衣",
                  "fontFamily": "$font-family",
@@ -8694,7 +9041,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0472",
+                 "id": "n0481",
                  "name": "七五三、4名",
                  "content": "七五三、4名",
                  "fontFamily": "$font-family",
@@ -8707,13 +9054,13 @@
               },
               {
                "type": "ref",
-               "id": "n0470",
+               "id": "n0479",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0475",
+               "id": "n0484",
                "name": "icb",
                "ref": "icb"
               }
@@ -8721,7 +9068,7 @@
             },
             {
              "type": "frame",
-             "id": "n0483",
+             "id": "n0492",
              "name": "row 渡邉 健太郎",
              "width": "fill_container",
              "padding": [
@@ -8738,7 +9085,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0481",
+               "id": "n0490",
                "name": "11:30",
                "content": "11:30",
                "fontFamily": "$font-family",
@@ -8749,14 +9096,14 @@
               },
               {
                "type": "frame",
-               "id": "n0480",
+               "id": "n0489",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0478",
+                 "id": "n0487",
                  "name": "渡邉 健太郎",
                  "content": "渡邉 健太郎",
                  "fontFamily": "$font-family",
@@ -8767,7 +9114,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0479",
+                 "id": "n0488",
                  "name": "証明写真、1名",
                  "content": "証明写真、1名",
                  "fontFamily": "$font-family",
@@ -8780,13 +9127,13 @@
               },
               {
                "type": "ref",
-               "id": "n0477",
+               "id": "n0486",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0482",
+               "id": "n0491",
                "name": "icb",
                "ref": "icb"
               }
@@ -8794,7 +9141,7 @@
             },
             {
              "type": "frame",
-             "id": "n0490",
+             "id": "n0499",
              "name": "row 小林 さくら",
              "width": "fill_container",
              "padding": [
@@ -8811,7 +9158,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0488",
+               "id": "n0497",
                "name": "14:00",
                "content": "14:00",
                "fontFamily": "$font-family",
@@ -8822,14 +9169,14 @@
               },
               {
                "type": "frame",
-               "id": "n0487",
+               "id": "n0496",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0485",
+                 "id": "n0494",
                  "name": "小林 さくら",
                  "content": "小林 さくら",
                  "fontFamily": "$font-family",
@@ -8840,7 +9187,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0486",
+                 "id": "n0495",
                  "name": "家族写真、6名",
                  "content": "家族写真、6名",
                  "fontFamily": "$font-family",
@@ -8853,13 +9200,13 @@
               },
               {
                "type": "ref",
-               "id": "n0484",
+               "id": "n0493",
                "name": "badge-wait",
                "ref": "badge-wait"
               },
               {
                "type": "ref",
-               "id": "n0489",
+               "id": "n0498",
                "name": "icb",
                "ref": "icb"
               }
@@ -8867,7 +9214,7 @@
             },
             {
              "type": "frame",
-             "id": "n0497",
+             "id": "n0506",
              "name": "row グエン ティ ラン",
              "width": "fill_container",
              "padding": [
@@ -8884,7 +9231,7 @@
              "children": [
               {
                "type": "text",
-               "id": "n0495",
+               "id": "n0504",
                "name": "16:00",
                "content": "16:00",
                "fontFamily": "$font-family",
@@ -8895,14 +9242,14 @@
               },
               {
                "type": "frame",
-               "id": "n0494",
+               "id": "n0503",
                "name": "who",
                "layout": "vertical",
                "width": "fill_container",
                "children": [
                 {
                  "type": "text",
-                 "id": "n0492",
+                 "id": "n0501",
                  "name": "グエン ティ ラン",
                  "content": "グエン ティ ラン",
                  "fontFamily": "$font-family",
@@ -8913,7 +9260,7 @@
                 },
                 {
                  "type": "text",
-                 "id": "n0493",
+                 "id": "n0502",
                  "name": "マタニティフォト、2名",
                  "content": "マタニティフォト、2名",
                  "fontFamily": "$font-family",
@@ -8926,13 +9273,13 @@
               },
               {
                "type": "ref",
-               "id": "n0491",
+               "id": "n0500",
                "name": "badge-ok",
                "ref": "badge-ok"
               },
               {
                "type": "ref",
-               "id": "n0496",
+               "id": "n0505",
                "name": "icb",
                "ref": "icb"
               }
@@ -8944,7 +9291,7 @@
         },
         {
          "type": "frame",
-         "id": "n0520",
+         "id": "n0529",
          "name": "form",
          "layout": "vertical",
          "width": 420,
@@ -8952,7 +9299,7 @@
          "children": [
           {
            "type": "text",
-           "id": "n0500",
+           "id": "n0509",
            "name": "予約を登録する",
            "content": "予約を登録する",
            "fontFamily": "$font-family",
@@ -8963,14 +9310,14 @@
           },
           {
            "type": "frame",
-           "id": "n0503",
+           "id": "n0512",
            "name": "pair",
            "width": "fill_container",
            "gap": 16,
            "children": [
             {
              "type": "ref",
-             "id": "n0501",
+             "id": "n0510",
              "name": "お名前",
              "ref": "field",
              "descendants": {
@@ -8982,7 +9329,7 @@
             },
             {
              "type": "ref",
-             "id": "n0502",
+             "id": "n0511",
              "name": "ふりがな",
              "ref": "field",
              "descendants": {
@@ -8996,14 +9343,14 @@
           },
           {
            "type": "frame",
-           "id": "n0506",
+           "id": "n0515",
            "name": "pair",
            "width": "fill_container",
            "gap": 16,
            "children": [
             {
              "type": "ref",
-             "id": "n0504",
+             "id": "n0513",
              "name": "撮影の種類",
              "ref": "select",
              "descendants": {
@@ -9015,7 +9362,7 @@
             },
             {
              "type": "ref",
-             "id": "n0505",
+             "id": "n0514",
              "name": "日にち",
              "ref": "select",
              "descendants": {
@@ -9032,7 +9379,7 @@
           },
           {
            "type": "frame",
-           "id": "n0512",
+           "id": "n0521",
            "name": "slots",
            "layout": "vertical",
            "width": "fill_container",
@@ -9040,14 +9387,14 @@
            "children": [
             {
              "type": "frame",
-             "id": "n0507",
+             "id": "n0516",
              "name": "label",
              "gap": 8,
              "alignItems": "center",
              "children": [
               {
                "type": "text",
-               "id": "slot506-t",
+               "id": "slot515-t",
                "name": "時間帯",
                "content": "時間帯",
                "fontFamily": "$font-family",
@@ -9058,7 +9405,7 @@
               },
               {
                "type": "text",
-               "id": "slot506-r",
+               "id": "slot515-r",
                "name": "必須",
                "content": "必須",
                "fontFamily": "$font-family",
@@ -9071,13 +9418,13 @@
             },
             {
              "type": "frame",
-             "id": "n0511",
+             "id": "n0520",
              "name": "choices",
              "gap": 24,
              "children": [
               {
                "type": "ref",
-               "id": "n0508",
+               "id": "n0517",
                "name": "午前",
                "ref": "radio-on",
                "descendants": {
@@ -9091,7 +9438,7 @@
               },
               {
                "type": "ref",
-               "id": "n0509",
+               "id": "n0518",
                "name": "午後",
                "ref": "radio",
                "descendants": {
@@ -9105,7 +9452,7 @@
               },
               {
                "type": "ref",
-               "id": "n0510",
+               "id": "n0519",
                "name": "夕方",
                "ref": "radio",
                "descendants": {
@@ -9123,28 +9470,28 @@
           },
           {
            "type": "ref",
-           "id": "n0513",
+           "id": "n0522",
            "name": "stepper",
            "ref": "stepper",
            "width": "fill_container"
           },
           {
            "type": "frame",
-           "id": "n0516",
+           "id": "n0525",
            "name": "options",
            "layout": "vertical",
            "width": "fill_container",
            "children": [
             {
              "type": "ref",
-             "id": "n0514",
+             "id": "n0523",
              "name": "switch-on",
              "ref": "switch-on",
              "width": "fill_container"
             },
             {
              "type": "ref",
-             "id": "n0515",
+             "id": "n0524",
              "name": "check",
              "ref": "check"
             }
@@ -9152,20 +9499,20 @@
           },
           {
            "type": "frame",
-           "id": "n0519",
+           "id": "n0528",
            "name": "actions",
            "width": "fill_container",
            "gap": 8,
            "children": [
             {
              "type": "ref",
-             "id": "n0517",
+             "id": "n0526",
              "name": "btn-main",
              "ref": "btn-main"
             },
             {
              "type": "ref",
-             "id": "n0518",
+             "id": "n0527",
              "name": "btn-text",
              "ref": "btn-text"
             }

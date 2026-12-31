@@ -2,7 +2,7 @@
 
 [Open UI](https://open-ui.org/) にあるものを先に、次に [React Aria Components](https://react-aria.adobe.com/) にだけあるものを作る。2026-12-31 に、Open UI のリポジトリ(340ac5b)と `react-aria-components` 1.23.0 の型定義から拾った。
 
-「層」は、着手前の見込み。`標準` は、標準の要素と CSS に React の薄い部品を足すもの。`WC` は、Web Component を足すもの。`React` は、React だけで持つもの。部品ごとの `spec.md` で確定する。
+「層」は、着手前の見込み。`標準` は、標準の要素と CSS に React の薄い部品を足すもの。`WC` は、Web Component を足すもの。`React` は、React だけで持つもの。部品ごとの仕様(`docs/spec/`)で確定する。名前にリンクがあるものは、作った。
 
 ## 1. Open UI にあるもの
 
@@ -10,12 +10,12 @@
 
 | 部品 | Open UI の状態 | 層 | 補足 |
 |---|---|---|---|
-| Accordion、Disclosure | 卒業 | 標準 | `<details name>` |
-| Popover | 卒業 | 標準 | Popover API |
-| Tooltip | 卒業(interest invokers、`popover=hint`) | WC | `interestfor` は Chromium だけ(2026-12-31) |
-| Select | 卒業 | 標準 | 一覧の見た目を変える機能は Firefox が未対応(2026-12-31)。未対応では標準の `<select>` |
+| [Accordion、Disclosure](./spec/disclosure.md) | 卒業 | 標準 | `<details name>` |
+| [Popover](./spec/popover.md) | 卒業 | 標準 | Popover API |
+| [Tooltip](./spec/tooltip.md) | 卒業(interest invokers、`popover=hint`) | WC | `interestfor` は Chromium だけ(2026-12-31) |
+| [Select](./spec/select.md) | 卒業 | 標準 | 一覧の見た目を変える機能は Firefox が未対応(2026-12-31)。未対応では標準の `<select>` |
 | Dialog | 調査 | 標準 | `<dialog>` と Invoker Commands |
-| Button | 調査 | 標準 | |
+| [Button](./spec/button.md) | 調査 | 標準 | |
 | ToggleButton | 休止(Press Buttons) | 標準 | `aria-pressed`。状態は React |
 | TextField | 検討中(Richer Text Fields) | 標準 | |
 | NumberField | 調査 | WC | 全角数字の入力を扱う |

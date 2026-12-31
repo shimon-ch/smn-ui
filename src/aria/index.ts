@@ -1,3 +1,4 @@
+export { revealFocus } from "./reveal-focus.ts";
 export { clearable } from "./clearable.ts";
 export {
   addDays,
@@ -22,3 +23,7 @@ export { findByPrefix } from "./typeahead.ts";
 export { keepFocus } from "./keep-focus.ts";
 export { selectable, type SelectableOptions, toggleValue, valuesBetween } from "./selection.ts";
 export { splitTokens, tokenInput, type TokenInputOptions } from "./token-input.ts";
+export { swipeDismiss } from "./swipe-dismiss.ts";
+export { type Color, describeColor, formatColor, parseColor } from "./color.ts";
+export { dragPoint, type Point, rangePair, rangePlane, rangeWheel } from "./drag-point.ts";
+export { acceptsFile, dropFiles, type DropFilesOptions } from "./drop-files.ts";

@@ -2,6 +2,20 @@ import { type ReactNode, StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Accordion,
+  Autocomplete,
+  ColorArea,
+  ColorField,
+  ColorPicker,
+  ColorSlider,
+  ColorSwatchPicker,
+  ColorWheel,
+  DropZone,
+  Sheet,
+  Virtualizer,
+  Wizard,
+  WizardNext,
+  WizardPanel,
+  WizardPrevious,
   GridList,
   GridListItem,
   ListBox,
@@ -70,6 +84,7 @@ import {
   Skeleton,
   SkeletonBlock,
   SkeletonText,
+  RangeSlider,
   Slider,
   SortHeader,
   Submenu,
@@ -233,6 +248,7 @@ function Bookings({ worst }: { worst: boolean }) {
   );
 }
 
+const NUMBERS = Array.from({ length: 3000 }, (_, index) => `${index + 1}番`);
 const FILES = [
   { name: "見積書.pdf", note: "12 KB、12月3日" },
   { name: "請求書.pdf", note: "18 KB、12月10日" },
@@ -868,6 +884,111 @@ function Page() {
           </NavigationTree>
         </Section>
 
+        <Section title="Sheet、DropZone">
+          <div className="stack">
+            <div className="line">
+              {(["bottom", "end", "start"] as const).map((placement) => (
+                <DialogTrigger key={placement}>
+                  <Button>{{ bottom: "下から", end: "右から", start: "左から" }[placement]}</Button>
+                  <Sheet placement={placement} title={worst ? LONG : "絞り込み"}>
+                    <RadioGroup label="駅からの距離" name={`walk-${placement}`}>
+                      <Radio value="5">5分以内</Radio>
+                      <Radio value="10">10分以内</Radio>
+                    </RadioGroup>
+                    {worst && <p>{LONG.repeat(12)}</p>}
+                  </Sheet>
+                </DialogTrigger>
+              ))}
+            </div>
+            <DropZone accept="image/*" label={worst ? LONG : "参考の写真"} multiple />
+          </div>
+        </Section>
+
+        <Section title="Autocomplete">
+          <Autocomplete
+            label="操作を探す"
+            onSelect={(value) =>
+              toasts.add({ message: `「${value}」を選びました`, duration: 6000 })
+            }
+            options={[
+              { value: "new", label: worst ? LONG : "予約を足す", reading: "よやくをたす" },
+              {
+                value: "print",
+                label: "予定を印刷する",
+                reading: "よていをいんさつする",
+                description: worst ? WORST : "今日の分だけ",
+              },
+              { value: "delete", label: "予約を消す", reading: "よやくをけす", disabled: true },
+            ]}
+          />
+        </Section>
+
+        <Section title="Wizard">
+          <Wizard
+            aria-label="予約の手順"
+            steps={[
+              { value: "date", label: worst ? LONG : "日にち" },
+              { value: "guest", label: "お客様" },
+              { value: "check", label: "確認" },
+            ]}
+          >
+            <WizardPanel value="date">
+              <TextField label="希望の日" required />
+              <WizardNext />
+            </WizardPanel>
+            <WizardPanel value="guest">
+              <TextField autoComplete="name" label="お名前" required />
+              <div className="line">
+                <WizardPrevious />
+                <WizardNext />
+              </div>
+            </WizardPanel>
+            <WizardPanel onSubmit={(event) => event.preventDefault()} value="check">
+              <Text>この内容で予約します。</Text>
+              <div className="line">
+                <WizardPrevious />
+                <WizardNext>予約する</WizardNext>
+              </div>
+            </WizardPanel>
+          </Wizard>
+        </Section>
+
+        <Section title="ColorPicker">
+          <div className="cards">
+            <ColorPicker aria-label="背景の色" defaultValue="#1f62d0">
+              <ColorArea />
+              <ColorSlider channel="hue" />
+              <ColorSlider channel="alpha" />
+              <ColorField />
+              <ColorSwatchPicker
+                aria-label="よく使う色"
+                options={["#1f62d0", "#c62828", "#1b7a3d", "#8a5300", "#ffffff", "#1c1d1f"].map(
+                  (value) => ({ value }),
+                )}
+              />
+            </ColorPicker>
+            <ColorPicker aria-label="印の色" defaultValue="#c62828">
+              <ColorWheel />
+              <ColorSlider channel="saturation" />
+              <ColorSlider channel="brightness" />
+              <ColorField />
+            </ColorPicker>
+            <TextField defaultValue="#1f62d0" label="標準の色の欄" type="color" />
+          </div>
+        </Section>
+
+        <Section title="Virtualizer">
+          <ListBox aria-label="番号" selection="single">
+            <Virtualizer itemSize={40}>
+              {NUMBERS.map((number) => (
+                <ListBoxOption key={number} value={number}>
+                  {number}
+                </ListBoxOption>
+              ))}
+            </Virtualizer>
+          </ListBox>
+        </Section>
+
         <Section title="Slider、FileField">
           <div className="stack narrow">
             <Slider
@@ -880,6 +1001,13 @@ function Page() {
               step={10}
             />
             <Slider defaultValue={30} disabled label="明るさ" />
+            <RangeSlider
+              defaultValue={[10000, 30000]}
+              formatValue={(value) => `${value.toLocaleString("ja-JP")}円`}
+              label="予算"
+              max={50000}
+              step={1000}
+            />
             <FileField
               accept="image/png,image/jpeg"
               description="JPEG か PNG。10枚まで"

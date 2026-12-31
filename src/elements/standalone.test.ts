@@ -58,6 +58,27 @@ test("smn-menubar: React なしで使える", async () => {
   expect(document.activeElement?.textContent).toBe("ヘルプ");
 });
 
+test("smn-combobox inline: 開いたままの一覧から選ぶと、知らせるだけで欄は変えない", async () => {
+  document.body.innerHTML = `<smn-combobox inline>
+    <input role="combobox" aria-label="操作" aria-controls="l" aria-expanded="true">
+    <div data-list>
+      <div role="listbox" id="l" aria-label="操作">
+        <div role="option" id="a" data-value="add">予約を足す</div>
+        <div role="option" id="b" data-value="print">予定を印刷する</div>
+      </div>
+    </div>
+  </smn-combobox>`;
+  const picked: string[] = [];
+  document
+    .querySelector<HTMLElement>("smn-combobox")
+    ?.addEventListener("optionselect", (event) => picked.push(event.detail.value));
+  await userEvent.fill(page.getByRole("combobox"), "印刷");
+  await expect.element(page.getByRole("option", { name: "予約を足す" })).not.toBeInTheDocument();
+  await userEvent.keyboard("{ArrowDown}{Enter}");
+  expect(picked).toEqual(["print"]);
+  await expect.element(page.getByRole("combobox")).toHaveValue("印刷");
+});
+
 test("smn-combobox: React なしで使える", async () => {
   document.body.innerHTML = `<smn-combobox><input role="combobox" aria-label="場所" aria-controls="l">
     <div popover="manual"><div role="listbox" id="l" aria-label="場所"><div role="option">店内</div><div role="option">神社</div></div></div>

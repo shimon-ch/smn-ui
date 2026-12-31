@@ -22,7 +22,7 @@
 | [Checkbox](./spec/checkbox.md) | 休止 | 標準 | |
 | [RadioGroup](./spec/radio-group.md) | 調査 | 標準 | |
 | [Switch](./spec/switch.md) | 検討中 | 標準 | `<input type="checkbox" role="switch">` |
-| [Slider](./spec/slider.md) | 検討中(Enhanced Range Input) | 標準 | つまみ 2 つは WC |
+| [Slider、RangeSlider](./spec/slider.md) | 検討中(Enhanced Range Input) | 標準 | つまみ 2 つは、標準のつまみを重ねる |
 | [FileField](./spec/file-field.md) | 休止 | 標準 | |
 | [Tabs](./spec/tabs.md) | 草案 | WC | `focusgroup` は Chromium だけ(2026-12-31) |
 | [Toolbar](./spec/toolbar.md) | 検討中 | WC | 同上 |
@@ -61,8 +61,9 @@ Flex は作らない。CSS の `display: flex` そのもので、部品にして
 | [TimeField](./spec/time-field.md) | 標準 | `<input type="time">` |
 | [Tree](./spec/tree.md) | WC | |
 | [NavigationTree](./spec/tree.md) | 標準 | リンクと `<details>` |
-| Sheet | 標準 | `<dialog>` |
-| DropZone | WC | |
-| ColorArea、ColorField、ColorPicker、ColorSlider、ColorSwatch、ColorSwatchPicker、ColorWheel | WC | |
-| Autocomplete、Wizard | React | |
-| Virtualizer | React | 一覧の生成そのもの |
+| [Sheet](./spec/sheet.md) | 標準 | `<dialog>`。払う動きは、標準のスクロール |
+| [DropZone](./spec/drop-zone.md) | 標準 | `<input type="file">` |
+| [ColorArea、ColorField、ColorPicker、ColorSlider、ColorSwatch、ColorSwatchPicker、ColorWheel](./spec/color.md) | 標準 | `<input type="range">` |
+| [Autocomplete](./spec/autocomplete.md) | WC | Combobox の一覧を、開いたままにする |
+| [Wizard](./spec/wizard.md) | React | |
+| [Virtualizer](./spec/virtualizer.md) | 標準 | `content-visibility` |

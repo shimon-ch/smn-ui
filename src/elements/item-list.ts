@@ -18,6 +18,8 @@ export function itemList(
   signal: AbortSignal,
 ): void {
   const { items } = options;
+  // はみ出した一覧は、それ自体が Tab で止まる場所になる(Firefox)。すべて消えたときの移り先にも要る
+  if (!element.hasAttribute("tabindex")) element.tabIndex = -1;
   const mode = () =>
     element.hasAttribute("multiple")
       ? "multiple"

@@ -188,3 +188,19 @@ test("一覧は、自分の欄の下に、欄と同じ幅で出る", async () =>
   expect(list.left).toBeCloseTo(field.left, 0);
   expect(list.width).toBeCloseTo(field.width, 0);
 });
+
+test("候補が多くて一覧がはみ出しても、Tab は次の欄へ移る", async () => {
+  await mount(
+    <>
+      <Combobox
+        label="番号"
+        options={Array.from({ length: 40 }, (_, index) => ({ label: `${index + 1}番` }))}
+      />
+      <button type="button">次</button>
+    </>,
+  );
+  await userEvent.keyboard("{Tab}{ArrowUp}");
+  expect(active()).toBe("40番");
+  await userEvent.keyboard("{ArrowLeft}{Tab}");
+  expect(document.activeElement?.textContent).toBe("次");
+});

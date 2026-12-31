@@ -9,6 +9,7 @@ import {
   useRef,
 } from "react";
 import { Button, type ButtonProps } from "./button.tsx";
+import { swipeDismiss } from "../aria/swipe-dismiss.ts";
 import { classNames, ids } from "./names.ts";
 import { TriggerContext } from "./trigger-context.ts";
 
@@ -47,21 +48,9 @@ export interface DialogProps extends Omit<
 /** React は autofocus 属性を出さず、自分で focus を呼ぶ。開くたびに効かせるには属性が要る */
 const markAutofocus = (node: HTMLElement | null) => node?.setAttribute("autofocus", "");
 
-export function Dialog({
-  title,
-  actions,
-  closeText = "閉じる",
-  alert = false,
-  focusTitle = false,
-  open,
-  className,
-  children,
-  ...props
-}: DialogProps) {
+function useDialog({ open, focusTitle }: Pick<DialogProps, "open" | "focusTitle">) {
   const { dialogId } = useContext(TriggerContext);
   const ownId = useId();
-  const id = dialogId ?? ownId;
-  const inside = useMemo(() => ({ closes: id }), [id]);
   const titleRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -76,6 +65,54 @@ export function Dialog({
     else dialog.close();
   }, [open]);
 
+  return { id: dialogId ?? ownId, titleRef };
+}
+
+function DialogParts({
+  id,
+  titleRef,
+  title,
+  actions,
+  closeText = "閉じる",
+  focusTitle = false,
+  children,
+}: Pick<DialogProps, "title" | "actions" | "closeText" | "focusTitle" | "children"> &
+  ReturnType<typeof useDialog>) {
+  const inside = useMemo(() => ({ closes: id }), [id]);
+  return (
+    <TriggerContext value={inside}>
+      {/* h2 にすると、利用者のページが h2 に付けた余白と大きさが入り込む */}
+      <div
+        aria-level={2}
+        className="smn-dialog-title"
+        id={`${id}-title`}
+        ref={titleRef}
+        role="heading"
+        tabIndex={focusTitle ? -1 : undefined}
+      >
+        {title}
+      </div>
+      <div className="smn-dialog-body" id={`${id}-body`}>
+        {children}
+      </div>
+      <div className="smn-dialog-actions">{actions ?? <DialogClose>{closeText}</DialogClose>}</div>
+    </TriggerContext>
+  );
+}
+
+export function Dialog({
+  title,
+  actions,
+  closeText,
+  alert = false,
+  focusTitle,
+  open,
+  className,
+  children,
+  ...props
+}: DialogProps) {
+  const parts = useDialog({ open, focusTitle });
+  const { id } = parts;
   return (
     <dialog
       {...props}
@@ -85,25 +122,53 @@ export function Dialog({
       id={id}
       role={alert ? "alertdialog" : undefined}
     >
-      <TriggerContext value={inside}>
-        {/* h2 にすると、利用者のページが h2 に付けた余白と大きさが入り込む */}
-        <div
-          aria-level={2}
-          className="smn-dialog-title"
-          id={`${id}-title`}
-          ref={titleRef}
-          role="heading"
-          tabIndex={focusTitle ? -1 : undefined}
-        >
-          {title}
-        </div>
-        <div className="smn-dialog-body" id={`${id}-body`}>
+      <DialogParts {...{ ...parts, title, actions, closeText, focusTitle }}>{children}</DialogParts>
+    </dialog>
+  );
+}
+
+export interface SheetProps extends Omit<DialogProps, "alert"> {
+  /** どの端から出すか。`start` は文の始まる側 */
+  placement?: "bottom" | "start" | "end";
+}
+
+/** 画面の端から出す Dialog。指で払うか、外を押しても閉じる */
+export function Sheet({
+  title,
+  actions,
+  closeText,
+  focusTitle,
+  open,
+  placement = "bottom",
+  className,
+  children,
+  ...props
+}: SheetProps) {
+  const parts = useDialog({ open, focusTitle });
+  const { id } = parts;
+  const panel = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const dialog = panel.current?.closest("dialog");
+    if (!panel.current || !dialog) return;
+    const stop = new AbortController();
+    swipeDismiss(dialog, panel.current, stop.signal);
+    return () => stop.abort();
+  }, []);
+
+  return (
+    <dialog
+      {...props}
+      aria-labelledby={`${id}-title`}
+      className={classNames("smn-sheet", className)}
+      data-placement={placement}
+      id={id}
+    >
+      <div className="smn-sheet-panel" ref={panel}>
+        <DialogParts {...{ ...parts, title, actions, closeText, focusTitle }}>
           {children}
-        </div>
-        <div className="smn-dialog-actions">
-          {actions ?? <DialogClose>{closeText}</DialogClose>}
-        </div>
-      </TriggerContext>
+        </DialogParts>
+      </div>
     </dialog>
   );
 }

@@ -122,6 +122,12 @@
     }
   }
 
+  /* 一度描いた後は、実際の高さを覚える */
+  .smn-virtualizer > * {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto var(--_item);
+  }
+
   .smn-grid-list-cell {
     display: flex;
     flex: 1;

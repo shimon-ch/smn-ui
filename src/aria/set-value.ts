@@ -5,7 +5,13 @@
  * みなされて onChange が呼ばれない。元の setter を使う。
  */
 export function setInputValue(input: HTMLInputElement, value: string): void {
-  if (input.value === value) return;
+  const before = input.value;
+  writeValue(input, value);
+  // 欄が値を丸めることがあるので、書いた後の値で比べる
+  if (input.value !== before) input.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+/** イベントを出さずに値を変える。React は、次の `input` で変わったことに気づく */
+export function writeValue(input: HTMLInputElement, value: string): void {
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, value);
-  input.dispatchEvent(new Event("input", { bubbles: true }));
 }

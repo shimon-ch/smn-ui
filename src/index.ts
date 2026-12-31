@@ -112,6 +112,8 @@ export {
   DialogTrigger,
   type DialogProps,
   type DialogTriggerProps,
+  Sheet,
+  type SheetProps,
 } from "./react/dialog.tsx";
 export { NumberField, type NumberFieldProps } from "./react/number-field.tsx";
 export {
@@ -173,7 +175,13 @@ export {
   type ToastQueue,
   type ToastRegionProps,
 } from "./react/toast.tsx";
-export { Slider, type SliderProps } from "./react/slider.tsx";
+export {
+  RangeSlider,
+  type RangeSliderProps,
+  Slider,
+  type SliderProps,
+  type SliderRange,
+} from "./react/slider.tsx";
 export {
   Tab,
   TabList,
@@ -208,3 +216,38 @@ export {
   type ToggleButtonGroupProps,
   type ToggleOptionProps,
 } from "./react/toggle-button-group.tsx";
+export { DropZone, type DropZoneProps } from "./react/drop-zone.tsx";
+export {
+  Autocomplete,
+  type AutocompleteOption,
+  type AutocompleteProps,
+} from "./react/autocomplete.tsx";
+export {
+  ColorArea,
+  ColorField,
+  ColorPicker,
+  ColorSlider,
+  ColorSwatch,
+  ColorSwatchPicker,
+  ColorWheel,
+  type ColorAreaProps,
+  type ColorChannel,
+  type ColorFieldProps,
+  type ColorPickerProps,
+  type ColorSliderProps,
+  type ColorSwatchPickerProps,
+  type ColorSwatchProps,
+  type ColorWheelProps,
+  type SwatchOption,
+} from "./react/color.tsx";
+export {
+  Wizard,
+  WizardNext,
+  WizardPanel,
+  WizardPrevious,
+  type WizardButtonProps,
+  type WizardPanelProps,
+  type WizardProps,
+  type WizardStep,
+} from "./react/wizard.tsx";
+export { Virtualizer, type VirtualizerProps } from "./react/virtualizer.tsx";

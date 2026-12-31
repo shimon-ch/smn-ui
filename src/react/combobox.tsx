@@ -14,7 +14,13 @@ declare module "react" {
       "smn-combobox": import("react").DetailedHTMLProps<
         import("react").HTMLAttributes<ComboboxElement>,
         ComboboxElement
-      > & { defer?: boolean; restrict?: boolean; nofilter?: boolean; "count-text"?: string };
+      > & {
+        defer?: boolean;
+        restrict?: boolean;
+        inline?: boolean;
+        nofilter?: boolean;
+        "count-text"?: string;
+      };
     }
   }
 }
@@ -114,7 +120,8 @@ function Parts({
           tabIndex={-1}
           type="button"
         />
-        <div className="smn-popover smn-combobox-popup" popover="manual">
+        {/* はみ出した一覧は、それ自体が Tab で止まる場所になる */}
+        <div className="smn-popover smn-combobox-popup" popover="manual" tabIndex={-1}>
           <div aria-labelledby={field.labelId} id={listId} role="listbox">
             {options.map((option, index) => (
               <div

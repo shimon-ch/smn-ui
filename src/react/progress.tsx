@@ -122,6 +122,8 @@ export type ProgressListProps = Omit<ComponentPropsWithRef<"ol">, "children"> &
     doneText?: string;
     currentText?: string;
     waitingText?: string;
+    /** 渡すと、済んだ段階がボタンになり、押すと何番目かを渡す */
+    onStepSelect?: (index: number) => void;
   };
 
 /** いくつかの段階のうち、どこにいるか */
@@ -131,6 +133,7 @@ export function ProgressList({
   doneText = "完了",
   currentText = "現在",
   waitingText = "未完了",
+  onStepSelect,
   className,
   ...props
 }: ProgressListProps) {
@@ -142,8 +145,8 @@ export function ProgressList({
       {steps.map(({ value, label }, index) => {
         const state = index < at ? "done" : index === at ? "current" : "waiting";
         const text = { done: doneText, current: currentText, waiting: waitingText }[state];
-        return (
-          <li aria-current={index === at ? "step" : undefined} data-state={state} key={value}>
+        const parts = (
+          <>
             <span aria-hidden="true" className="smn-progress-number">
               {index + 1}
             </span>
@@ -151,6 +154,17 @@ export function ProgressList({
               {label}
               <span className="smn-visually-hidden">、{text}</span>
             </span>
+          </>
+        );
+        return (
+          <li aria-current={index === at ? "step" : undefined} data-state={state} key={value}>
+            {onStepSelect && state === "done" ? (
+              <button onClick={() => onStepSelect(index)} type="button">
+                {parts}
+              </button>
+            ) : (
+              parts
+            )}
           </li>
         );
       })}

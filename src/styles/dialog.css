@@ -43,7 +43,7 @@
   }
 
   /* overflow は、背景の上でのスクロールを後ろのページに伝えないために要る */
-  .smn-dialog::backdrop {
+  :is(.smn-dialog, .smn-sheet)::backdrop {
     overflow: hidden;
     overscroll-behavior: contain;
     background: rgb(0 0 0 / 0.45);
@@ -51,7 +51,7 @@
 
   /* 指で操作する端末のスクロールバーは場所を取らない。止めても、後ろのページはずれない */
   @media (pointer: coarse) {
-    :root:has(.smn-dialog:modal) {
+    :root:has(:is(.smn-dialog, .smn-sheet):modal) {
       overflow: hidden;
     }
   }
@@ -104,7 +104,160 @@
     transition: none;
   }
 
+  /* 画面いっぱいの入れ物の中で、面を端に寄せる。空いたところを送ると、面が画面の外へ出る */
+  .smn-sheet {
+    inset: 0;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    /* 外を押せるので、iOS は面の全体を光らせる。中身の光り方は変えない */
+    -webkit-tap-highlight-color: transparent;
+    font: 400 var(--smn-font-size) / var(--_line) var(--smn-font-family);
+    color: var(--smn-color-text);
+    overflow-wrap: anywhere;
+    background: none;
+    border: 0;
+    transition:
+      display 250ms allow-discrete,
+      overlay 250ms allow-discrete;
+    --_from: 0 100%;
+  }
+
+  /* 並びを逆にすると、スクロールの始まりが面のある側になる */
+  .smn-sheet[open] {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .smn-sheet[data-placement="start"] {
+    flex-direction: row;
+    --_from: -100% 0;
+  }
+
+  .smn-sheet[data-placement="end"] {
+    flex-direction: row-reverse;
+    --_from: 100% 0;
+  }
+
+  .smn-sheet[data-placement="start"]:dir(rtl) {
+    --_from: 100% 0;
+  }
+
+  .smn-sheet[data-placement="end"]:dir(rtl) {
+    --_from: -100% 0;
+  }
+
+  /*
+   * 送って止まる場所。面そのものに付けると、出てくる途中の、動いている位置で止めようとする。
+   * 動かない目印を両端に置く。
+   */
+  .smn-sheet::before,
+  .smn-sheet::after {
+    content: "";
+    flex: none;
+    scroll-snap-align: end;
+  }
+
+  .smn-sheet[data-placement="start"]::before {
+    scroll-snap-align: start;
+  }
+
+  .smn-sheet::after {
+    width: 100%;
+    height: 100%;
+  }
+
+  .smn-sheet:not([open]) {
+    pointer-events: none;
+  }
+
+  .smn-sheet-panel {
+    flex: none;
+    width: 100%;
+    max-width: 40rem;
+    max-height: calc(100dvh - 3rem);
+    margin-inline: auto;
+    padding: calc(var(--_u) * 6) max(calc(var(--_u) * 6), env(safe-area-inset-right)) env(safe-area-inset-bottom)
+      max(calc(var(--_u) * 6), env(safe-area-inset-left));
+    box-sizing: border-box;
+    overflow: auto;
+    -webkit-tap-highlight-color: initial;
+    background: var(--smn-color-surface);
+    border-radius: var(--_overlay-radius) var(--_overlay-radius) 0 0;
+    box-shadow:
+      0 0 0 1px var(--smn-color-border),
+      var(--smn-shadow);
+    translate: var(--_from);
+    transition: translate 250ms var(--_ease);
+  }
+
+  .smn-sheet:not([data-placement="bottom"]) > .smn-sheet-panel {
+    width: min(22rem, calc(100vw - 3rem));
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .smn-sheet[open] > .smn-sheet-panel {
+    translate: 0 0;
+    transition: translate 350ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  @starting-style {
+    .smn-sheet[open] > .smn-sheet-panel {
+      translate: var(--_from);
+    }
+  }
+
+  /* 払って閉じたときは、もう画面の外にある */
+  .smn-sheet[data-swiped],
+  .smn-sheet[data-swiped] > .smn-sheet-panel {
+    transition: none;
+  }
+
+  /* マウスのホイールで、うっかり閉じないように、指で操作する端末だけにする */
+  @media (pointer: coarse) {
+    .smn-sheet {
+      overflow: hidden auto;
+      scroll-snap-type: y mandatory;
+    }
+
+    .smn-sheet:not([data-placement="bottom"]) {
+      overflow: auto hidden;
+      scroll-snap-type: x mandatory;
+    }
+
+    /* 払えることを示す */
+    .smn-sheet[data-placement="bottom"] > .smn-sheet-panel::before {
+      content: "";
+      display: block;
+      width: 2.25rem;
+      height: 0.25rem;
+      margin: calc(var(--_u) * -3) auto calc(var(--_u) * 3);
+      background: var(--smn-color-border-control);
+      border-radius: 1rem;
+    }
+  }
+
+  .smn-sheet:has(:focus-visible:not(input, select, textarea)),
+  .smn-sheet:has(:focus-visible:not(input, select, textarea)) > .smn-sheet-panel,
+  :root:has([commandfor]:focus-visible) :is(.smn-sheet, .smn-sheet-panel) {
+    transition: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .smn-sheet,
+    .smn-sheet-panel,
+    .smn-sheet[open] > .smn-sheet-panel {
+      transition: none;
+    }
+
     .smn-dialog {
       transform: none;
     }
@@ -117,7 +270,8 @@
   }
 
   @media (forced-colors: active) {
-    .smn-dialog {
+    .smn-dialog,
+    .smn-sheet-panel {
       outline: 1px solid;
     }
   }

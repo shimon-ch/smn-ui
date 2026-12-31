@@ -1,9 +1,24 @@
 @layer smn.components {
+
   .smn-slider {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: calc(var(--_u) * 3);
+    --_thumb: 1.25rem;
+    --_track: 0.375rem;
+    --_fill: var(--smn-color-accent);
+    --_rail: var(--smn-color-border-control);
+  }
+
+  @media (pointer: coarse) {
+    .smn-slider {
+      --_thumb: 1.5rem;
+    }
+  }
+
+  .smn-slider:has(:disabled) {
+    --_fill: var(--smn-color-text-muted);
   }
 
   .smn-slider > output {
@@ -13,7 +28,24 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .smn-slider > input {
+  .smn-slider > output[data-widest]::after {
+    content: attr(data-widest);
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+
+  .smn-slider[data-range] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .smn-slider[data-range] > output {
+    text-align: start;
+  }
+
+  .smn-slider input {
     appearance: none;
     width: 100%;
     min-width: 0;
@@ -25,16 +57,6 @@
     border-radius: var(--_field-radius);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    --_thumb: 1.25rem;
-    --_track: 0.375rem;
-    --_fill: var(--smn-color-accent);
-    --_rail: var(--smn-color-border-control);
-  }
-
-  @media (pointer: coarse) {
-    .smn-slider > input {
-      --_thumb: 1.5rem;
-    }
   }
 
   .smn-slider > input:focus-visible {
@@ -43,22 +65,22 @@
   }
 
   /* 知らない擬似要素があると、並べた指定がすべて捨てられる。ブラウザごとに分けて書く */
-  .smn-slider > input::-webkit-slider-runnable-track {
+  .smn-slider input::-webkit-slider-runnable-track {
     height: var(--_track);
     background: linear-gradient(var(--_rail) 0 0) center / 100% 2px no-repeat;
   }
 
-  .smn-slider > input::-moz-range-track {
+  .smn-slider input::-moz-range-track {
     height: 2px;
     background: var(--_rail);
   }
 
-  .smn-slider > input::-moz-range-progress {
+  .smn-slider input::-moz-range-progress {
     height: var(--_track);
     background: var(--_fill);
   }
 
-  .smn-slider > input::-webkit-slider-thumb {
+  .smn-slider input::-webkit-slider-thumb {
     appearance: none;
     width: var(--_thumb);
     height: var(--_thumb);
@@ -70,11 +92,11 @@
       calc((var(--_thumb) - var(--_track)) / 2) 0 / 0 0 0 100vw;
   }
 
-  .smn-slider > input:dir(rtl)::-webkit-slider-thumb {
+  .smn-slider input:dir(rtl)::-webkit-slider-thumb {
     border-image-outset: 0 100vw 0 0;
   }
 
-  .smn-slider > input::-moz-range-thumb {
+  .smn-slider input::-moz-range-thumb {
     width: var(--_thumb);
     height: var(--_thumb);
     background: var(--_fill);
@@ -82,9 +104,80 @@
     border-radius: 50%;
   }
 
-  .smn-slider > input:disabled {
+  .smn-slider input:disabled {
     cursor: not-allowed;
-    --_fill: var(--smn-color-text-muted);
+  }
+
+  /* 横幅は、つまみの中心が動ける幅にする。2つの欄は、つまみの半分ずつ外へ出して重ねる */
+  .smn-slider-range {
+    position: relative;
+    isolation: isolate;
+    height: var(--_h);
+    margin-inline: calc(var(--_thumb) / 2);
+    touch-action: pan-y;
+    cursor: pointer;
+  }
+
+  /* 端から端までの線。両端の、つまみがはみ出すところも押せるようにする */
+  .smn-slider-range::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(var(--_thumb) / -2);
+    background: linear-gradient(var(--_rail) 0 0) center / 100% 2px no-repeat;
+  }
+
+  .smn-slider-range::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: calc((100% - var(--_track)) / 2);
+    inset-inline: calc(var(--_start) * 100%) calc((1 - var(--_end)) * 100%);
+    background: var(--_fill);
+  }
+
+  .smn-slider-range > input {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--_thumb) / -2);
+    width: calc(100% + var(--_thumb));
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .smn-slider-range:has(:disabled) {
+    cursor: not-allowed;
+  }
+
+  .smn-slider-range > input::-webkit-slider-thumb {
+    border-image: none;
+  }
+
+  .smn-slider-range > input::-moz-range-progress {
+    background: none;
+  }
+
+  .smn-slider-range > input::-webkit-slider-runnable-track {
+    background: none;
+  }
+
+  .smn-slider-range > input::-moz-range-track {
+    background: none;
+  }
+
+  /* どちらのつまみにいるかが分かるように、つまみだけを囲む */
+  .smn-slider-range > input:focus-visible {
+    outline: none;
+  }
+
+  .smn-slider-range > input:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--_fill);
+    outline-offset: 2px;
+  }
+
+  .smn-slider-range > input:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--_fill);
+    outline-offset: 2px;
   }
 
   .smn-field:has(input[type="range"]:disabled) {
@@ -92,8 +185,9 @@
   }
 
   @media (forced-colors: active) {
-    .smn-slider > input {
+    .smn-slider {
       forced-color-adjust: none;
+      color: CanvasText;
       --_fill: Highlight;
       --_rail: CanvasText;
     }
@@ -102,7 +196,8 @@
       outline-color: Highlight;
     }
 
-    .smn-slider > input:disabled {
+    .smn-slider:has(:disabled) {
+      color: GrayText;
       --_fill: GrayText;
       --_rail: GrayText;
     }

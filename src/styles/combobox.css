@@ -46,6 +46,23 @@
     transition: none;
   }
 
+  .smn-autocomplete {
+    gap: calc(var(--_u) * 2);
+  }
+
+  .smn-autocomplete > :is(.smn-input, .smn-autocomplete-list) {
+    grid-column: 1 / -1;
+  }
+
+  .smn-autocomplete > .smn-input {
+    padding-inline-end: calc(var(--_u) * 3);
+  }
+
+  .smn-autocomplete-list {
+    max-height: 20rem;
+    overflow: auto;
+  }
+
   .smn-option,
   .smn-combobox-empty {
     padding: calc((var(--_h) - 1.5em) / 2) calc(var(--_u) * 3);
@@ -68,6 +85,11 @@
 
   .smn-combobox-empty {
     color: var(--smn-color-text-muted);
+  }
+
+  .smn-option[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 
   .smn-option[data-active] {

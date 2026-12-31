@@ -4,7 +4,7 @@ import { Field, type FieldProps, useField } from "./field.tsx";
 
 export interface TextFieldProps extends Omit<ComponentPropsWithRef<"input">, "type">, FieldProps {
   /** 数は `NumberField` を使う */
-  type?: "text" | "email" | "password" | "search" | "tel" | "url";
+  type?: "text" | "color" | "email" | "password" | "search" | "tel" | "url";
 }
 
 export function TextField({

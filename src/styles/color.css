@@ -1,0 +1,190 @@
+@layer smn.components {
+  .smn-color-picker {
+    display: grid;
+    gap: calc(var(--_u) * 4);
+    width: min(16rem, 100%);
+    font: 400 var(--smn-font-size) / var(--_line) var(--smn-font-family);
+    color: var(--smn-color-text);
+  }
+
+  .smn-color-swatch {
+    appearance: none;
+    flex: none;
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    vertical-align: middle;
+    /* 透ける色は、市松模様の上に重ねて見せる */
+    background:
+      linear-gradient(var(--_color) 0 0),
+      conic-gradient(#bbb 25%, #fff 0 50%, #bbb 0 75%, #fff 0) 0 0 / 0.75rem 0.75rem;
+    border: 1px solid var(--smn-color-border-control);
+    border-radius: min(var(--smn-radius), 5px);
+    forced-color-adjust: none;
+  }
+
+  .smn-color-area,
+  .smn-color-wheel {
+    position: relative;
+    /* 色の並びは、文を書く向きと関係がない */
+    direction: ltr;
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    forced-color-adjust: none;
+  }
+
+  .smn-color-area {
+    height: 10rem;
+    background:
+      linear-gradient(transparent, #000),
+      linear-gradient(to right, #fff, transparent),
+      var(--_hue);
+    border-radius: var(--smn-radius);
+  }
+
+  /* 見えなくても、同じ場所に同じ大きさで残す。画面を触って読む人が見つけられる */
+  :is(.smn-color-area, .smn-color-wheel) > input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .smn-color-thumb {
+    position: absolute;
+    inset: var(--_y) auto auto var(--_x);
+    width: 1.5rem;
+    height: 1.5rem;
+    background: var(--_color);
+    /* どの色の上でも見えるように、白と黒を重ねる */
+    border: 2px solid #fff;
+    border-radius: 50%;
+    outline: 1px solid #000;
+    box-shadow: inset 0 0 0 1px #000;
+    box-sizing: border-box;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+
+  :is(.smn-color-area, .smn-color-wheel):has(:focus-visible) > .smn-color-thumb {
+    outline: 3px solid var(--smn-color-accent);
+    outline-offset: 2px;
+  }
+
+  .smn-color-wheel {
+    width: 12rem;
+    max-width: 100%;
+    aspect-ratio: 1;
+    margin-inline: auto;
+    background: conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+    border-radius: 50%;
+    --_ring: 15%;
+  }
+
+  .smn-color-wheel::before {
+    content: "";
+    position: absolute;
+    inset: var(--_ring);
+    background: var(--smn-color-background);
+    border-radius: 50%;
+    cursor: default;
+  }
+
+  /* 輪の中ほどに置き、中心のまわりに回す */
+  .smn-color-wheel > .smn-color-thumb {
+    --_r: calc(50% - var(--_ring) / 2);
+    --_x: calc(50% + sin(var(--_turn)) * var(--_r));
+    --_y: calc(50% - cos(var(--_turn)) * var(--_r));
+  }
+
+  .smn-color-slider > input {
+    appearance: none;
+    width: 100%;
+    height: 1.5rem;
+    margin: 0;
+    background:
+      linear-gradient(to right, var(--_ends)),
+      conic-gradient(#bbb 25%, #fff 0 50%, #bbb 0 75%, #fff 0) 0 0 / 0.75rem 0.75rem;
+    border-radius: 0.75rem;
+    direction: ltr;
+    cursor: pointer;
+    forced-color-adjust: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .smn-color-slider > input::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: transparent;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1px #000,
+      inset 0 0 0 1px #000;
+  }
+
+  .smn-color-slider > input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: transparent;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 1px #000,
+      inset 0 0 0 1px #000;
+  }
+
+  .smn-color-slider > input:focus-visible {
+    outline: 2px solid var(--smn-color-accent);
+    outline-offset: 3px;
+  }
+
+  .smn-color-picker[aria-disabled="true"] :is(.smn-color-area, .smn-color-wheel, .smn-color-slider > input) {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .smn-color-field {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: calc(var(--_u) * 2);
+  }
+
+  .smn-color-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--_u) * 2);
+  }
+
+  .smn-color-swatches > input {
+    width: max(calc(var(--_h) * 0.8), 1.5rem);
+    height: max(calc(var(--_h) * 0.8), 1.5rem);
+    cursor: pointer;
+  }
+
+  /* 選んだ色は、内側の白と外側の線の二重の輪で示す。色の上に印を重ねると、見えない色がある */
+  .smn-color-swatches > input:checked {
+    border-color: transparent;
+    outline: 2px solid var(--smn-color-text);
+    outline-offset: 2px;
+  }
+
+  .smn-color-swatches > input:focus-visible {
+    outline: 3px solid var(--smn-color-accent);
+    outline-offset: 2px;
+  }
+
+  .smn-color-swatches > input:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}

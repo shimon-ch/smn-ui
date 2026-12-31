@@ -172,6 +172,39 @@
     }
   }
 
+  .smn-input[type="color"] {
+    width: 4.5rem;
+    padding: calc(var(--_u) * 1);
+    cursor: pointer;
+  }
+
+  .smn-drop-zone {
+    padding: calc(var(--_u) * 4);
+    font: 400 var(--smn-font-size) / var(--_line) var(--smn-font-family);
+    color: var(--smn-color-text);
+    border: 1px dashed var(--smn-color-border-control);
+    border-radius: var(--_field-radius);
+  }
+
+  .smn-drop-zone[data-dropping] {
+    background: color-mix(in oklab, var(--smn-color-accent) 12%, transparent);
+    border: 2px solid var(--smn-color-accent);
+    /* 枠が太くなっても、中を動かさない */
+    padding: calc(var(--_u) * 4 - 1px);
+  }
+
+  .smn-drop-text {
+    margin-block-start: calc(var(--_u) * 2);
+    font-size: var(--_small);
+    color: var(--smn-color-text-muted);
+  }
+
+  @media (pointer: coarse) {
+    .smn-drop-text {
+      display: none;
+    }
+  }
+
   .smn-file-list {
     display: grid;
     gap: var(--_u);

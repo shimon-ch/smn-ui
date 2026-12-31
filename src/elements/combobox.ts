@@ -9,9 +9,13 @@ const ANNOUNCE_DELAY = 400;
 /** 選んだ値が変わった後に出る。候補から選ぶだけの欄(`restrict`)で使う */
 export type ComboboxChangeEvent = CustomEvent<{ readonly value: string }>;
 
+/** `inline` で、候補を選んだときに出る */
+export type OptionSelectEvent = CustomEvent<{ readonly value: string }>;
+
 declare global {
   interface HTMLElementEventMap {
     comboboxchange: ComboboxChangeEvent;
+    optionselect: OptionSelectEvent;
   }
 }
 
@@ -20,6 +24,7 @@ declare global {
  * `role=option`。あれば使うもの: 開くボタン、`input[type=hidden]`、`[data-empty]`、`role=status`。
  *
  * - `restrict`: 候補にない文字を残さない。`data-value` を `input[type=hidden]` に入れる
+ * - `inline`: 一覧を出したままにする。`popover` の代わりに `data-list` を付ける。選んでも欄の文字は変えない
  * - `nofilter`: 絞り込みを利用者に任せる
  * - `count-text`: 候補の数を読み上げる文。`{count}` を数に置き換える
  */
@@ -68,7 +73,8 @@ function define(): void {
         for (const option of this.#options()) option.id ||= crypto.randomUUID();
         this.#settled = input.value;
         this.#reflect();
-        this.#setExpanded(false);
+        this.#setExpanded(this.#isOpen);
+        if (this.#inline) this.#filter();
 
         input.addEventListener("input", this.#onInput, { signal });
         input.addEventListener("compositionend", this.#onInput, { signal });
@@ -109,7 +115,7 @@ function define(): void {
       }
 
       get #popup(): HTMLElement | null {
-        return this.querySelector<HTMLElement>("[popover]");
+        return this.querySelector<HTMLElement>("[popover], [data-list]");
       }
 
       get #button(): HTMLButtonElement | null {
@@ -117,7 +123,11 @@ function define(): void {
       }
 
       get #isOpen(): boolean {
-        return this.#popup?.matches(":popover-open") ?? false;
+        return this.#inline || (this.#popup?.matches(":popover-open") ?? false);
+      }
+
+      get #inline(): boolean {
+        return this.hasAttribute("inline");
       }
 
       get #restrict(): boolean {
@@ -178,6 +188,12 @@ function define(): void {
       }
 
       #choose(option: HTMLElement): void {
+        if (option.ariaDisabled === "true") return;
+        if (this.#inline) {
+          const value = option.dataset["value"] ?? "";
+          this.dispatchEvent(new CustomEvent("optionselect", { bubbles: true, detail: { value } }));
+          return;
+        }
         const input = this.#input;
         this.#settle(this.#label(option));
         input?.setSelectionRange(input.value.length, input.value.length);
@@ -211,6 +227,7 @@ function define(): void {
 
       #close(): void {
         this.#setActive(null);
+        if (this.#inline) return;
         if (this.#isOpen) this.#popup?.hidePopover();
         this.#setExpanded(false);
         this.#announce("");
@@ -270,6 +287,12 @@ function define(): void {
         this.#query = composing ? withoutPendingRomaji(input.value) : input.value;
         this.#setActive(null);
         const count = this.#filter();
+        if (this.#inline) {
+          // 打ってすぐ Enter で選べるように、最初の候補を選んでおく
+          const first = this.#shown().find((option) => option.ariaDisabled !== "true");
+          this.#setActive(input.value === "" ? null : (first ?? null));
+          return;
+        }
         // 自由に書ける欄では、候補がないことは誤りでない
         if (count === 0 && !(this.#restrict && this.querySelector("[data-empty]"))) this.#close();
         else this.#show();
@@ -309,14 +332,14 @@ function define(): void {
             this.#onEnter(event);
             return;
           case "Escape":
-            if (!this.#isOpen) return;
+            if (!this.#isOpen || this.#inline) return;
             // Dialog の中で、Dialog まで閉じないようにする
             event.preventDefault();
             this.#close();
             if (this.#restrict) this.#settle(this.#settled);
             return;
           case "Tab":
-            if (this.#active) this.#choose(this.#active);
+            if (this.#active && !this.#inline) this.#choose(this.#active);
         }
       };
 
@@ -358,6 +381,7 @@ function define(): void {
         }
         // 候補を選ぶ途中でフォームを送らない
         if (this.#restrict && this.#isOpen) event.preventDefault();
+        if (this.#inline) return;
         this.#commit();
         this.#close();
       }

@@ -2,6 +2,7 @@ import { afterEach, expect, test, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 import "./carousel.ts";
 import "./combobox.ts";
+import "./date-field.ts";
 import "./menu.ts";
 import "./menubar.ts";
 import "./tabs.ts";
@@ -84,4 +85,23 @@ test("smn-carousel: 右から左に書く向きでも進む", async () => {
   await userEvent.keyboard("{Enter}");
   await new Promise((resolve) => setTimeout(resolve, 300));
   expect(document.querySelector("[data-position]")?.textContent).toBe("2/2");
+});
+
+test("smn-date-field: React なしで使える", async () => {
+  document.body.innerHTML = `<form><smn-date-field invalid-text="直してください">
+    <input data-part="year" aria-label="年"><input data-part="month" aria-label="月"><input data-part="day" aria-label="日">
+    <input type="hidden" name="date"><div data-reading role="status"></div>
+  </smn-date-field></form>`;
+  const field = document.querySelector("smn-date-field");
+  const seen = vi.fn<(event: Event) => void>();
+  field?.addEventListener("datechange", seen);
+  await userEvent.fill(page.getByLabelText("年"), "R9");
+  await userEvent.fill(page.getByLabelText("月"), "2");
+  await userEvent.fill(page.getByLabelText("日"), "31");
+  document.querySelector<HTMLInputElement>("[data-part=day]")?.blur();
+  expect(document.querySelector("[data-reading]")?.textContent).toBe("直してください");
+  expect(seen).not.toHaveBeenCalled();
+  await userEvent.fill(page.getByLabelText("日"), "28");
+  expect(seen).toHaveBeenCalledOnce();
+  expect(document.querySelector<HTMLInputElement>("[name=date]")?.value).toBe("2027-02-28");
 });

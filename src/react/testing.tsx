@@ -12,12 +12,17 @@ let root: Root | null = null;
 let host: HTMLElement | null = null;
 
 /** サーバーで描画した HTML を置き、hydration する。食い違いは投げる */
-export async function mount(ui: ReactNode): Promise<HTMLElement> {
+export async function mount(
+  ui: ReactNode,
+  /** React が動き始める前の操作 */
+  early?: (container: HTMLElement) => void,
+): Promise<HTMLElement> {
   await unmount();
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   const container = document.createElement("main");
   container.innerHTML = renderToString(ui);
   document.body.append(container);
+  early?.(container);
   const errors: unknown[] = [];
   const log = console.error;
   console.error = (...values: unknown[]) => errors.push(values);

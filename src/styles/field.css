@@ -128,6 +128,19 @@
     background: var(--_hover);
   }
 
+  /* iOS は、時刻の欄を自分の幅と中央寄せで描く */
+  .smn-time {
+    display: block;
+    width: 10rem;
+    max-width: 100%;
+    line-height: calc(var(--_h) - 2px);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .smn-time::-webkit-date-and-time-value {
+    text-align: start;
+  }
+
   .smn-number-field {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;

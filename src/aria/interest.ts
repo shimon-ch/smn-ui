@@ -21,6 +21,11 @@ interface Shown {
 
 export const supportsInterest = (): boolean => "interestForElement" in HTMLButtonElement.prototype;
 
+/** 押して開いたメニューなどの上には、説明を重ねない。Esc が説明を閉じるのに使われてしまう */
+export const hasOpened = (trigger: unknown): boolean =>
+  trigger instanceof HTMLButtonElement &&
+  trigger.popoverTargetElement?.matches(":popover-open") === true;
+
 export function interest(root: Document, signal: AbortSignal): void {
   if (supportsInterest() || signal.aborted) return;
 
@@ -67,6 +72,7 @@ export function interest(root: Document, signal: AbortSignal): void {
     const target = targetOf(trigger);
     // すでに開いているものは、別の操作で開いた。横取りしない
     if (!trigger.isConnected || !target || target.matches(":popover-open")) return;
+    if (hasOpened(trigger)) return;
     hide();
     // source を渡すと、CSS の位置合わせが trigger を基準にする
     target.showPopover(trigger instanceof HTMLElement ? { source: trigger } : {});

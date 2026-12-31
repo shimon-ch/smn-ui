@@ -32,7 +32,7 @@
 | [NavigationBar](./spec/navigation-bar.md) | 検討中 | 標準 | |
 | [Breadcrumb](./spec/breadcrumb.md) | 休止 | 標準 | |
 | [Carousel](./spec/carousel.md) | 調査 | WC | |
-| DatePicker | 調査 | WC | |
+| [DatePicker](./spec/date-picker.md) | 調査 | WC | 打つ欄は WC、月の表は React |
 | [Toast](./spec/toast.md) | 調査 | WC | 出す、消すの管理は React |
 | Alert、Avatar、Badge、Card、Icon、Image、List、Skeleton、Table、Tag、Text | 調査 | 標準 | 見た目が中心 |
 
@@ -47,7 +47,9 @@ Flex は作らない。CSS の `display: flex` そのもので、部品にして
 | Meter、ProgressBar、ProgressList | 標準 | `<meter>`、`<progress>` |
 | ListBox、GridList、TagGroup、TokenField | WC | |
 | ToggleButtonGroup | WC | |
-| Calendar、RangeCalendar、DateField、DateRangePicker、TimeField | WC | |
+| [Calendar、RangeCalendar](./spec/date-picker.md) | React | どの日を並べ、選べるかが、アプリの状態で決まる |
+| [DateField、DateRangePicker](./spec/date-picker.md) | WC | |
+| [TimeField](./spec/time-field.md) | 標準 | `<input type="time">` |
 | Tree、NavigationTree | WC | |
 | Sheet | 標準 | `<dialog>` |
 | DropZone | WC | |

@@ -1,0 +1,212 @@
+@layer smn.components {
+  .smn-date-parts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--_u) * 2);
+  }
+
+  .smn-date-part {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--_u);
+    white-space: nowrap;
+  }
+
+  .smn-date-part > .smn-input {
+    width: calc(2.5em + var(--_u) * 5);
+    padding-inline: calc(var(--_u) * 2);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 「令和9」も打てる幅 */
+  .smn-date-part > [data-part="year"] {
+    width: calc(4em + var(--_u) * 5);
+  }
+
+  /* 読めた日付が出ても、下のものを動かさない */
+  .smn-date-reading {
+    min-height: 1.6lh;
+    padding-block-start: var(--_u);
+    font-size: var(--_small);
+    line-height: 1.6;
+    color: var(--smn-color-text-muted);
+  }
+
+  .smn-date-reading[data-problem] {
+    color: var(--smn-color-danger);
+  }
+
+  .smn-date-range {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--_u) * 2) calc(var(--_u) * 6);
+  }
+
+  .smn-date-range-label {
+    font-size: var(--_small);
+  }
+
+  .smn-popover.smn-calendar-popover {
+    width: 19rem;
+    padding: calc(var(--_u) * 2);
+  }
+
+  .smn-calendar {
+    display: grid;
+    gap: calc(var(--_u) * 2);
+    width: 100%;
+    max-width: 24rem;
+    min-width: 0;
+    font: 400 var(--smn-font-size) / 1.5 var(--smn-font-family);
+    color: var(--smn-color-text);
+  }
+
+  .smn-calendar[data-pending] {
+    visibility: hidden;
+  }
+
+  /* 年は和暦を添えると長い。月とは別の行に置く */
+  .smn-calendar-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--_u);
+  }
+
+  .smn-calendar-header > .smn-select:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .smn-calendar-header select {
+    padding-inline: calc(var(--_u) * 2) calc(var(--_u) * 3 + 1.25rem);
+  }
+
+  .smn-calendar-header > .smn-select::after {
+    inset-inline-end: calc(var(--_u) * 1.5);
+  }
+
+  .smn-calendar-header [aria-disabled="true"] {
+    color: var(--smn-color-text-muted);
+    background: none;
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .smn-calendar table {
+    width: 100%;
+    /* 月によって週の数が違っても、高さを変えない */
+    height: calc(var(--_h) * 7);
+    margin: 0;
+    table-layout: fixed;
+    border-spacing: 0;
+  }
+
+  .smn-calendar :is(th, td) {
+    height: var(--_h);
+    padding: 0;
+    text-align: center;
+    border: 0;
+  }
+
+  .smn-calendar tbody {
+    vertical-align: top;
+  }
+
+  .smn-calendar th {
+    font-size: var(--_small);
+    font-weight: 400;
+    color: var(--smn-color-text-muted);
+  }
+
+  .smn-calendar td[data-between] {
+    background: var(--_hover);
+  }
+
+  .smn-calendar-day {
+    display: grid;
+    place-content: center;
+    position: relative;
+    width: 100%;
+    height: var(--_h);
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: var(--smn-radius);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (hover: hover) {
+    .smn-calendar-day:hover {
+      background: var(--_hover);
+    }
+  }
+
+  .smn-calendar-day:active {
+    background: var(--_press);
+  }
+
+  .smn-calendar-day:focus-visible {
+    outline: 2px solid var(--smn-color-accent);
+    outline-offset: 1px;
+    z-index: 1;
+  }
+
+  .smn-calendar-day[data-today] {
+    font-weight: 700;
+  }
+
+  .smn-calendar-day[data-today]::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 0.3em;
+    inset-inline: calc(50% - 0.6em);
+    height: 2px;
+    background: currentColor;
+  }
+
+  .smn-calendar-day[aria-disabled="true"] {
+    color: var(--smn-color-text-muted);
+    text-decoration: line-through;
+    background: none;
+    cursor: not-allowed;
+  }
+
+  .smn-calendar-day[data-selected] {
+    font-weight: 600;
+    color: var(--_on-accent);
+    background: var(--smn-color-accent);
+  }
+
+  .smn-calendar-footer {
+    min-height: 1.6lh;
+    font-size: var(--_small);
+    text-align: center;
+    color: var(--smn-color-text-muted);
+  }
+
+  @media (forced-colors: active) {
+    .smn-calendar td[data-between] {
+      background: Canvas;
+      border-block: 1px solid Highlight;
+    }
+
+    .smn-calendar-day[data-selected] {
+      forced-color-adjust: none;
+      color: HighlightText;
+      background: Highlight;
+    }
+
+    .smn-calendar-day[aria-disabled="true"] {
+      color: GrayText;
+    }
+  }
+}

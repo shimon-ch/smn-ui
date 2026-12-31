@@ -62,6 +62,7 @@ export default defineConfig({
             "./carousel.ts",
             "./combobox.ts",
             "./toast-region.ts",
+            "./date-field.ts",
             "./menu.ts",
             "./menubar.ts",
             "./tabs.ts",

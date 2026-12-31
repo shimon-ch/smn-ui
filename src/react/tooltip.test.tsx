@@ -96,6 +96,11 @@ describe("Tooltip", () => {
     );
     await userEvent.click(page.getByRole("button", { name: "絞り込み" }));
     expect(isOpen(get(HTMLElement, ".smn-popover"))).toBe(true);
+    // 乗せたままでも、開いたものの上に説明を重ねない
+    await new Promise((done) => setTimeout(done, 400));
+    expect(isOpen(get(HTMLElement, ".smn-tooltip"))).toBe(false);
+    await userEvent.keyboard("{Escape}");
+    expect(isOpen(get(HTMLElement, ".smn-popover"))).toBe(false);
   });
 });
 

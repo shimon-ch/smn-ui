@@ -14,6 +14,9 @@ import {
   Button,
   Checkbox,
   Combobox,
+  DateField,
+  DatePicker,
+  DateRangePicker,
   Dialog,
   DialogClose,
   DialogTrigger,
@@ -44,6 +47,7 @@ import {
   Tabs,
   TextArea,
   TextField,
+  TimeField,
   ToggleButton,
   Toolbar,
   Tooltip,
@@ -485,6 +489,28 @@ function Page() {
                 { label: "公園", reading: "こうえん" },
               ]}
             />
+          </div>
+        </Section>
+
+        <Section title="DatePicker、DateField、DateRangePicker、TimeField">
+          <div className="stack">
+            <DatePicker
+              description={worst ? LONG : "土曜日と日曜日は休みです"}
+              isDateUnavailable={(date) => [0, 6].includes(new Date(date).getUTCDay())}
+              label={worst ? LONG : "利用日"}
+              name="date"
+              required
+            />
+            <DateRangePicker
+              defaultValue={{ start: "2027-01-12", end: "2027-01-15" }}
+              label="滞在する日"
+            />
+            <DateField
+              autoComplete="bday"
+              description="例: 1990年4月10日。平成2年と打っても読み取ります"
+              label="生年月日"
+            />
+            <TimeField label="開始時刻" />
           </div>
         </Section>
 

@@ -1,0 +1,8 @@
+name: smn-ui
+version: 1.0.0
+targets:
+  - claude
+dependencies:
+  apm:
+    - git: emilkowalski/skills
+      skills: ["*"]

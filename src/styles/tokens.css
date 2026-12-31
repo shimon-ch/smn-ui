@@ -20,6 +20,7 @@
     --smn-color-accent: light-dark(#1f62d0, #8ab4f8);
     --smn-color-danger: light-dark(#c62828, #ff9b93);
     --smn-color-success: light-dark(#1b7a3d, #7bd197);
+    --smn-color-warning: light-dark(#8a5300, #f0b866);
 
     /* 文字 */
     --smn-font-family:

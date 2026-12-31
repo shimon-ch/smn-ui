@@ -72,3 +72,26 @@ body {
   background: color-mix(in oklab, var(--smn-color-text) 7%, transparent);
   border-radius: var(--smn-radius);
 }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+}
+
+.photo {
+  width: 100%;
+  background: color-mix(in oklab, var(--smn-color-text) 10%, transparent);
+  border-radius: var(--smn-radius);
+}
+
+.after {
+  margin-block-start: 1.5rem;
+}
+
+.person {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}

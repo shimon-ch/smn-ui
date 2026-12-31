@@ -2,6 +2,7 @@
 @import "./tokens.css";
 @import "./base.css";
 @import "./button.css";
+@import "./display.css";
 @import "./choice.css";
 @import "./date.css";
 @import "./dialog.css";
@@ -12,6 +13,8 @@
 @import "./carousel.css";
 @import "./combobox.css";
 @import "./navigation.css";
+@import "./progress.css";
 @import "./slider.css";
+@import "./table.css";
 @import "./tabs.css";
 @import "./toast.css";

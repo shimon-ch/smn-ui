@@ -30,6 +30,7 @@ smn-ui は、癖のない標準の見た目を渡す。自分のサービスの�
 | `--smn-color-accent` | 主のボタン、選択中、フォーカスの輪 | 地と 4.5:1 以上(文字にも使うため) |
 | `--smn-color-danger` | 誤り、取り消せない操作 | 地と 4.5:1 以上。意味を変えない |
 | `--smn-color-success` | 済んだこと | 地と 4.5:1 以上。意味を変えない |
+| `--smn-color-warning` | 気をつけること | 地と 4.5:1 以上。意味を変えない |
 
 `accent` と `danger` の上に載る文字は、[`contrast-color()`](https://developer.mozilla.org/docs/Web/CSS/color_value/contrast-color) が黒か白を選ぶ。自分で決めるときだけ `--smn-color-on-accent`、`--smn-color-on-danger` を書く。
 

@@ -34,7 +34,14 @@
 | [Carousel](./spec/carousel.md) | 調査 | WC | |
 | [DatePicker](./spec/date-picker.md) | 調査 | WC | 打つ欄は WC、月の表は React |
 | [Toast](./spec/toast.md) | 調査 | WC | 出す、消すの管理は React |
-| Alert、Avatar、Badge、Card、Icon、Image、List、Skeleton、Table、Tag、Text | 調査 | 標準 | 見た目が中心 |
+| [Alert](./spec/alert.md) | 調査 | 標準 | |
+| [Avatar](./spec/avatar.md) | 調査 | 標準 | |
+| [Badge、Tag](./spec/badge.md) | 調査 | 標準 | 選べる札は TagGroup |
+| [Card](./spec/card.md) | 調査 | 標準 | |
+| [Icon、Image](./spec/image.md) | 調査 | 標準 | アイコンの絵は持たない |
+| [Skeleton](./spec/skeleton.md) | 調査 | 標準 | |
+| [Table](./spec/table.md) | 草案 | 標準 | 読むための表。セルを移る表にはしない |
+| [Text、List](./spec/text.md) | 調査 | 標準 | |
 
 Flex は作らない。CSS の `display: flex` そのもので、部品にして足せるものがないため。
 
@@ -42,9 +49,10 @@ Flex は作らない。CSS の `display: flex` そのもので、部品にして
 
 | 部品 | 層 | 補足 |
 |---|---|---|
-| Link、Label、FieldError、Form、Group、Heading、Keyboard、Separator | 標準 | |
-| [TextArea](./spec/text-field.md)、SearchField | 標準 | |
-| Meter、ProgressBar、ProgressList | 標準 | `<meter>`、`<progress>` |
+| [Link、Heading、Keyboard、Separator](./spec/text.md) | 標準 | |
+| [Form、Label、FieldError、Group](./spec/form.md) | 標準 | |
+| [TextArea](./spec/text-field.md)、[SearchField](./spec/search-field.md) | 標準 | |
+| [Meter、ProgressBar、ProgressList](./spec/progress.md) | 標準 | `<meter>`、`<progress>` |
 | ListBox、GridList、TagGroup、TokenField | WC | |
 | ToggleButtonGroup | WC | |
 | [Calendar、RangeCalendar](./spec/date-picker.md) | React | どの日を並べ、選べるかが、アプリの状態で決まる |

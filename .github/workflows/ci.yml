@@ -11,7 +11,15 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
+    # ブラウザと、その動作に要るものが入っている。都度入れると、配布元が遅いときに終わらない。
+    # 版は pnpm-workspace.yaml の playwright と揃える。違うと、ブラウザが見つからずに落ちる
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --init --ipc=host
+    env:
+      # GitHub が決める HOME は持ち主が違い、Firefox が起動しない
+      HOME: /root
     steps:
       - uses: actions/checkout@v7
       - uses: voidzero-dev/setup-vp@v1.23.1
@@ -20,5 +28,4 @@ jobs:
           cache: true
           run-install: false
       - run: vp install --frozen-lockfile
-      - run: vp exec playwright install --with-deps --only-shell
       - run: vp run ready

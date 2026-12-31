@@ -1,0 +1,132 @@
+@layer smn.components {
+  .smn-table-scroll {
+    max-width: 100%;
+    overflow: auto;
+    overscroll-behavior-x: contain;
+    border-radius: 2px;
+  }
+
+  .smn-table-scroll:focus-visible {
+    outline: 2px solid var(--smn-color-accent);
+    outline-offset: 2px;
+  }
+
+  .smn-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font: 400 var(--smn-font-size) / 1.6 var(--smn-font-family);
+    color: var(--smn-color-text);
+  }
+
+  .smn-table > caption {
+    padding-block-end: calc(var(--_u) * 2);
+    font-weight: 600;
+    text-align: start;
+  }
+
+  .smn-table :is(th, td) {
+    min-width: 4em;
+    padding: calc(var(--_u) * 2.5) calc(var(--_u) * 3);
+    text-align: start;
+    vertical-align: baseline;
+    border-block-end: 1px solid var(--smn-color-border);
+  }
+
+  .smn-table :is(th, td)[data-align="end"] {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .smn-table th {
+    font-weight: 600;
+  }
+
+  .smn-table > tbody th {
+    min-width: 8em;
+  }
+
+  .smn-table > thead th {
+    font-size: var(--_small);
+    white-space: nowrap;
+    color: var(--smn-color-text-muted);
+    border-block-end-color: var(--smn-color-border-control);
+  }
+
+  .smn-table[data-sticky] > thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background: var(--smn-color-background);
+  }
+
+  .smn-table > tbody > tr:has(input:checked) {
+    background: var(--_hover);
+  }
+
+  .smn-table .smn-sort-header {
+    padding: 0;
+  }
+
+  .smn-sort-header > button {
+    display: flex;
+    align-items: center;
+    gap: var(--_u);
+    width: 100%;
+    min-height: max(1.5rem, 100%);
+    margin: 0;
+    padding: calc(var(--_u) * 2.5) calc(var(--_u) * 3);
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    background: none;
+    border: 0;
+    border-radius: var(--smn-radius);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .smn-sort-header[data-align="end"] > button {
+    justify-content: end;
+  }
+
+  .smn-sort-header > button::after {
+    content: "";
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 10l4-4 4 4M8 14l4 4 4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .smn-sort-header[aria-sort] > button {
+    color: var(--smn-color-text);
+  }
+
+  .smn-sort-header[aria-sort] > button::after {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E");
+  }
+
+  .smn-sort-header[aria-sort="descending"] > button::after {
+    rotate: 180deg;
+  }
+
+  .smn-sort-header > button:focus-visible {
+    outline: 2px solid var(--smn-color-accent);
+    outline-offset: -2px;
+  }
+
+  @media (hover: hover) {
+    .smn-sort-header > button:hover {
+      background: var(--_hover);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .smn-sort-header > button::after {
+      forced-color-adjust: none;
+      background: ButtonText;
+    }
+  }
+}

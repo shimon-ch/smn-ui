@@ -15,14 +15,14 @@ let host: HTMLElement | null = null;
 export async function mount(
   ui: ReactNode,
   /** React が動き始める前の操作 */
-  early?: (container: HTMLElement) => void,
+  early?: (container: HTMLElement) => void | Promise<void>,
 ): Promise<HTMLElement> {
   await unmount();
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   const container = document.createElement("main");
   container.innerHTML = renderToString(ui);
   document.body.append(container);
-  early?.(container);
+  await early?.(container);
   const errors: unknown[] = [];
   const log = console.error;
   console.error = (...values: unknown[]) => errors.push(values);

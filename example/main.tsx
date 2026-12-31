@@ -2,18 +2,19 @@ import { type ReactNode, StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Accordion,
+  Alert,
+  Avatar,
+  Badge,
   Breadcrumb,
   BreadcrumbItem,
+  Button,
+  Card,
+  CardLink,
   Carousel,
   CarouselSlide,
-  createToastQueue,
-  NavigationBar,
-  NavigationGroup,
-  NavigationItem,
-  ToastRegion,
-  Button,
   Checkbox,
   Combobox,
+  createToastQueue,
   DateField,
   DatePicker,
   DateRangePicker,
@@ -23,7 +24,13 @@ import {
   Disclosure,
   FileField,
   FilterableSelect,
+  Form,
+  Group,
+  Heading,
   IconButton,
+  Keyboard,
+  Link,
+  List,
   Menu,
   MenuBar,
   MenuCheckboxItem,
@@ -32,22 +39,39 @@ import {
   MenuRadioItem,
   MenuSeparator,
   MenuTrigger,
+  Meter,
+  NavigationBar,
+  NavigationGroup,
+  NavigationItem,
   NumberField,
   Popover,
   PopoverTrigger,
+  ProgressBar,
+  ProgressList,
   Radio,
   RadioGroup,
+  SearchField,
   Select,
+  Separator,
+  Skeleton,
+  SkeletonBlock,
+  SkeletonText,
   Slider,
+  SortHeader,
   Submenu,
   Switch,
   Tab,
+  type SortDirection,
+  Table,
   TabList,
   TabPanel,
   Tabs,
+  Tag,
+  Text,
   TextArea,
   TextField,
   TimeField,
+  ToastRegion,
   ToggleButton,
   Toolbar,
   Tooltip,
@@ -95,6 +119,105 @@ const WORKS = ["七五三", "成人式", "家族写真", "証明写真"];
 const GUESTS = ["父", "母", "子ども"];
 const WORST =
   "https://example.com/reservations/2027/01/very-long-unbreakable-path-segment-0123456789";
+
+function Loading() {
+  const [loading, setLoading] = useState(true);
+  return (
+    <div className="stack">
+      <Group aria-label="読み込みの見本">
+        <Button onClick={() => setLoading(!loading)}>読み込み中を切り替える</Button>
+      </Group>
+      <Skeleton
+        loading={loading}
+        placeholder={
+          <div className="person">
+            <SkeletonBlock style={{ width: 40, height: 40, borderRadius: "50%" }} />
+            <SkeletonText lines={2} />
+          </div>
+        }
+      >
+        <div className="person">
+          <Avatar decorative name="高橋 結衣" />
+          <div>
+            高橋 結衣
+            <br />
+            七五三、4名
+          </div>
+        </div>
+      </Skeleton>
+    </div>
+  );
+}
+
+function SignUp() {
+  const [failed, setFailed] = useState(false);
+  return (
+    <Form
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        setFailed(new FormData(event.currentTarget).get("tel") === "");
+      }}
+    >
+      <SearchField label="お客様を探す" />
+      <TextField
+        error={failed ? "電話番号を入れてください" : undefined}
+        label="電話番号"
+        name="tel"
+        required
+        type="tel"
+      />
+      <Button type="submit" variant="main">
+        送る
+      </Button>
+    </Form>
+  );
+}
+
+const BOOKINGS = [
+  { time: "10:00", name: "高橋 結衣", kind: "七五三", price: 33_000 },
+  { time: "11:30", name: "田中 健", kind: "証明写真", price: 4_400 },
+  { time: "14:00", name: "佐藤 葵", kind: "家族写真", price: 22_000 },
+];
+
+function Bookings({ worst }: { worst: boolean }) {
+  const [sort, setSort] = useState<{ key: "time" | "price"; direction: SortDirection }>({
+    key: "time",
+    direction: "ascending",
+  });
+  const rows = BOOKINGS.toSorted((a, b) => {
+    const order = a[sort.key] < b[sort.key] ? -1 : 1;
+    return sort.direction === "ascending" ? order : -order;
+  });
+  const header = (key: "time" | "price") => ({
+    direction: sort.key === key ? sort.direction : undefined,
+    onSort: (direction: SortDirection) => setSort({ key, direction }),
+  });
+  return (
+    <Table caption="今日の予約">
+      <thead>
+        <tr>
+          <SortHeader {...header("time")}>時刻</SortHeader>
+          <th scope="col">お客様</th>
+          <th scope="col">撮影</th>
+          <SortHeader data-align="end" {...header("price")}>
+            料金
+          </SortHeader>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(({ time, name, kind, price }) => (
+          <tr key={time}>
+            <td>{time}</td>
+            <th scope="row">{worst ? LONG : name}</th>
+            <td>{kind}</td>
+            <td data-align="end">{price.toLocaleString("ja-JP")}円</td>
+          </tr>
+        ))}
+      </tbody>
+    </Table>
+  );
+}
 
 function Page() {
   const [brand, setBrand] = useState("standard");
@@ -512,6 +635,98 @@ function Page() {
             />
             <TimeField label="開始時刻" />
           </div>
+        </Section>
+
+        <Section title="Alert、Badge、Tag、Avatar">
+          <div className="stack">
+            <Alert title={worst ? LONG : "1月13日は臨時休業です"}>
+              {worst ? WORST : "予約のある方には、こちらから連絡します。"}
+            </Alert>
+            <Alert tone="success">控えを送りました</Alert>
+            <Alert title="残り1枠です" tone="warning">
+              お早めに予約してください。
+            </Alert>
+            <Alert title="予約できませんでした" tone="danger">
+              通信が切れました。もう一度送ってください。
+            </Alert>
+            <div className="line">
+              <Badge>{worst ? LONG : "3件"}</Badge>
+              <Badge tone="info">新着</Badge>
+              <Badge tone="success">確認済み</Badge>
+              <Badge tone="warning">確認待ち</Badge>
+              <Badge tone="danger">取り消し</Badge>
+              <Tag>{worst ? WORST : "家族写真"}</Tag>
+              <Tag>3歳</Tag>
+            </div>
+            <div className="line">
+              <Avatar name="高橋 結衣" size="small" />
+              <Avatar name="田中 健" />
+              <Avatar name="Jessica" />
+              <Avatar name="佐藤 葵" size="large" src="/none.png" />
+            </div>
+          </div>
+        </Section>
+
+        <Section title="Card、Text、Heading、Link、List">
+          <div className="cards">
+            {WORKS.slice(0, 3).map((work, index) => (
+              <Card key={work}>
+                <svg aria-hidden="true" className="photo" viewBox="0 0 3 2" />
+                <Heading level={3}>
+                  <CardLink href="#top">{worst ? LONG : work}</CardLink>
+                </Heading>
+                <Text muted size="small">
+                  {worst ? WORST : "60分、データ10枚"}
+                </Text>
+                {index === 0 && <Button>候補に入れる</Button>}
+              </Card>
+            ))}
+          </div>
+          <div className="stack after">
+            <Text>
+              前日の18時まで、無料で取り消せます。くわしくは
+              <Link href="https://example.com" target="_blank">
+                利用規約
+              </Link>
+              をご覧ください。<Keyboard>Ctrl</Keyboard> と <Keyboard>K</Keyboard> で検索できます。
+            </Text>
+            <Separator />
+            <List>
+              <li>{worst ? LONG : "着物を2着まで選べます"}</li>
+              <li>着付けは30分かかります</li>
+            </List>
+            <List ordered>
+              <li>日にちを選ぶ</li>
+              <li>お客様の名前を入れる</li>
+            </List>
+          </div>
+        </Section>
+
+        <Section title="Table">
+          <Bookings worst={worst} />
+        </Section>
+
+        <Section title="ProgressBar、Meter、ProgressList、Skeleton">
+          <div className="stack">
+            <ProgressBar label={worst ? LONG : "写真を送る"} value={42} />
+            <ProgressBar label="準備しています" />
+            <Meter high={80} label="今日の枠" low={50} max={100} optimum={0} value={88} />
+            <Meter label="保存した写真" max={8} value={3} valueText="8枚中3枚" />
+            <ProgressList
+              aria-label="予約の手順"
+              current="who"
+              steps={[
+                { value: "when", label: worst ? LONG : "日にち" },
+                { value: "who", label: "お客様" },
+                { value: "check", label: "確認" },
+              ]}
+            />
+            <Loading />
+          </div>
+        </Section>
+
+        <Section title="Form、SearchField">
+          <SignUp />
         </Section>
 
         <Section title="Slider、FileField">

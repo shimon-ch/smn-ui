@@ -43,3 +43,33 @@ export {
   type TextFieldProps,
 } from "./react/text-field.tsx";
 export { ToggleButton, type ToggleButtonProps } from "./react/toggle-button.tsx";
+export { FileField, type FileFieldProps } from "./react/file-field.tsx";
+export {
+  Menu,
+  MenuCheckboxItem,
+  MenuGroup,
+  MenuItem,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
+  type MenuCheckboxItemProps,
+  type MenuGroupProps,
+  type MenuItemProps,
+  type MenuProps,
+  type MenuRadioGroupProps,
+  type MenuRadioItemProps,
+  type MenuTriggerProps,
+} from "./react/menu.tsx";
+export { Slider, type SliderProps } from "./react/slider.tsx";
+export {
+  Tab,
+  TabList,
+  TabPanel,
+  Tabs,
+  type TabListProps,
+  type TabPanelProps,
+  type TabProps,
+  type TabsProps,
+} from "./react/tabs.tsx";
+export { Toolbar, type ToolbarProps } from "./react/toolbar.tsx";

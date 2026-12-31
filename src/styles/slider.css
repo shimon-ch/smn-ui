@@ -1,0 +1,110 @@
+@layer smn.components {
+  .smn-slider {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: calc(var(--_u) * 3);
+  }
+
+  .smn-slider > output {
+    min-width: 3ch;
+    text-align: end;
+    /* 値が変わっても、つまみの場所がずれないようにする */
+    font-variant-numeric: tabular-nums;
+  }
+
+  .smn-slider > input {
+    appearance: none;
+    width: 100%;
+    min-width: 0;
+    height: var(--_h);
+    margin: 0;
+    background: none;
+    /* つまみから左に伸ばした帯を、端で切る。縦は、つまみの輪を切らない */
+    overflow: clip visible;
+    border-radius: var(--_field-radius);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    --_thumb: 1.25rem;
+    --_track: 0.375rem;
+    --_fill: var(--smn-color-accent);
+    --_rail: var(--smn-color-border-control);
+  }
+
+  @media (pointer: coarse) {
+    .smn-slider > input {
+      --_thumb: 1.5rem;
+    }
+  }
+
+  .smn-slider > input:focus-visible {
+    outline: 2px solid var(--smn-color-accent);
+    outline-offset: 2px;
+  }
+
+  /* 知らない擬似要素があると、並べた指定がすべて捨てられる。ブラウザごとに分けて書く */
+  .smn-slider > input::-webkit-slider-runnable-track {
+    height: var(--_track);
+    background: linear-gradient(var(--_rail) 0 0) center / 100% 2px no-repeat;
+  }
+
+  .smn-slider > input::-moz-range-track {
+    height: 2px;
+    background: var(--_rail);
+  }
+
+  .smn-slider > input::-moz-range-progress {
+    height: var(--_track);
+    background: var(--_fill);
+  }
+
+  .smn-slider > input::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--_thumb);
+    height: var(--_thumb);
+    margin-block-start: calc((var(--_track) - var(--_thumb)) / 2);
+    background: var(--_fill);
+    border-radius: 50%;
+    /* 今の値までの帯。JavaScript を使わずに、つまみの左へ伸ばす */
+    border-image: linear-gradient(var(--_fill) 0 0) fill 0 /
+      calc((var(--_thumb) - var(--_track)) / 2) 0 / 0 0 0 100vw;
+  }
+
+  .smn-slider > input:dir(rtl)::-webkit-slider-thumb {
+    border-image-outset: 0 100vw 0 0;
+  }
+
+  .smn-slider > input::-moz-range-thumb {
+    width: var(--_thumb);
+    height: var(--_thumb);
+    background: var(--_fill);
+    border: 0;
+    border-radius: 50%;
+  }
+
+  .smn-slider > input:disabled {
+    cursor: not-allowed;
+    --_fill: var(--smn-color-text-muted);
+  }
+
+  .smn-field:has(input[type="range"]:disabled) {
+    color: var(--smn-color-text-muted);
+  }
+
+  @media (forced-colors: active) {
+    .smn-slider > input {
+      forced-color-adjust: none;
+      --_fill: Highlight;
+      --_rail: CanvasText;
+    }
+
+    .smn-slider > input:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .smn-slider > input:disabled {
+      --_fill: GrayText;
+      --_rail: GrayText;
+    }
+  }
+}

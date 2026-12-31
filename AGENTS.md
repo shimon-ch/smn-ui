@@ -45,7 +45,8 @@ import "@shimon-ch/smn-ui/styles.css";
 
 - **Shadow DOM は使わない。** ラベルの参照、フォームへの参加、スタイルの上書きを、標準のまま働かせるため
 - **子要素を作らず、動かさず、消さない。** DOM の構造は React が持つ。Web Component が変えるのは、自分が受け持つ属性だけにする
-- **React の部品では、hydration の後に動き始める。** 先に属性を書き換えると、サーバーで描画した HTML と食い違い、React がエラーを出す。要素は `start()` を持ち、React の部品は effect から呼ぶ。単独で使うときは、接続されたときに自分で始める。属性を書き換えない要素には `start()` は要らない(例: Tooltip)
+- **React の部品では、hydration の後に動き始める。** 先に属性を書き換えると、サーバーで描画した HTML と食い違い、React がエラーを出す。要素は `start()` を持ち、React の部品は effect から呼ぶ。単独で使うときは、接続されたときに自分で始める。属性を書き換えない要素には `start()` は要らない(例: Tooltip)。`defer` 属性が付いていれば、接続されても `start()` を待つ
+- 自前のイベントは、React の部品では effect の `addEventListener` で受ける。JSX の `on…` は、サーバーで描いた要素に付かない
 - **最初の属性は React が出力する。** `role` や `aria-selected` は、サーバーの HTML に含める。計算は `aria` の関数 1 つに置き、React と Web Component の両方がそれを使う
 - **始めた後の属性は Web Component が持つ。** React の部品は、同じ属性を後から書き換えない。外から変えるときは、要素の公開した属性かメソッドを使う
 - **変化はイベントで知らせる。** 取り消せる変化は、起こる前に `cancelable` なイベントを出す。制御された値は、React がイベントを受けて決める

@@ -39,7 +39,13 @@ export async function unmount(): Promise<void> {
 
 export async function violations(target: HTMLElement): Promise<string[]> {
   // 色が変わる途中を測ると、実際には出ない組み合わせを数える
-  await Promise.all(document.getAnimations().map((animation) => animation.finished));
+  await Promise.all(
+    document
+      .getAnimations()
+      // スクロールで進むものは終わらない
+      .filter((animation) => animation.timeline instanceof DocumentTimeline)
+      .map((animation) => animation.finished),
+  );
   const result = await axe.run(target);
   return result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" ")}`);
 }

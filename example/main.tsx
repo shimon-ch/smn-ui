@@ -8,17 +8,31 @@ import {
   DialogClose,
   DialogTrigger,
   Disclosure,
+  FileField,
   IconButton,
+  Menu,
+  MenuCheckboxItem,
+  MenuItem,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
   NumberField,
   Popover,
   PopoverTrigger,
   Radio,
   RadioGroup,
   Select,
+  Slider,
   Switch,
+  Tab,
+  TabList,
+  TabPanel,
+  Tabs,
   TextArea,
   TextField,
   ToggleButton,
+  Toolbar,
   Tooltip,
   TooltipTrigger,
 } from "../src/index.ts";
@@ -275,6 +289,73 @@ function Page() {
                 <TextField defaultValue="高橋 結衣" label="お名前" />
               </Dialog>
             </DialogTrigger>
+          </div>
+        </Section>
+
+        <Section title="Tabs">
+          <Tabs defaultValue="today">
+            <TabList aria-label="予約の一覧">
+              <Tab value="today">今日</Tab>
+              <Tab value="tomorrow">明日</Tab>
+              <Tab value="wait">{worst ? LONG : "確認待ち"}</Tab>
+              <Tab disabled value="past">
+                過去
+              </Tab>
+              <Tab value="all">すべて</Tab>
+            </TabList>
+            <TabPanel value="today">10:00 高橋 結衣さん、七五三</TabPanel>
+            <TabPanel value="tomorrow">予約はありません</TabPanel>
+            <TabPanel value="wait">
+              <Button>確認済みにする</Button>
+            </TabPanel>
+            <TabPanel value="past">なし</TabPanel>
+            <TabPanel value="all">{worst ? WORST : "4件あります"}</TabPanel>
+          </Tabs>
+        </Section>
+
+        <Section title="Toolbar、Menu">
+          <Toolbar aria-label="予約の操作">
+            <IconButton label="予約を足す">
+              <Icon d="M12 5v14M5 12h14" />
+            </IconButton>
+            <ToggleButton>確認待ちだけ</ToggleButton>
+            <Button>印刷する</Button>
+            <MenuTrigger>
+              <Button>{worst ? LONG : "ほかの操作"}</Button>
+              <Menu>
+                <MenuItem>{worst ? WORST : "内容を変更する"}</MenuItem>
+                <MenuItem disabled>控えを送る</MenuItem>
+                <MenuSeparator />
+                <MenuCheckboxItem defaultChecked>済んだ予約も出す</MenuCheckboxItem>
+                <MenuRadioGroup defaultValue="time" label="並び順">
+                  <MenuRadioItem value="time">時刻</MenuRadioItem>
+                  <MenuRadioItem value="name">名前</MenuRadioItem>
+                </MenuRadioGroup>
+                <MenuSeparator />
+                <MenuItem variant="danger">予約を取り消す</MenuItem>
+              </Menu>
+            </MenuTrigger>
+          </Toolbar>
+        </Section>
+
+        <Section title="Slider、FileField">
+          <div className="stack narrow">
+            <Slider
+              defaultValue={60}
+              description="10分ずつ変えられます"
+              formatValue={(value) => (worst ? `${value * 1e7}分` : `${value}分`)}
+              label="撮影の長さ"
+              max={120}
+              min={10}
+              step={10}
+            />
+            <Slider defaultValue={30} disabled label="明るさ" />
+            <FileField
+              accept="image/png,image/jpeg"
+              description="JPEG か PNG。10枚まで"
+              label={worst ? LONG : "参考の写真"}
+              multiple
+            />
           </div>
         </Section>
 

@@ -1,0 +1,156 @@
+@layer smn.components {
+  .smn-tabs {
+    display: block;
+    min-width: 0;
+    font: 400 var(--smn-font-size) / var(--_line) var(--smn-font-family);
+    color: var(--smn-color-text);
+  }
+
+  /* 入りきらないときは横に送る。折り返すと、並びと選んだ場所が分かりにくい */
+  .smn-tab-list {
+    display: flex;
+    overflow: auto hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    scroll-padding-inline: calc(var(--_u) * 12);
+    background: linear-gradient(var(--smn-color-border) 0 0) bottom / 100% 1px no-repeat;
+  }
+
+  .smn-tab {
+    position: relative;
+    flex: none;
+    min-height: var(--_h);
+    margin: 0;
+    padding: calc(var(--_u) * 1.5) calc(var(--_u) * 4);
+    font: 600 var(--smn-font-size) / 1.4 var(--smn-font-family);
+    color: var(--smn-color-text-muted);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (hover: hover) {
+    .smn-tab:enabled:hover {
+      color: var(--smn-color-text);
+    }
+  }
+
+  .smn-tab[aria-selected="true"] {
+    color: var(--smn-color-text);
+  }
+
+  /* border で描く。背景と影は、強制カラーモードで消える */
+  .smn-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    border-block-end: 3px solid var(--smn-color-accent);
+  }
+
+  .smn-tab:focus-visible {
+    outline: 2px solid var(--smn-color-accent);
+    outline-offset: -2px;
+    border-radius: var(--smn-radius);
+  }
+
+  .smn-tab:disabled {
+    color: var(--smn-color-text-muted);
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .smn-tab-panel {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .smn-tab-panel:focus-visible {
+    outline: 2px solid var(--smn-color-accent);
+    outline-offset: 2px;
+    border-radius: var(--smn-radius);
+  }
+
+  .smn-tab-content {
+    padding-block: calc(var(--_u) * 4);
+  }
+
+  /* 続きがある端を薄くする */
+  @supports (animation-timeline: scroll()) {
+    .smn-tab-list {
+      --_edge: calc(var(--_u) * 8);
+      mask:
+        linear-gradient(#000 0 0) no-clip subtract,
+        linear-gradient(to right, #000, transparent) 0 0 / var(--smn-_fade-left) 100% no-repeat
+          no-clip,
+        linear-gradient(to left, #000, transparent) 100% 0 / var(--smn-_fade-right) 100% no-repeat
+          no-clip;
+      /* 長さは使われないが、書かないと 0s に縮める道具があり、始めから終わりの状態になる */
+      animation:
+        smn-fade-left 1ms linear both,
+        smn-fade-right 1ms linear both;
+      animation-timeline: scroll(self x);
+      animation-range:
+        0 var(--_edge),
+        calc(100% - var(--_edge)) 100%;
+    }
+
+    /* 右から左に書く向きでは、送った量が右の端から始まる */
+    .smn-tab-list:dir(rtl) {
+      animation-name: smn-fade-right-start, smn-fade-left-end;
+    }
+  }
+
+  .smn-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--_u) * 2);
+    min-width: 0;
+  }
+
+  .smn-toolbar > [role="group"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--_u);
+  }
+}
+
+@property --smn-_fade-left {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --smn-_fade-right {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes smn-fade-left {
+  to {
+    --smn-_fade-left: 2rem;
+  }
+}
+
+@keyframes smn-fade-right {
+  from {
+    --smn-_fade-right: 2rem;
+  }
+}
+
+@keyframes smn-fade-right-start {
+  to {
+    --smn-_fade-right: 2rem;
+  }
+}
+
+@keyframes smn-fade-left-end {
+  from {
+    --smn-_fade-left: 2rem;
+  }
+}

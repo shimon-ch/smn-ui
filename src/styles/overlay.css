@@ -92,7 +92,8 @@
       inset: auto;
       margin: 4px 0;
       position-area: block-end span-inline-end;
-      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      position-try-fallbacks:
+        flip-block, flip-inline, flip-block flip-inline, --smn-below, --smn-above;
     }
 
     .smn-tooltip {
@@ -142,4 +143,16 @@
       border: 1px solid;
     }
   }
+}
+
+/* どちらにも入りきらないときは、空いている高さに縮め、中を送れるようにする */
+@position-try --smn-below {
+  position-area: block-end span-all;
+  min-height: 10rem;
+  max-height: calc(100% - 1rem);
+}
+
+@position-try --smn-above {
+  position-area: block-start span-all;
+  max-height: calc(100% - 1rem);
 }

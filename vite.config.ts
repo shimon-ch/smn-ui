@@ -53,7 +53,17 @@ export default defineConfig({
       // CSS と Web Component の登録は、読み込むことそのものが目的になる
       "import/no-unassigned-import": [
         "error",
-        { allow: ["**/*.css", "**/elements/*", "./tooltip.ts", "./number-field.ts"] },
+        {
+          allow: [
+            "**/*.css",
+            "**/elements/*",
+            "./tooltip.ts",
+            "./number-field.ts",
+            "./menu.ts",
+            "./tabs.ts",
+            "./toolbar.ts",
+          ],
+        },
       ],
       "typescript/consistent-type-assertions": ["error", { assertionStyle: "never" }],
       "typescript/no-deprecated": "error",

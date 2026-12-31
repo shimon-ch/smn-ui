@@ -124,7 +124,7 @@
     cursor: not-allowed;
   }
 
-  .smn-input:read-only:not(:disabled) {
+  .smn-input[readonly]:enabled {
     background: var(--_hover);
   }
 
@@ -132,6 +132,44 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
     gap: calc(var(--_u) * 2);
+  }
+
+  .smn-file {
+    display: block;
+    padding: calc((var(--_h) - 2rem) / 2 - 1px) var(--_u);
+    cursor: pointer;
+  }
+
+  .smn-file::file-selector-button {
+    height: 2rem;
+    margin: 0;
+    margin-inline-end: calc(var(--_u) * 2);
+    padding: 0 calc(var(--_u) * 3);
+    font: 600 var(--_small) / 1.4 var(--smn-font-family);
+    color: inherit;
+    background: var(--_hover);
+    border: 0;
+    border-radius: max(0px, var(--_field-radius) - 2px);
+    cursor: inherit;
+  }
+
+  @media (hover: hover) {
+    .smn-file:enabled:hover::file-selector-button {
+      background: var(--_press);
+    }
+  }
+
+  .smn-file-list {
+    display: grid;
+    gap: var(--_u);
+    margin-block-start: calc(var(--_u) * 2);
+    font-size: var(--_small);
+  }
+
+  .smn-file-list span {
+    margin-inline-start: var(--_u);
+    white-space: nowrap;
+    color: var(--smn-color-text-muted);
   }
 
   .smn-visually-hidden {
@@ -203,6 +241,10 @@
     .smn-error::before {
       forced-color-adjust: none;
       background: CanvasText;
+    }
+
+    .smn-file::file-selector-button {
+      border: 1px solid;
     }
 
     :is(.smn-input, .smn-select > select)[aria-invalid="true"] {

@@ -31,7 +31,7 @@ export interface ButtonProps extends NativeButtonProps {
 }
 
 function useTrigger(props: NativeButtonProps): NativeButtonProps {
-  const { popoverId, tooltipId, dialogId } = useContext(TriggerContext);
+  const { popoverId, menuButtonId, tooltipId, dialogId } = useContext(TriggerContext);
   return {
     // フォームの中でも、頼まれるまで送信しない
     type: "button",
@@ -39,6 +39,8 @@ function useTrigger(props: NativeButtonProps): NativeButtonProps {
     ...(dialogId && { commandfor: dialogId, command: "show-modal" }),
     ...(tooltipId && { interestfor: tooltipId }),
     ...props,
+    // 名前の参照が切れないように、渡された id より優先する
+    ...(menuButtonId && { id: menuButtonId, "aria-haspopup": "menu" }),
     "aria-describedby": ids(props["aria-describedby"], tooltipId),
   };
 }

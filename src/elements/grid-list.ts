@@ -26,6 +26,12 @@ declare global {
  */
 export type GridListElement = Startable;
 
+/** 行の中から開いた Menu や Popover の中か。手前に出ていても、DOM では行の中にある */
+function inLayer(target: EventTarget | null, row: HTMLElement): boolean {
+  const layer = target instanceof Element && target.closest("[popover], dialog");
+  return layer instanceof Element && row.contains(layer);
+}
+
 function define(): void {
   if (typeof customElements === "undefined" || customElements.get(GRID_LIST_TAG)) return;
 
@@ -43,6 +49,7 @@ function define(): void {
           {
             all: this.#all,
             isInner: (target, row) => {
+              if (inLayer(target, row)) return true;
               const control = target.closest(`${FOCUSABLE}, label`);
               return control !== null && control !== row && row.contains(control);
             },
@@ -62,14 +69,16 @@ function define(): void {
       }
 
       #inner(row: HTMLElement): HTMLElement[] {
-        return [...row.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(isAvailable);
+        return [...row.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+          (item) => isAvailable(item) && !inLayer(item, row),
+        );
       }
 
       /** Tab で止まる場所を1つにする。行の中へは、横の矢印で入る */
       #skipInner = (): void => {
         for (const row of this.#all()) {
           for (const item of row.querySelectorAll<HTMLElement>(FOCUSABLE)) {
-            if (item.tabIndex !== -1) item.tabIndex = -1;
+            if (item.tabIndex !== -1 && !inLayer(item, row)) item.tabIndex = -1;
           }
         }
       };
@@ -87,6 +96,7 @@ function define(): void {
       #onClick = ({ target }: Event): void => {
         const row = this.#rowAt(target);
         if (!row || !(target instanceof Element) || !this.hasAttribute("actionable")) return;
+        if (inLayer(target, row)) return;
         if (this.hasAttribute("selectable") || this.hasAttribute("multiple")) return;
         const control = target.closest(FOCUSABLE);
         if (control === row) this.#act(row);
@@ -95,6 +105,7 @@ function define(): void {
       #onKeyDown = (event: KeyboardEvent): void => {
         const row = this.#rowAt(event.target);
         if (!row || !isPlainKey(event) || event.defaultPrevented) return;
+        if (inLayer(event.target, row)) return;
         const onRow = event.target === row;
         if (onRow && event.key === "Enter" && this.hasAttribute("actionable")) {
           event.preventDefault();

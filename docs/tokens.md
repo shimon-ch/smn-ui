@@ -36,7 +36,27 @@ smn-ui は、癖のない標準の見た目を渡す。自分のサービスの�
 
 `contrast-color()` は 2026-04-10 に Baseline の Newly available になった(web-features 3.51.0)。未対応のブラウザでは、明るい配色で白、暗い配色で濃い灰色になる。この組み合わせで読めない色を選んだときは、`--smn-color-on-accent` も書く。
 
+#### コントラストを上げている人
+
+OS でコントラストを上げている人(`prefers-contrast: more`)には、標準の色を、文字と地が 7:1 以上、区切り線も 3:1 以上になる組に替える。
+
+色を上書きすると、この人たちにも上書きした色が出る。自分の色でも 7:1 の組を用意する。
+
+```css
+@media (prefers-contrast: more) {
+  :root {
+    --smn-color-accent: light-dark(#064a35, #a5ecd0);
+  }
+}
+```
+
 ### 文字、寸法、影
+
+文字の大きさと余白は `rem` で決まる。OS で文字を大きくしている人に合わせるには、ページの `<head>` に次を書く。Chrome と Edge の 146 からで、ほかのブラウザでは何も起きない(web-features 3.51.0)。`:root` の `font-size` は決めない。
+
+```html
+<meta name="text-scale" content="scale" />
+```
 
 | トークン | 標準 | 守る基準 |
 |---|---|---|

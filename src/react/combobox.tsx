@@ -18,6 +18,7 @@ declare module "react" {
         inline?: boolean;
         nofilter?: boolean;
         "count-text"?: string;
+        "selected-text"?: string;
       };
     }
   }
@@ -38,6 +39,8 @@ interface CommonProps<Option extends ComboboxOption> extends FieldProps {
   openText?: string | undefined;
   /** 候補の数を読み上げる文。`{count}` が数になる */
   countText?: string | undefined;
+  /** 選んだことを読み上げる文。`{label}` が選んだ文字になる */
+  selectedText?: string | undefined;
 }
 
 type InputProps = Omit<
@@ -62,6 +65,7 @@ function Parts({
   filter = true,
   openText = "候補を開く",
   countText = "候補は{count}件",
+  selectedText = "{label}を選びました",
   input,
   className,
   restrict,
@@ -85,6 +89,7 @@ function Parts({
         nofilter={!filter}
         ref={elementRef}
         restrict={restrict !== undefined}
+        selected-text={selectedText}
       >
         <input
           {...input}
@@ -159,6 +164,7 @@ export function Combobox({
   filter,
   openText,
   countText,
+  selectedText,
   className,
   ...input
 }: ComboboxProps) {
@@ -166,6 +172,7 @@ export function Combobox({
   return (
     <Parts
       {...{ label, description, error, requiredText, options, filter, openText, countText }}
+      selectedText={selectedText}
       className={className}
       elementRef={ref}
       input={input}
@@ -200,6 +207,7 @@ export function FilterableSelect({
   filter,
   openText,
   countText,
+  selectedText,
   className,
   value,
   defaultValue = "",
@@ -236,6 +244,7 @@ export function FilterableSelect({
   return (
     <Parts
       {...{ label, description, error, requiredText, options, filter, openText, countText }}
+      selectedText={selectedText}
       className={className}
       elementRef={ref}
       input={{ ...input, defaultValue: initial.label }}

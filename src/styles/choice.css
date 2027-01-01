@@ -36,7 +36,7 @@
     padding-inline-start: calc(var(--_mark) + var(--_u) * 2.5);
   }
 
-  .smn-choice > .smn-error {
+  .smn-choice .smn-error {
     padding-block-end: calc(var(--_u) * 1.5);
   }
 

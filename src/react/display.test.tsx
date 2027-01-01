@@ -137,11 +137,28 @@ test("読み込む間だけ中身を隠し、読み込み中と伝える", async
   expect(status.textContent).toBe("");
   await userEvent.click(page.getByRole("button"));
   await expect.element(page.getByText("予約 3件")).not.toBeInTheDocument();
-  expect(status.textContent).toBe("読み込んでいます");
+  await expect.poll(() => status.textContent).toBe("読み込んでいます");
   expect(status.isConnected).toBe(true);
   await userEvent.click(page.getByRole("button"));
   await expect.element(page.getByText("予約 3件")).toBeVisible();
   expect(status.textContent).toBe("");
+});
+
+test("初めから読み込み中でも、置いた後に書いて伝える。終わるまで残す", async () => {
+  const written: string[] = [];
+  const observer = new MutationObserver((records) => {
+    for (const { target } of records) {
+      if (target instanceof Element && target.role === "status") written.push(target.textContent);
+    }
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+  await mount(<Skeleton loading placeholder={<SkeletonText />} />);
+  const status = get(HTMLElement, "[role=status]");
+  await expect.poll(() => written.at(-1)).toBe("読み込んでいます");
+  expect(written).toContain("");
+  await new Promise((done) => setTimeout(done, 5400));
+  expect(status.textContent).toBe("読み込んでいます");
+  observer.disconnect();
 });
 
 test("見える割合と、読み上げる値をそろえる", async () => {
@@ -392,4 +409,34 @@ test("Tag は文の中に置ける。一覧の札の形が混ざらない", asyn
     </Text>,
   );
   expect(getComputedStyle(get(HTMLElement, ".smn-tag")).display).toBe("inline-block");
+});
+
+test("Skeleton: 読み込み中の知らせを、読まなくてよい場所に入れない", async () => {
+  await mount(
+    <Skeleton loading placeholder={<SkeletonText />}>
+      中身
+    </Skeleton>,
+  );
+  const status = get(HTMLElement, "[role=status]");
+  await expect.poll(() => status.textContent).toBe("読み込んでいます");
+  expect(status.closest("[aria-busy=true]")).toBeNull();
+});
+
+test("Meter: 塗りが、溝の下の端まで届く", async () => {
+  await mount(<Meter label="今日の枠" value={100} />);
+  const meter = get(HTMLMeterElement, "meter");
+  meter.style.setProperty("--smn-color-accent", "#ff0000");
+  const picture = document.createElement("img");
+  const base64 = await page.screenshot({ element: meter, save: false });
+  picture.src = `data:image/png;base64,${base64}`;
+  await picture.decode();
+  const canvas = document.createElement("canvas");
+  const pen = canvas.getContext("2d");
+  if (!pen) throw new Error("canvas が使えない");
+  [canvas.width, canvas.height] = [picture.width, picture.height];
+  pen.drawImage(picture, 0, 0);
+  for (const y of [0.25, 0.75]) {
+    const at = [canvas.width / 2, canvas.height * y].map(Math.floor);
+    expect([...pen.getImageData(at[0] ?? 0, at[1] ?? 0, 1, 1).data]).toEqual([255, 0, 0, 255]);
+  }
 });

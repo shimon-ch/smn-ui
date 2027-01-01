@@ -80,7 +80,9 @@ export function CheckboxGroup({
           {children}
         </CheckboxGroupContext>
       </div>
-      <FieldError id={field.errorId}>{error}</FieldError>
+      <FieldError id={field.errorId} labelId={field.labelId}>
+        {error}
+      </FieldError>
     </fieldset>
   );
 }

@@ -1,6 +1,8 @@
 "use client";
 import { type ReactNode, useId } from "react";
+import { announceError } from "../aria/announce-error.ts";
 import { classNames, ids } from "./names.ts";
+import { useSetup } from "./use-setup.ts";
 
 export interface FieldProps {
   /** 見えるラベル。隠さない */
@@ -61,13 +63,27 @@ export function Description({ id, children }: { id: string | undefined; children
   );
 }
 
-export function FieldError({ id, children }: { id: string | undefined; children: ReactNode }) {
+export function FieldError({
+  id,
+  labelId,
+  children,
+}: {
+  id: string | undefined;
+  /** 欄の名前の `id`。後から出た誤りを読み上げるとき、先に言う */
+  labelId?: string | undefined;
+  children: ReactNode;
+}) {
+  const ref = useSetup<HTMLDivElement>(announceError);
   return (
-    id !== undefined && (
-      <div className="smn-error" id={id}>
-        {children}
-      </div>
-    )
+    <div className="smn-error-slot" data-label={labelId} ref={ref}>
+      {id !== undefined && (
+        <div className="smn-error" data-error="" id={id}>
+          {children}
+        </div>
+      )}
+      {/* 誤りが出る前から置く。文と一緒に現れた場所は、読まれないことがある */}
+      <span className="smn-visually-hidden" role="status" />
+    </div>
   );
 }
 
@@ -94,7 +110,9 @@ export function Field({
       </label>
       <Description id={field.descriptionId}>{props.description}</Description>
       {children}
-      <FieldError id={field.errorId}>{props.error}</FieldError>
+      <FieldError id={field.errorId} labelId={field.labelId}>
+        {props.error}
+      </FieldError>
     </div>
   );
 }

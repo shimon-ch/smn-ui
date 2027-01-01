@@ -1,3 +1,4 @@
+import { announce } from "../aria/announce.ts";
 import { observe } from "../aria/observe.ts";
 import { nextIndex } from "../aria/roving-focus.ts";
 import { matchesSearch, searchKey, withoutPendingRomaji } from "../aria/search.ts";
@@ -7,6 +8,12 @@ import { startable, type Startable } from "./startable.ts";
 export const COMBOBOX_TAG = "smn-combobox";
 
 const ANNOUNCE_DELAY = 400;
+
+/**
+ * 選んで欄の文字が変わっても、VoiceOver は読まない。ほかは自分で読むので、足すと2回になる。
+ * React Aria の `useComboBox` が、確かめたうえで同じ分け方をしている。
+ */
+const isApple = (): boolean => /^(Mac|iPhone|iPad|iPod)/.test(navigator.platform);
 
 /** 選んだ値が変わった後に出る。候補から選ぶだけの欄(`restrict`)で使う */
 export type ComboboxChangeEvent = CustomEvent<{ readonly value: string }>;
@@ -32,6 +39,7 @@ declare global {
  * - `inline`: 一覧を出したままにする。`popover` の代わりに `data-list` を付ける。選んでも欄の文字は変えない
  * - `nofilter`: 絞り込みを利用者に任せる
  * - `count-text`: 候補の数を読み上げる文。`{count}` を数に置き換える
+ * - `selected-text`: 選んだことを読み上げる文。`{label}` を選んだ文字に置き換える
  */
 export interface ComboboxElement extends Startable {
   /** 選んでいる値。`restrict` で使う */
@@ -58,7 +66,6 @@ function define(): void {
       #pressed = false;
       /** 絞り込みに使っている文字。打つまでは空で、すべてを出す */
       #query = "";
-      #announceTimer = 0;
 
       setup(signal: AbortSignal): void {
         const input = this.#input;
@@ -91,7 +98,6 @@ function define(): void {
         this.ownerDocument.addEventListener("reset", this.#onReset, { signal });
 
         observe(popup, { childList: true, subtree: true }, this.#onOptionsChange, signal);
-        signal.addEventListener("abort", () => clearTimeout(this.#announceTimer), { once: true });
       }
 
       get value(): string {
@@ -201,6 +207,10 @@ function define(): void {
         input?.setSelectionRange(input.value.length, input.value.length);
         input?.dispatchEvent(new Event("change", { bubbles: true }));
         this.#close();
+        if (input && isApple()) {
+          const text = this.getAttribute("selected-text") ?? "";
+          this.#announce(text.replace("{label}", () => input.value));
+        }
       }
 
       #setExpanded(open: boolean): void {
@@ -260,15 +270,7 @@ function define(): void {
       /** 打つたびに読むと、打った文字の読み上げに重なる。止まってから1回だけ伝える */
       #announce(text: string): void {
         const status = this.querySelector("[role=status]");
-        clearTimeout(this.#announceTimer);
-        if (!status) return;
-        if (text === "") {
-          status.textContent = "";
-          return;
-        }
-        this.#announceTimer = window.setTimeout(() => {
-          status.textContent = text;
-        }, ANNOUNCE_DELAY);
+        if (status) announce(status, text, ANNOUNCE_DELAY);
       }
 
       #setActive(option: HTMLElement | null): void {

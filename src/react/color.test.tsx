@@ -183,3 +183,25 @@ test("ColorPicker: フォームを戻すと戻り、色の名前と単位は差�
   await expect.element(page.getByRole("textbox", { name: "Hex" })).toHaveValue("#ff0000");
   await expect.element(page.getByRole("textbox", { name: "Text" })).toHaveValue("");
 });
+
+test("ColorArea、ColorWheel: フォーカスの輪は、下の色や主の色によらず見える白と黒", async () => {
+  await mount(
+    <ColorPicker aria-label="色" defaultValue="#1f62d0">
+      <ColorArea />
+      <ColorWheel />
+    </ColorPicker>,
+  );
+  for (const [selector, name] of [
+    [".smn-color-area", "鮮やかさ"],
+    [".smn-color-wheel", "色相"],
+  ] as const) {
+    const thumb = get(HTMLElement, `${selector} > .smn-color-thumb`);
+    const before = getComputedStyle(thumb).boxShadow;
+    const input = get(HTMLInputElement, `${selector} > input[aria-label=${name}]`);
+    while (document.activeElement !== input) await press("{Tab}");
+    const { outlineColor, outlineWidth, boxShadow } = getComputedStyle(thumb);
+    expect([outlineColor, outlineWidth]).toEqual(["rgb(0, 0, 0)", "3px"]);
+    expect(boxShadow).not.toBe(before);
+    expect(boxShadow).toContain("rgb(255, 255, 255)");
+  }
+});

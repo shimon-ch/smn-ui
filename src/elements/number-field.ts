@@ -1,3 +1,4 @@
+import { announce } from "../aria/announce.ts";
 import { formatNumber, type NumberRange, parseNumber, stepNumber } from "../aria/number.ts";
 import { pressRepeat } from "../aria/press-repeat.ts";
 import { setInputValue } from "../aria/set-value.ts";
@@ -10,9 +11,6 @@ declare global {
   }
 }
 
-/** 読み上げた後に残すと、画面を順に読む人が、余分な数字に出会う */
-const STATUS_LIFETIME = 2000;
-
 /**
  * 中に置くもの: `<input>` を1つ。任意で `<button data-step="1">` と `<button data-step="-1">`、
  * 変わった値を読み上げる `<span role="status">`。
@@ -24,7 +22,6 @@ function define(): void {
     NUMBER_FIELD_TAG,
     class extends HTMLElement {
       #stop: AbortController | null = null;
-      #statusTimer = 0;
 
       connectedCallback(): void {
         this.#stop = new AbortController();
@@ -40,7 +37,6 @@ function define(): void {
         this.#stop?.abort();
         this.#stop = null;
         this.#ready = new WeakSet();
-        clearTimeout(this.#statusTimer);
       }
 
       #ready = new WeakSet<Element>();
@@ -85,12 +81,7 @@ function define(): void {
 
       #announce(text: string): void {
         const status = this.querySelector("[role=status]");
-        if (!status) return;
-        status.textContent = text;
-        clearTimeout(this.#statusTimer);
-        this.#statusTimer = window.setTimeout(() => {
-          status.textContent = "";
-        }, STATUS_LIFETIME);
+        if (status) announce(status, text, 0);
       }
     },
   );

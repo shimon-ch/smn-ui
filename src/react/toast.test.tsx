@@ -62,7 +62,9 @@ test("同じ文を続けて出しても、もう一度読み上げる", async ()
   const { add } = await setup();
   await add({ message: "保存しました" });
   await vi.waitFor(() => expect(status()).toBe("保存しました"));
+  // VoiceOver は、前と同じ文を読まない。読まれない空白で、違う文にする
   await add({ message: "保存しました" });
-  expect(status()).toBe("");
+  await vi.waitFor(() => expect(status()).toBe("保存しました\u00A0"));
+  await add({ message: "保存しました" });
   await vi.waitFor(() => expect(status()).toBe("保存しました"));
 });

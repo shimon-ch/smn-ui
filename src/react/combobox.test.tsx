@@ -6,7 +6,10 @@ import { get, isOpen, mount, unmount, violations } from "./testing.tsx";
 
 const changed = vi.fn<(value: string) => void>();
 beforeEach(() => changed.mockClear());
-afterEach(unmount);
+afterEach(async () => {
+  vi.restoreAllMocks();
+  await unmount();
+});
 
 const STAFF = [
   { value: "1", label: "高橋 結衣", reading: "たかはし ゆい" },
@@ -288,4 +291,18 @@ test.each([
   expect([input().value, sent()]).toEqual(["", "3"]);
   await userEvent.click(page.getByRole("button", { name: "届く" }));
   expect([input().value, sent()]).toEqual(["Tom", "3"]);
+});
+
+test.each([
+  ["MacIntel", "高橋 結衣を選びました"],
+  ["Win32", ""],
+])("%s では、選んだことを「%s」と読み上げる", async (platform, text) => {
+  vi.spyOn(navigator, "platform", "get").mockReturnValue(platform);
+  await mount(form);
+  await userEvent.fill(input(), "タカ");
+  await userEvent.keyboard("{ArrowDown}{Enter}");
+  const status = get(HTMLElement, "[role=status]");
+  if (text !== "") await expect.poll(() => status.textContent).toBe(text);
+  await new Promise((done) => setTimeout(done, 500));
+  expect(status.textContent).toBe(text);
 });

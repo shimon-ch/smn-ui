@@ -322,6 +322,13 @@ function Bookings({ width }: { width: number }) {
   );
 }
 
+test("狭い表でも、数と単位を分けて折り返さない", async () => {
+  await mount(<Bookings width={150} />);
+  const price = document.createRange();
+  price.selectNodeContents(get(HTMLElement, "td[data-align=end]"));
+  expect(price.getClientRects()).toHaveLength(1);
+});
+
 test("列の見出しを押すと、次の向きを渡す", async () => {
   await mount(<Bookings width={600} />);
   const header = page.getByRole("columnheader", { name: "時刻" });

@@ -65,7 +65,7 @@ export function TagGroup({
           <li className="smn-tag-item" key={value}>
             <span>{label}</span>
             <button
-              aria-label={removeText.replace("{label}", label)}
+              aria-label={removeText.replace("{label}", () => label)}
               className="smn-tag-remove"
               data-remove=""
               disabled={disabled}

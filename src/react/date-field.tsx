@@ -29,6 +29,7 @@ declare module "react" {
         DateFieldElement
       > & {
         defer?: boolean;
+        invalid?: boolean;
         min?: string | undefined;
         max?: string | undefined;
         "incomplete-text"?: string;
@@ -126,11 +127,13 @@ function DateInputs({
 }) {
   const readingId = useId();
   const date = splitDate(initial);
+  // 後は要素が書く。読めない日付が入っているときも、誤りとして伝えるため
+  const [firstInvalid] = useState(invalid);
   const part = (key: "year" | "month" | "day", text: string) => (
     <label className="smn-date-part">
       <input
         aria-describedby={key === "year" ? readingId : undefined}
-        aria-invalid={invalid}
+        aria-invalid={firstInvalid}
         autoComplete={autoComplete ? `${autoComplete}-${key}` : "off"}
         className="smn-input"
         data-part={key}
@@ -150,6 +153,7 @@ function DateInputs({
       className="smn-date-field"
       defer
       incomplete-text={incompleteText}
+      invalid={invalid}
       invalid-text={invalidText}
       locale={locale}
       max={max}
@@ -192,7 +196,9 @@ function Group({
       </legend>
       <Description id={field.descriptionId}>{texts.description}</Description>
       {children(invalid)}
-      <FieldError id={field.errorId}>{texts.error}</FieldError>
+      <FieldError id={field.errorId} labelId={field.labelId}>
+        {texts.error}
+      </FieldError>
     </fieldset>
   );
 }

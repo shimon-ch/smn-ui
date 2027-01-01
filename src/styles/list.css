@@ -34,6 +34,7 @@
   .smn-item[aria-expanded] {
     cursor: pointer;
     user-select: none;
+    -webkit-user-select: none;
     touch-action: manipulation;
   }
 
@@ -357,6 +358,7 @@
     border: 1px solid var(--smn-color-border-control);
     cursor: pointer;
     user-select: none;
+    -webkit-user-select: none;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }

@@ -39,6 +39,7 @@ function Choice({
   const id = useId();
   const descriptionId = description == null ? undefined : `${id}-description`;
   const errorId = error == null ? undefined : `${id}-error`;
+  const labelId = `${id}-label`;
   return (
     <div className={classNames(`smn-choice`, className)} data-kind={kind}>
       <label>
@@ -51,12 +52,16 @@ function Choice({
           type={kind === "radio" ? "radio" : "checkbox"}
         />
         <span>
-          {children}
+          <span id={labelId}>{children}</span>
           {after}
         </span>
       </label>
       <Description id={descriptionId}>{description}</Description>
-      <FieldError id={errorId}>{error}</FieldError>
+      {kind === "checkbox" && (
+        <FieldError id={errorId} labelId={labelId}>
+          {error}
+        </FieldError>
+      )}
     </div>
   );
 }
@@ -179,7 +184,9 @@ export function RadioGroup({
       <div className="smn-choices">
         <RadioGroupContext value={group}>{children}</RadioGroupContext>
       </div>
-      <FieldError id={field.errorId}>{error}</FieldError>
+      <FieldError id={field.errorId} labelId={field.labelId}>
+        {error}
+      </FieldError>
     </fieldset>
   );
 }

@@ -8,9 +8,14 @@ import {
   ListBox,
   ListBoxGroup,
   ListBoxOption,
+  Menu,
+  MenuItem,
+  MenuTrigger,
   NavigationTree,
   NavigationTreeGroup,
   NavigationTreeItem,
+  Popover,
+  PopoverTrigger,
   TagGroup,
   type TagItem,
   TokenField,
@@ -530,4 +535,72 @@ test("描き直しを待たずに続けて枝を開いても、どちらも開�
   await expect
     .poll(() => document.querySelectorAll("[role=treeitem][aria-expanded=true]").length)
     .toBe(2);
+});
+
+const spoken = () =>
+  [...document.querySelectorAll("[role=status]")].map((status) => status.textContent).join("");
+
+test("TokenField: 入ったことと、もう入っていることを読み上げる", async () => {
+  await mount(<TokenField defaultValue={["経理"]} label="タグ" />);
+  await userEvent.click(page.getByRole("textbox", { name: "タグ" }));
+  await press("至急{Enter}");
+  await expect.poll(spoken).toBe("至急を入れました");
+  await press("経理{Enter}");
+  await expect.poll(spoken).toBe("経理はもう入っています");
+
+  // 置き換えの記号に見える文字も、そのまま伝える
+  await press("US$$$&{Enter}");
+  await expect.poll(spoken).toBe("US$$$&を入れました");
+  await expect.element(page.getByRole("button", { name: "US$$$&を外す" })).toBeVisible();
+});
+
+test("TokenField: 使う側が断った言葉は、入ったと読み上げない", async () => {
+  await mount(<TokenField label="タグ" onValueChange={() => {}} value={[]} />);
+  await userEvent.click(page.getByRole("textbox", { name: "タグ" }));
+  await press("至急{Enter}");
+  await new Promise((done) => setTimeout(done, 400));
+  expect(spoken()).toBe("");
+});
+
+test("GridList: 行から開いた Menu や Popover の中のキーと押す操作は、行に届かない", async () => {
+  await mount(
+    <GridList aria-label="書類" selection="multiple">
+      <GridListItem value="a">
+        見積書
+        <MenuTrigger>
+          <Button>操作</Button>
+          <Menu>
+            <MenuItem>名前を変える</MenuItem>
+            <MenuItem>消す</MenuItem>
+          </Menu>
+        </MenuTrigger>
+        <PopoverTrigger>
+          <Button>詳しく</Button>
+          <Popover aria-label="詳しく">
+            <span>12 KB</span>
+            <Button>写す</Button>
+          </Popover>
+        </PopoverTrigger>
+      </GridListItem>
+      <GridListItem value="b">請求書</GridListItem>
+    </GridList>,
+  );
+  await press("{Tab}{ArrowRight}{Enter}");
+  await expect.poll(text).toBe("名前を変える");
+  await press("{ArrowRight}");
+  expect(text()).toBe("名前を変える");
+  await press("{Escape}");
+  await expect.poll(text).toBe("操作");
+  // 開いていても、行の中を移る先には数えない
+  await press("{ArrowRight}");
+  expect(text()).toBe("詳しく");
+  await press("{Enter}");
+  await expect.element(page.getByText("12 KB")).toBeVisible();
+  await userEvent.click(page.getByText("12 KB"));
+  expect(selected()).toEqual([]);
+  const copy = page.getByRole("button", { name: "写す" });
+  await expect.element(copy).toHaveProperty("tabIndex", 0);
+  await userEvent.click(copy);
+  await press("{ArrowDown}");
+  await expect.element(copy).toHaveFocus();
 });

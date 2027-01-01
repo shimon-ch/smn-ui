@@ -95,6 +95,8 @@
 
   .smn-meter::-webkit-meter-bar {
     grid-row: 1 / -1;
+    /* Chromium は、自分の枠の中ほどに置くために上へずらす。枠をやめたので、ずれだけが残る */
+    align-self: stretch;
     height: 100%;
     background: none;
     border: 0;

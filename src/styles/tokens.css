@@ -37,4 +37,17 @@
     /* 重なるものの影 */
     --smn-shadow: 0 1px 3px rgb(0 0 0 / 0.1), 0 8px 24px rgb(0 0 0 / 0.14);
   }
+
+  /* OS でコントラストを上げている人には、文字と地を 7:1 以上にし、区切り線も 3:1 を超えさせる */
+  @media (prefers-contrast: more) {
+    :root {
+      --smn-color-text-muted: light-dark(#43464c, #cdd0d5);
+      --smn-color-border: light-dark(#80848c, #84888f);
+      --smn-color-border-control: light-dark(#43464c, #cdd0d5);
+      --smn-color-accent: light-dark(#0d479f, #b4d0ff);
+      --smn-color-danger: light-dark(#9b1414, #ffc4bf);
+      --smn-color-success: light-dark(#0e5427, #a8e6bb);
+      --smn-color-warning: light-dark(#623a00, #f8d49c);
+    }
+  }
 }

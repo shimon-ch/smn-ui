@@ -36,6 +36,11 @@
     color: var(--smn-color-text-muted);
   }
 
+  /* 空のときに、欄の間隔を取らせない */
+  .smn-error-slot {
+    display: contents;
+  }
+
   .smn-error {
     display: flex;
     align-items: start;
@@ -105,7 +110,9 @@
     display: none;
   }
 
-  :is(.smn-input, .smn-select > select):focus-visible {
+  :is(.smn-input, .smn-select > select):focus-visible,
+  /* WebKit は、日付と時刻の欄を :focus-visible にしない */
+  .smn-input:is([type^="date"], [type="time"], [type="month"], [type="week"]):focus {
     outline: 2px solid var(--smn-color-accent);
     outline-offset: -1px;
     border-color: var(--smn-color-accent);

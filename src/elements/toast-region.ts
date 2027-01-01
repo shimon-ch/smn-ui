@@ -1,3 +1,4 @@
+import { announce } from "../aria/announce.ts";
 import { observe } from "../aria/observe.ts";
 import { startable, type Startable } from "./startable.ts";
 
@@ -87,10 +88,9 @@ function define(): void {
         const hasAction = toast.querySelector("button:not([data-close]), a[href]") !== null;
         const hint = this.getAttribute("action-text");
         this.#messages.push(hasAction && hint ? `${text} ${hint}` : text);
-        status.textContent = "";
         clearTimeout(this.#announceTimer);
         this.#announceTimer = window.setTimeout(() => {
-          status.textContent = this.#messages.join(" ");
+          announce(status, this.#messages.join(" "), 0);
           this.#messages = [];
         }, ANNOUNCE_DELAY);
       }

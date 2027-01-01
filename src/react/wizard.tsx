@@ -122,7 +122,7 @@ export function WizardPanel({
       aria-label={positionText
         .replace("{total}", String(steps.length))
         .replace("{index}", String(index + 1))
-        .replace("{label}", step.label)}
+        .replace("{label}", () => step.label)}
       className={classNames("smn-wizard-panel", className)}
       hidden={index !== at}
       onSubmit={(event) => {

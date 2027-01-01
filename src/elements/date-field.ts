@@ -22,6 +22,7 @@ declare global {
  * あれば使うもの: 送る値を入れる `input[type=hidden]`、読めた日付か、直し方を書く `[data-reading]`。
  *
  * - `min`、`max`: 「2027-01-05」の形
+ * - `invalid`: 使う側が誤りと決めた。読めない日付が入っているときは、書かなくても誤りとして伝える
  * - `incomplete-text`、`invalid-text`、`range-text`: 直し方の文
  * - `locale`: 読めた日付を書く言葉。書かなければ `ja-JP`
  * - `defer`: `start()` を呼ぶまで、読めた日付を書かない
@@ -33,7 +34,8 @@ export interface DateFieldElement extends Startable {
   setValue(value: string): void;
 }
 
-type Part = "year" | "month" | "day";
+const PARTS = ["year", "month", "day"] as const;
+type Part = (typeof PARTS)[number];
 
 function define(): void {
   if (typeof customElements === "undefined" || customElements.get(DATE_FIELD_TAG)) return;
@@ -48,9 +50,10 @@ function define(): void {
         this.addEventListener("change", this.#onChange, { signal });
         this.addEventListener("focusout", this.#onFocusOut, { signal });
         this.ownerDocument.addEventListener("reset", this.#onReset, { signal });
+        this.ownerDocument.addEventListener("submit", this.#onSubmit, { signal });
         this.#value = this.querySelector<HTMLInputElement>("input[type=hidden]")?.value ?? "";
         const recheck = () => this.#update(!this.contains(this.ownerDocument.activeElement));
-        observe(this, { attributeFilter: ["min", "max"] }, recheck, signal);
+        observe(this, { attributeFilter: ["min", "max", "invalid"] }, recheck, signal);
         // 動き始める前に打たれた日付を受け取る
         this.#update(false);
       }
@@ -61,7 +64,7 @@ function define(): void {
 
       setValue(value: string): void {
         const date = splitDate(value);
-        for (const name of ["year", "month", "day"] as const) {
+        for (const name of PARTS) {
           const input = this.#part(name);
           if (input) input.value = date ? String(date[name]) : "";
         }
@@ -82,9 +85,7 @@ function define(): void {
       }
 
       #read(): { value: string; problem: string } {
-        const texts = (["year", "month", "day"] as const).map(
-          (name) => this.#part(name)?.value.trim() ?? "",
-        );
+        const texts = PARTS.map((name) => this.#part(name)?.value.trim() ?? "");
         const [year = "", month = "", day = ""] = texts;
         if (texts.every((text) => text === "")) return { value: "", problem: "" };
         if (texts.includes("")) return { value: "", problem: this.#text("incomplete-text") };
@@ -111,6 +112,11 @@ function define(): void {
       #check(done: boolean): void {
         const { value, problem } = this.#read();
         this.#part("year")?.setCustomValidity(problem);
+        const wrong = (done && problem !== "") || this.hasAttribute("invalid");
+        for (const name of PARTS) {
+          const input = this.#part(name);
+          if (input) input.ariaInvalid = String(wrong);
+        }
         const reading = this.querySelector<HTMLElement>("[data-reading]");
         if (!reading) return;
         const text = value === "" ? (done ? problem : "") : describeDate(value, this.#locale);
@@ -141,6 +147,11 @@ function define(): void {
 
       #onFocusOut = ({ relatedTarget }: FocusEvent): void => {
         if (!(relatedTarget instanceof Node && this.contains(relatedTarget))) this.#update(true);
+      };
+
+      /** 欄にいたまま Enter で送ると、打ち終わったことが分からない */
+      #onSubmit = ({ target }: Event): void => {
+        if (target === this.#part("year")?.form) this.#update(true);
       };
 
       #onReset = ({ target }: Event): void => {

@@ -1,11 +1,13 @@
-import type { ComponentPropsWithRef, ReactNode } from "react";
+"use client";
+import { type ComponentPropsWithRef, type ReactNode, useEffect, useRef, useState } from "react";
+import { announce } from "../aria/announce.ts";
 import { classNames } from "./names.ts";
 
 export interface SkeletonProps extends ComponentPropsWithRef<"div"> {
   loading: boolean;
   /** 読み込む間に置く形。`SkeletonText` と `SkeletonBlock` で、出てくるものと同じ大きさに組む */
   placeholder: ReactNode;
-  /** 読み上げる文 */
+  /** 読み上げる文。いくつも並べるときは、1つを残して空にする */
   loadingText?: string;
 }
 
@@ -18,10 +20,17 @@ export function Skeleton({
   children,
   ...props
 }: SkeletonProps) {
+  const status = useRef<HTMLSpanElement>(null);
+  // 後は effect が書く。文と一緒に現れた場所は、読まれないことがあるため
+  const [firstText] = useState(loading ? loadingText : "");
+  useEffect(() => {
+    if (status.current) announce(status.current, loading ? loadingText : "", 150, Infinity);
+  }, [loading, loadingText]);
   return (
-    <div {...props} aria-busy={loading} className={classNames("smn-skeleton", className)}>
-      <span className="smn-visually-hidden" role="status">
-        {loading && loadingText}
+    // aria-busy は付けない。中の変化を読まなくてよいという意味なので、「読み込んでいます」まで消える
+    <div {...props} className={classNames("smn-skeleton", className)}>
+      <span className="smn-visually-hidden" ref={status} role="status">
+        {firstText}
       </span>
       {loading ? (
         <div aria-hidden="true" inert>

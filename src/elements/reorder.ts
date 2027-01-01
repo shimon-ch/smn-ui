@@ -1,3 +1,4 @@
+import { announce } from "../aria/announce.ts";
 import { observe } from "../aria/observe.ts";
 import { reorderDrag } from "../aria/reorder.ts";
 import { startable, type Startable } from "./startable.ts";
@@ -55,7 +56,6 @@ function define(): void {
     class extends startable() implements ReorderElement {
       /** 並べ替えを頼んで、まだ場所が変わっていないもの */
       #asked: { item: HTMLElement; from: number; focus: HTMLElement | null } | null = null;
-      #statusTimer = 0;
 
       setup(signal: AbortSignal): void {
         reorderDrag(
@@ -76,7 +76,6 @@ function define(): void {
           this.#sync();
         };
         observe(this, { childList: true, subtree: true }, onChange, signal);
-        signal.addEventListener("abort", () => clearTimeout(this.#statusTimer), { once: true });
         this.#sync();
       }
 
@@ -184,9 +183,7 @@ function define(): void {
           .replaceAll("{label}", () => label)
           .replaceAll("{position}", String(position))
           .replaceAll("{count}", String(count));
-        clearTimeout(this.#statusTimer);
-        status.textContent = "";
-        this.#statusTimer = window.setTimeout(() => (status.textContent = text), ANNOUNCE_DELAY);
+        announce(status, text, ANNOUNCE_DELAY);
       }
 
       /** 入る隙間に線を出す。線は CSS が描く */

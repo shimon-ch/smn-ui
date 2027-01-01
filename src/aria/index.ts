@@ -11,6 +11,8 @@ export {
   parseYear,
   splitDate,
 } from "./date.ts";
+export { announce } from "./announce.ts";
+export { announceError } from "./announce-error.ts";
 export { focusError, focusErrorAfterSubmit } from "./focus-error.ts";
 export { interest, supportsInterest } from "./interest.ts";
 export { formatNumber, type NumberRange, parseNumber, stepNumber } from "./number.ts";

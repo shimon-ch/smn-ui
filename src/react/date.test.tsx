@@ -7,6 +7,7 @@ import {
   DatePicker,
   type DateRange,
   DateRangePicker,
+  Form,
   RangeCalendar,
   TimeField,
 } from "../index.ts";
@@ -333,4 +334,56 @@ test("日付と月の表は、ほかの言葉でも書ける", async () => {
   await expect.element(page.getByRole("button", { name: "Wednesday, January 6" })).toBeVisible();
   await userEvent.click(page.getByRole("button", { name: "Wednesday, January 6" }));
   await expect.poll(() => reading()).toBe("Wednesday, January 6, 2027");
+});
+
+test("時刻の欄は、どのブラウザでも、フォーカスの輪が出る", async () => {
+  await mount(<TimeField label="開始時刻" />);
+  const input = get(HTMLInputElement, "input[type=time]");
+  expect(getComputedStyle(input).outlineStyle).toBe("none");
+  await userEvent.click(input);
+  expect(document.activeElement).toBe(input);
+  expect(getComputedStyle(input).outlineStyle).toBe("solid");
+});
+
+const invalid = () => ["year", "month", "day"].map((name) => part(name).ariaInvalid);
+
+test("読めない日付は、欄を離れると誤りとして伝わり、打ち直すと消える", async () => {
+  await mount(<DateField label="利用日" />);
+  expect(invalid()).toEqual(["false", "false", "false"]);
+  await userEvent.fill(part("year"), "2027");
+  expect(invalid()).toEqual(["false", "false", "false"]);
+  part("year").blur();
+  expect(invalid()).toEqual(["true", "true", "true"]);
+  await userEvent.fill(part("month"), "1");
+  expect(invalid()).toEqual(["false", "false", "false"]);
+});
+
+function Trip() {
+  const [failed, setFailed] = useState(false);
+  return (
+    <Form
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        setFailed(!failed);
+      }}
+    >
+      <DateField error={failed ? "混み合う日です" : undefined} label="利用日" />
+      <button type="submit">送る</button>
+    </Form>
+  );
+}
+
+test("使う側の誤りと、読めない日付の誤りを、どちらも伝える", async () => {
+  await mount(<Trip />);
+  await click("送る");
+  await expect.poll(invalid).toEqual(["true", "true", "true"]);
+  await click("送る");
+  await expect.poll(invalid).toEqual(["false", "false", "false"]);
+  // 欄にいたまま送っても、読めない日付に気づける
+  await userEvent.fill(part("year"), "2027");
+  await userEvent.click(part("month"));
+  await userEvent.keyboard("{Enter}{Enter}");
+  await expect.poll(invalid).toEqual(["true", "true", "true"]);
+  await expect.poll(() => document.activeElement).toBe(part("year"));
 });

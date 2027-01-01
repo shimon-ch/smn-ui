@@ -107,6 +107,10 @@ import {
   Toolbar,
   Tooltip,
   TooltipTrigger,
+  ColumnHeader,
+  Reorder,
+  ReorderHandle,
+  moveItem,
 } from "../src/index.ts";
 import "../src/styles/index.css";
 import "./example.css";
@@ -228,10 +232,12 @@ function Bookings({ worst }: { worst: boolean }) {
     <Table caption="今日の予約">
       <thead>
         <tr>
-          <SortHeader {...header("time")}>時刻</SortHeader>
-          <th scope="col">お客様</th>
-          <th scope="col">撮影</th>
-          <SortHeader data-align="end" {...header("price")}>
+          <SortHeader resizable {...header("time")}>
+            時刻
+          </SortHeader>
+          <ColumnHeader resizable>お客様</ColumnHeader>
+          <ColumnHeader resizable>撮影</ColumnHeader>
+          <SortHeader data-align="end" resizable {...header("price")}>
             料金
           </SortHeader>
         </tr>
@@ -312,6 +318,55 @@ function Lists({ worst }: { worst: boolean }) {
           </GridListItem>
         ))}
       </GridList>
+    </div>
+  );
+}
+
+const PLAN = [
+  { name: "着付け", minutes: 30 },
+  { name: "スタジオで撮る", minutes: 40 },
+  { name: "庭で撮る", minutes: 20 },
+  { name: "写真を選ぶ", minutes: 45 },
+];
+
+function Plan({ worst }: { worst: boolean }) {
+  const [steps, setSteps] = useState(PLAN);
+  return (
+    <div className="stack">
+      <Reorder onReorder={(from, to) => setSteps(moveItem(steps, from, to))}>
+        <Table caption="当日の流れ">
+          <thead>
+            <tr>
+              <th scope="col">すること</th>
+              <th data-align="end" scope="col">
+                時間
+              </th>
+              <th scope="col">順番</th>
+            </tr>
+          </thead>
+          <tbody>
+            {steps.map(({ name, minutes }) => (
+              <tr key={name}>
+                <th scope="row">{worst ? LONG : name}</th>
+                <td data-align="end">{minutes}分</td>
+                <td>
+                  <ReorderHandle label={worst ? LONG : name} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      </Reorder>
+      <Reorder onReorder={(from, to) => setSteps(moveItem(steps, from, to))}>
+        <List marker="none">
+          {steps.map(({ name }) => (
+            <li className="plan" key={name}>
+              <ReorderHandle label={name} />
+              {worst ? WORST : name}
+            </li>
+          ))}
+        </List>
+      </Reorder>
     </div>
   );
 }
@@ -883,6 +938,10 @@ export function Example({ worst = false }: { worst?: boolean }) {
 
         <Section title="ListBox、GridList、Tree">
           <Lists worst={worst} />
+        </Section>
+
+        <Section title="Reorder">
+          <Plan worst={worst} />
         </Section>
 
         <Section title="TagGroup、TokenField、ToggleButtonGroup">

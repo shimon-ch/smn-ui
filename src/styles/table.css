@@ -53,11 +53,90 @@
     border-block-end-color: var(--smn-color-border-control);
   }
 
-  .smn-table[data-sticky] > thead th {
+  .smn-table[data-sticky] > thead {
     position: sticky;
     inset-block-start: 0;
     z-index: 1;
+  }
+
+  .smn-table[data-sticky] > thead th {
     background: var(--smn-color-background);
+  }
+
+  /* 幅を決めた表では、中身が列からはみ出さないように折り返す */
+  .smn-table[data-fixed] :is(th, td) {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .smn-table th:has(> smn-column-resizer) {
+    position: relative;
+  }
+
+  /* 隣の見出しとの境目に重ねる。両側の余白に収まるので、文字を隠さない */
+  .smn-column-resizer {
+    --_grip: 1.5rem;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: calc(var(--_grip) / -2);
+    z-index: 1;
+    display: grid;
+    justify-content: center;
+    align-content: center;
+    width: var(--_grip);
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: var(--smn-radius);
+    cursor: col-resize;
+    /* 指で引いたときに、表を送らない */
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .smn-column-resizer::before {
+    content: "";
+    width: 1px;
+    height: 1.25rem;
+    background: var(--smn-color-border-control);
+  }
+
+  /* 最後の列では、表の外へ出ないように内側へ寄せる。出すと、その分だけ送れてしまう */
+  .smn-table th:last-child > smn-column-resizer > .smn-column-resizer {
+    inset-inline-end: 0;
+    justify-content: end;
+  }
+
+  .smn-table .smn-sort-header:last-child:has(> smn-column-resizer) > button {
+    padding-inline-end: calc(var(--_u) * 3 + 0.75rem);
+  }
+
+  .smn-column-resizer:focus-visible {
+    outline: 2px solid var(--smn-color-accent);
+    outline-offset: -2px;
+  }
+
+  :is(.smn-column-resizer:focus-visible, [data-resizing] > .smn-column-resizer)::before {
+    width: 3px;
+    background: var(--smn-color-accent);
+  }
+
+  @media (hover: hover) {
+    .smn-column-resizer:hover::before {
+      width: 3px;
+      background: var(--smn-color-accent);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .smn-column-resizer {
+      --_grip: 2.25rem;
+    }
   }
 
   .smn-table > tbody > tr:has(input:checked) {
@@ -124,6 +203,15 @@
   }
 
   @media (forced-colors: active) {
+    .smn-column-resizer::before {
+      forced-color-adjust: none;
+      background: ButtonText;
+    }
+
+    :is(.smn-column-resizer:is(:focus-visible, :hover), [data-resizing] > .smn-column-resizer)::before {
+      background: Highlight;
+    }
+
     .smn-sort-header > button::after {
       forced-color-adjust: none;
       background: ButtonText;

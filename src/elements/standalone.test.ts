@@ -1,12 +1,14 @@
 import { afterEach, expect, test, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 import "./carousel.ts";
+import "./column-resizer.ts";
 import "./combobox.ts";
 import "./date-field.ts";
 import "./grid-list.ts";
 import "./listbox.ts";
 import "./menu.ts";
 import "./menubar.ts";
+import "./reorder.ts";
 import "./tabs.ts";
 import "./tag-group.ts";
 import "./toast-region.ts";
@@ -249,4 +251,63 @@ test("文書を読み込んでいる途中でつながった要素は、中身�
   write("</smn-combobox>");
   doc.close();
   await vi.waitFor(() => expect(doc.querySelector("input")?.ariaExpanded).toBe("false"));
+});
+
+test("smn-reorder: React なしで使える。受けた側が後から並べ替えても、フォーカスを戻して知らせる", async () => {
+  const row = (name: string) =>
+    `<li><button data-reorder="${name}">${name}を動かす</button><button data-move="up">${name}を上へ</button></li>`;
+  document.body.innerHTML = `<smn-reorder>
+    <ul>${["A", "B", "C"].map(row).join("")}</ul>
+    <span role="status" data-moved="{label} {position}/{count}"></span>
+  </smn-reorder>`;
+  const seen: number[][] = [];
+  document
+    .querySelector<HTMLElement>("smn-reorder")
+    ?.addEventListener("reorder", ({ detail: { item, from, to } }) => {
+      seen.push([from, to]);
+      setTimeout(() =>
+        item.parentElement?.insertBefore(item, item.parentElement.children[to] ?? null),
+      );
+    });
+  expect(page.getByText("Aを上へ").element().ariaDisabled).toBe("true");
+  document.querySelector<HTMLElement>("[data-move]")?.click();
+  expect(seen).toEqual([]);
+  page.getByText("Cを動かす").element().focus();
+  await userEvent.keyboard("{Alt>}{ArrowUp}{/Alt}");
+  await expect.element(page.getByRole("status")).toHaveTextContent("C 2/3");
+  expect(seen).toEqual([[2, 1]]);
+  expect(document.activeElement?.textContent).toBe("Cを動かす");
+});
+
+test("smn-reorder: 入れ子にしたときは、いちばん近いものだけが知らせる", async () => {
+  document.body.innerHTML = `<smn-reorder id="outer"><ul>
+    <li><button data-reorder="外">外</button><smn-reorder id="inner"><ul>
+      <li><button data-reorder="A">A</button></li><li><button data-reorder="B">B</button></li>
+    </ul></smn-reorder></li>
+    <li><button data-reorder="外2">外2</button></li>
+  </ul></smn-reorder>`;
+  const seen: string[] = [];
+  document.querySelector<HTMLElement>("#outer")?.addEventListener("reorder", ({ target }) => {
+    if (target instanceof Element) seen.push(target.id);
+  });
+  page.getByText("A", { exact: true }).element().focus();
+  await userEvent.keyboard("{Alt>}{ArrowDown}{/Alt}");
+  expect(seen).toEqual(["inner"]);
+});
+
+test("smn-column-resizer: React なしで使える", async () => {
+  document.body.innerHTML = `<table><thead><tr>
+    <th>A <smn-column-resizer><button data-resize popovertarget="w">幅</button>
+      <div popover id="w"><input type="range" min="40" max="400" step="10" aria-label="Aの幅"></div></smn-column-resizer></th>
+    <th>B</th>
+  </tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table>`;
+  const seen: (readonly number[])[] = [];
+  document
+    .querySelector("table")
+    ?.addEventListener("columnresize", ({ detail }) => seen.push(detail.widths));
+  await userEvent.click(page.getByText("幅", { exact: true }));
+  await expect.element(page.getByRole("slider")).toHaveFocus();
+  await userEvent.keyboard("{End}");
+  await vi.waitFor(() => expect(seen.at(-1)?.[0]).toBe(400));
+  expect(document.querySelector("th")?.getBoundingClientRect().width).toBeCloseTo(400, 0);
 });

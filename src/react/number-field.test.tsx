@@ -77,7 +77,7 @@ test("矢印キーで増減し、変わった値を届けて読み上げる", as
   await userEvent.keyboard("{ArrowUp}");
   expect(input().value).toBe("3");
   expect(changed).toHaveBeenLastCalledWith(3);
-  expect(get(HTMLElement, "[role=status]").textContent).toBe("3");
+  await expect.poll(() => get(HTMLElement, "[role=status]").textContent).toBe("3");
   await userEvent.keyboard("{ArrowDown}{ArrowDown}{ArrowDown}");
   expect(input().value).toBe("1");
 });

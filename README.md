@@ -2,7 +2,11 @@
 
 Web 標準の上に作った、アクセシブルな UI ライブラリ。React 19 から使う。Web Component と関数も、単独で使える。
 
-まだ npm に公開していない。
+まだ npm に公開していない。使うときは、GitHub のコミットを指して入れる。TypeScript のまま届くので、Vite のように TypeScript を変換する道具が要る。
+
+```sh
+pnpm add "github:shimon-ch/smn-ui#<コミットの ID>"
+```
 
 ```tsx
 import { Button, Tooltip, TooltipTrigger } from "@shimon-ch/smn-ui";

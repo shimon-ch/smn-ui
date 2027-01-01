@@ -10,7 +10,10 @@
   },
   "files": [
     "dist",
-    "src/styles"
+    "example",
+    "src",
+    "!example/dist",
+    "!**/*.test.*"
   ],
   "type": "module",
   "sideEffects": [
@@ -35,6 +38,7 @@
     "./elements/toast-region": "./src/elements/toast-region.ts",
     "./elements/tooltip": "./src/elements/tooltip.ts",
     "./styles.css": "./src/styles/index.css",
+    "./example": "./example/page.tsx",
     "./package.json": "./package.json"
   },
   "publishConfig": {

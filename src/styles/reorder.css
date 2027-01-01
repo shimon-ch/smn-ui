@@ -1,0 +1,87 @@
+/* 受け継がない値にして、線が動くたびに、すべての行のスタイルを計算し直さないようにする */
+@property --_drop-x {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --_drop-y {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --_drop-width {
+  syntax: "*";
+  inherits: false;
+}
+
+@layer smn.components {
+  .smn-reorder {
+    display: block;
+    position: relative;
+    /* 中の表が広くても、狭い場所に収める */
+    min-width: 0;
+    /* 入れ替わった項目を追って、ブラウザがページを送らないようにする。放した場所が指の下からずれる */
+    overflow-anchor: none;
+  }
+
+  .smn-reorder-handle {
+    flex: none;
+    vertical-align: middle;
+    color: var(--smn-color-text-muted);
+    cursor: grab;
+    /* 指で引いたときに、ページを送らない */
+    touch-action: none;
+  }
+
+  /* 引いている間は、つまみの名前を見せない */
+  .smn-reorder [data-dragging] .smn-tooltip {
+    visibility: hidden;
+  }
+
+  .smn-reorder :is([data-dragging], [data-settling]) {
+    position: relative;
+    z-index: 2;
+  }
+
+  .smn-reorder [data-dragging] {
+    background: var(--smn-color-surface);
+    border-radius: var(--smn-radius);
+    box-shadow: var(--smn-shadow);
+  }
+
+  .smn-reorder [data-dragging] .smn-reorder-handle {
+    color: var(--smn-color-text);
+    cursor: grabbing;
+  }
+
+  /* 放したときに入る隙間 */
+  .smn-reorder[data-dropping]::after {
+    --_drop-x: inherit;
+    --_drop-y: inherit;
+    --_drop-width: inherit;
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    left: 0;
+    z-index: 3;
+    width: var(--_drop-width);
+    height: 2px;
+    margin-block-start: -1px;
+    translate: var(--_drop-x) var(--_drop-y);
+    background: var(--smn-color-accent);
+    border-radius: 1px;
+    pointer-events: none;
+  }
+
+  @media (forced-colors: active) {
+    .smn-reorder [data-dragging] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    .smn-reorder[data-dropping]::after {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+  }
+}

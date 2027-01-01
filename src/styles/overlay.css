@@ -2,7 +2,11 @@
   .smn-popover,
   .smn-tooltip {
     font: 400 var(--smn-font-size) / var(--_line) var(--smn-font-family);
+    /* 表の見出しや一覧の行に置いても、そこでの文の並べ方を受け継がない */
+    text-align: start;
+    white-space: normal;
     overflow-wrap: anywhere;
+    cursor: auto;
     opacity: 0;
     transition:
       opacity 150ms var(--_ease),

@@ -69,6 +69,8 @@ Flex は作らない。CSS の `display: flex` そのもので、部品にして
 | [Autocomplete](./spec/autocomplete.md) | WC | Combobox の一覧を、開いたままにする |
 | [Wizard](./spec/wizard.md) | React | |
 | [Virtualizer](./spec/virtualizer.md) | 標準 | `content-visibility` |
+| [Reorder](./spec/reorder.md) | WC | 一覧と表の行を並べ替える。`useDragAndDrop` の `onReorder` にあたる |
+| [ColumnHeader](./spec/table.md) | WC | 列の幅を変える。`ColumnResizer` にあたる |
 
 ## 作っていないもの
 
@@ -76,7 +78,8 @@ React Aria Components にはあるが、ここにはない。要る場面が出�
 
 | もの | 今の代わり |
 |---|---|
-| 一覧の項目を引きずって並べ替える(`useDragAndDrop`) | 「上へ」「下へ」のボタンを行に置く |
-| Table の列の幅を変える、行を選ぶ、セルを矢印キーで移る | 行を選ぶなら `GridList`。並べ替えは、見出しに `Button` を置く |
+| 一覧から別の一覧へ動かす、項目の上に落とす(`useDragAndDrop` の `onMove`、`onInsert`、`onItemDrop`) | 行のメニューに、移す先を並べる。ファイルは `DropZone` |
+| Tree の並べ替え | `Reorder` で包んだ `List` を入れ子にする |
+| Table の行を選ぶ、セルを矢印キーで移る | 行を選ぶなら `GridList` |
 | 吹き出しの先の三角(`OverlayArrow`) | なし |
 | 選んだ印が隣へ滑る動き(`SelectionIndicator`、`SharedElementTransition`) | なし。動きは、目的を言えるときだけ付ける |

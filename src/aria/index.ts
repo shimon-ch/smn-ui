@@ -14,6 +14,9 @@ export {
 export { focusError, focusErrorAfterSubmit } from "./focus-error.ts";
 export { interest, supportsInterest } from "./interest.ts";
 export { formatNumber, type NumberRange, parseNumber, stepNumber } from "./number.ts";
+export { columnSizer, type ColumnSizer } from "./column-width.ts";
+export { dragHandle, type HandleDrag } from "./drag-handle.ts";
+export { dropIndex, moveItem, reorderDrag, type ReorderDragOptions } from "./reorder.ts";
 export { pressRepeat } from "./press-repeat.ts";
 export { scrollFocus } from "./scroll-focus.ts";
 export { matchesSearch, searchKey } from "./search.ts";

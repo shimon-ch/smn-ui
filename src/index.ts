@@ -33,8 +33,11 @@ export {
   type SkeletonTextProps,
 } from "./react/skeleton.tsx";
 export {
+  ColumnHeader,
   SortHeader,
   Table,
+  type ColumnHeaderProps,
+  type ResizableProps,
   type SortDirection,
   type SortHeaderProps,
   type TableProps,
@@ -254,3 +257,10 @@ export {
   type WizardStep,
 } from "./react/wizard.tsx";
 export { Virtualizer, type VirtualizerProps } from "./react/virtualizer.tsx";
+export {
+  Reorder,
+  ReorderHandle,
+  type ReorderHandleProps,
+  type ReorderProps,
+} from "./react/reorder.tsx";
+export { moveItem } from "./aria/reorder.ts";
